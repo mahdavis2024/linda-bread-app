@@ -746,7 +746,7 @@ def payment(order_code):
     )
 
 
-@app.route("/order/<order_code>/edit")
+@app.route("/order/<order_code>/edit", methods=["GET", "POST"])
 def edit_order(order_code):
     order = db.session.execute(
         db.select(Order).filter_by(
@@ -769,6 +769,33 @@ def edit_order(order_code):
             )
         )
 
+    if request.method == "POST":
+        customer_name = request.form.get(
+            "customer_name",
+            ""
+        ).strip()
+
+        phone = request.form.get(
+            "phone",
+            ""
+        ).strip()
+
+        delivery_date = request.form.get(
+            "delivery_date",
+            ""
+        ).strip()
+
+        quantity = request.form.get(
+            "quantity",
+            ""
+        ).strip()
+
+    else:
+        customer_name = order.customer_name
+        phone = order.phone
+        delivery_date = order.delivery_date.isoformat()
+        quantity = str(order.quantity)
+
     minimum_date, maximum_date = get_booking_window()
 
     ensure_booking_window_capacities(
@@ -781,11 +808,234 @@ def edit_order(order_code):
         maximum_date
     )
 
+    if request.method == "POST":
+        if (
+            not customer_name
+            or not phone
+            or not delivery_date
+            or not quantity
+        ):
+            return render_template(
+                "edit_order.html",
+                title="Edit Order",
+                order=order,
+                available_days=available_days,
+                customer_name=customer_name,
+                phone=phone,
+                delivery_date=delivery_date,
+                quantity=quantity,
+                error="Please complete all fields."
+            )
+
+        if len(customer_name) < 2:
+            return render_template(
+                "edit_order.html",
+                title="Edit Order",
+                order=order,
+                available_days=available_days,
+                customer_name=customer_name,
+                phone=phone,
+                delivery_date=delivery_date,
+                quantity=quantity,
+                error=(
+                    "Please enter a name with at least "
+                    "2 characters."
+                )
+            )
+
+        if not re.fullmatch(r"[0-9+()\-\s]+", phone):
+            return render_template(
+                "edit_order.html",
+                title="Edit Order",
+                order=order,
+                available_days=available_days,
+                customer_name=customer_name,
+                phone=phone,
+                delivery_date=delivery_date,
+                quantity=quantity,
+                error="Please enter a valid phone number."
+            )
+
+        phone_digits = re.sub(
+            r"\D",
+            "",
+            phone
+        )
+
+        if len(phone_digits) < 7 or len(phone_digits) > 15:
+            return render_template(
+                "edit_order.html",
+                title="Edit Order",
+                order=order,
+                available_days=available_days,
+                customer_name=customer_name,
+                phone=phone,
+                delivery_date=delivery_date,
+                quantity=quantity,
+                error=(
+                    "The phone number must contain "
+                    "between 7 and 15 digits."
+                )
+            )
+
+        try:
+            delivery_date_value = date.fromisoformat(
+                delivery_date
+            )
+        except ValueError:
+            return render_template(
+                "edit_order.html",
+                title="Edit Order",
+                order=order,
+                available_days=available_days,
+                customer_name=customer_name,
+                phone=phone,
+                delivery_date=delivery_date,
+                quantity=quantity,
+                error="Please select a valid production date."
+            )
+
+        if (
+            delivery_date_value < minimum_date
+            or delivery_date_value > maximum_date
+        ):
+            return render_template(
+                "edit_order.html",
+                title="Edit Order",
+                order=order,
+                available_days=available_days,
+                customer_name=customer_name,
+                phone=phone,
+                delivery_date=delivery_date,
+                quantity=quantity,
+                error=(
+                    "Please select a production date within "
+                    "the available booking period."
+                )
+            )
+
+        selected_day = next(
+            (
+                day
+                for day in available_days
+                if day["date_value"] == delivery_date
+            ),
+            None
+        )
+
+        if selected_day is None:
+            return render_template(
+                "edit_order.html",
+                title="Edit Order",
+                order=order,
+                available_days=available_days,
+                customer_name=customer_name,
+                phone=phone,
+                delivery_date=delivery_date,
+                quantity=quantity,
+                error=(
+                    "Please select an available "
+                    "production date."
+                )
+            )
+
+        try:
+            quantity_number = int(quantity)
+        except ValueError:
+            return render_template(
+                "edit_order.html",
+                title="Edit Order",
+                order=order,
+                available_days=available_days,
+                customer_name=customer_name,
+                phone=phone,
+                delivery_date=delivery_date,
+                quantity=quantity,
+                error="Please enter a valid bread quantity."
+            )
+
+        if quantity_number < 1 or quantity_number > 21:
+            return render_template(
+                "edit_order.html",
+                title="Edit Order",
+                order=order,
+                available_days=available_days,
+                customer_name=customer_name,
+                phone=phone,
+                delivery_date=delivery_date,
+                quantity=quantity,
+                error=(
+                    "Quantity must be between "
+                    "1 and 21 breads."
+                )
+            )
+
+        if selected_day["sold_out"]:
+            return render_template(
+                "edit_order.html",
+                title="Edit Order",
+                order=order,
+                available_days=available_days,
+                customer_name=customer_name,
+                phone=phone,
+                delivery_date=delivery_date,
+                quantity=quantity,
+                error=(
+                    "The selected production date "
+                    "is sold out."
+                )
+            )
+
+        if quantity_number > selected_day["remaining_capacity"]:
+            return render_template(
+                "edit_order.html",
+                title="Edit Order",
+                order=order,
+                available_days=available_days,
+                customer_name=customer_name,
+                phone=phone,
+                delivery_date=delivery_date,
+                quantity=quantity,
+                error=(
+                    "Only "
+                    f"{selected_day['remaining_capacity']} "
+                    "breads are available for the "
+                    "selected date."
+                )
+            )
+
+        amount_cents = calculate_price_cents(
+            quantity_number
+        )
+
+        order.customer_name = customer_name
+        order.phone = phone
+        order.delivery_date = delivery_date_value
+        order.quantity = quantity_number
+        order.amount_cents = amount_cents
+
+        db.session.commit()
+
+        flash(
+            f"Order {order.order_code} updated successfully."
+        )
+
+        return redirect(
+            url_for(
+                "payment",
+                order_code=order.order_code
+            )
+        )    
+
     return render_template(
         "edit_order.html",
         title="Edit Order",
         order=order,
-        available_days=available_days
+        available_days=available_days,
+        customer_name=customer_name,
+        phone=phone,
+        delivery_date=delivery_date,
+        quantity=quantity
     )
 
 

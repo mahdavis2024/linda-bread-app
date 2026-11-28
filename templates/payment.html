@@ -4,6 +4,14 @@
 
 <h1>Complete Your Payment</h1>
 
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
 <p>
     Your reservation has been created and is awaiting payment.
 </p>
