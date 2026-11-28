@@ -102,6 +102,8 @@
             <th>Amount</th>
             <th>Status</th>
             <th>Approved At</th>
+            <th>Rejected At</th>
+            <th>Rejection Reason</th>
             <th>Payment Proof</th>
             <th>Actions</th>
         </tr>
@@ -122,6 +124,21 @@
             <td>
                 {% if order.approved_at %}
                     {{ order.approved_at | portugal_datetime }}
+                {% else %}
+                    —
+                {% endif %}
+            </td>
+            <td>
+                {% if order.rejected_at %}
+                    {{ order.rejected_at | portugal_datetime }}
+                {% else %}
+                    —
+                {% endif %}
+            </td>
+
+            <td>
+                {% if order.rejection_reason %}
+                    {{ order.rejection_reason }}
                 {% else %}
                     —
                 {% endif %}
@@ -212,6 +229,43 @@
                             {% endif %}
                         >
                             Reject order
+                        </option>
+                    </select>
+
+                    <label for="rejection-reason-{{ order.id }}">
+                        Rejection reason:
+                    </label>
+
+                    <select
+                        id="rejection-reason-{{ order.id }}"
+                        name="rejection_reason"
+                    >
+                        <option value="">
+                            Select if rejecting
+                        </option>
+
+                        <option value="Payment not received">
+                            Payment not received
+                        </option>
+
+                        <option value="Invalid payment proof">
+                            Invalid payment proof
+                        </option>
+
+                        <option value="Customer cancelled">
+                            Customer cancelled
+                        </option>
+
+                        <option value="Duplicate order">
+                            Duplicate order
+                        </option>
+
+                        <option value="Production unavailable">
+                            Production unavailable
+                        </option>
+
+                        <option value="Other">
+                            Other
                         </option>
                     </select>
 

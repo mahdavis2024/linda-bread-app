@@ -130,6 +130,17 @@ class Order(db.Model):
         nullable=True
     )
 
+    rejected_at = db.Column(
+        db.DateTime,
+        nullable=True
+    )
+
+    rejection_reason = db.Column(
+        db.String(255),
+        nullable=True
+    )
+
+
 
 class Admin(UserMixin, db.Model):
     id = db.Column(
@@ -931,6 +942,11 @@ def admin_order_action(order_code):
         ""
     ).strip()
 
+    rejection_reason = request.form.get(
+        "rejection_reason",
+        ""
+    ).strip()
+
     if action == "mark_payment_reported":
         if order.status != "AWAITING_PAYMENT":
             flash(
@@ -1091,7 +1107,18 @@ def admin_order_action(order_code):
                 url_for("admin_orders")
             )
 
+        if not rejection_reason:
+            flash(
+                "Please select a rejection reason."
+            )
+
+            return redirect(
+                url_for("admin_orders")
+            )
+
         order.status = "REJECTED"
+        order.rejected_at = datetime.now(timezone.utc)
+        order.rejection_reason = rejection_reason
 
         db.session.commit()
 
