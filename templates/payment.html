@@ -30,6 +30,17 @@
     €{{ amount }}
 </p>
 
+{% if order.status == "AWAITING_PAYMENT" %}
+<p>
+    <a href="{{ url_for(
+        'edit_order',
+        order_code=order.order_code
+    ) }}">
+        Edit This Order
+    </a>
+</p>
+{% endif %}
+
 <h2>MB WAY Payment</h2>
 
 <p>

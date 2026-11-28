@@ -31,6 +31,16 @@
         Continue to Payment
     </a>
 </p>
+
+<p>
+    <a href="{{ url_for(
+        'edit_order',
+        order_code=existing_order.order_code
+    ) }}">
+        Edit This Order
+    </a>
+</p>
+
 {% else %}
 <p>
     <a href="{{ url_for(

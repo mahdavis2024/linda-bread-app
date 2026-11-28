@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Edit Order</h1>
+
+<p>
+    <strong>Order code:</strong>
+    {{ order.order_code }}
+</p>
+
+<p>
+    Changes are allowed only before payment is reported.
+</p>
+
+<form>
+    <p>
+        <label for="customer_name">
+            Name:
+        </label>
+
+        <input
+            type="text"
+            id="customer_name"
+            name="customer_name"
+            value="{{ order.customer_name }}"
+            minlength="2"
+            maxlength="100"
+            required
+        >
+    </p>
+
+    <p>
+        <label for="phone">
+            Phone number:
+        </label>
+
+        <input
+            type="tel"
+            id="phone"
+            name="phone"
+            value="{{ order.phone }}"
+            required
+        >
+    </p>
+
+    <p>
+        <label for="delivery_date">
+            Production date:
+        </label>
+
+        <select
+            id="delivery_date"
+            name="delivery_date"
+            required
+        >
+            {% for day in available_days %}
+                <option
+                    value="{{ day.date_value }}"
+                    data-remaining-capacity="{{
+                        day.remaining_capacity
+                    }}"
+                    {% if
+                        order.delivery_date.isoformat()
+                        == day.date_value
+                    %}
+                        selected
+                    {% endif %}
+                    {% if
+                        day.sold_out
+                        and
+                        order.delivery_date.isoformat()
+                        != day.date_value
+                    %}
+                        disabled
+                    {% endif %}
+                >
+                    {{ day.weekday }}
+                    — {{ day.date_display }}
+                    —
+                    {% if day.sold_out %}
+                        Sold out
+                    {% else %}
+                        {{ day.remaining_capacity }}
+                        breads available
+                    {% endif %}
+                </option>
+            {% endfor %}
+        </select>
+    </p>
+
+    <p>
+        <label for="quantity">
+            Quantity:
+        </label>
+
+        <input
+            type="number"
+            id="quantity"
+            name="quantity"
+            value="{{ order.quantity }}"
+            min="1"
+            max="21"
+            step="1"
+            required
+        >
+    </p>
+
+    <p>
+        Saving changes will be implemented in the next step.
+    </p>
+</form>
+
+<p>
+    <a href="{{ url_for(
+        'payment',
+        order_code=order.order_code
+    ) }}">
+        Return to Payment
+    </a>
+</p>
+
+{% endblock %}

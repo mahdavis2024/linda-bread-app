@@ -746,6 +746,49 @@ def payment(order_code):
     )
 
 
+@app.route("/order/<order_code>/edit")
+def edit_order(order_code):
+    order = db.session.execute(
+        db.select(Order).filter_by(
+            order_code=order_code
+        )
+    ).scalar_one_or_none()
+
+    if order is None:
+        return "Order not found.", 404
+
+    if order.status != "AWAITING_PAYMENT":
+        flash(
+            "This order can no longer be edited."
+        )
+
+        return redirect(
+            url_for(
+                "confirmation",
+                order_code=order.order_code
+            )
+        )
+
+    minimum_date, maximum_date = get_booking_window()
+
+    ensure_booking_window_capacities(
+        minimum_date,
+        maximum_date
+    )
+
+    available_days = get_available_booking_days(
+        minimum_date,
+        maximum_date
+    )
+
+    return render_template(
+        "edit_order.html",
+        title="Edit Order",
+        order=order,
+        available_days=available_days
+    )
+
+
 @app.route("/confirmation/<order_code>")
 def confirmation(order_code):
     order = db.session.execute(
