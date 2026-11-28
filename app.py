@@ -1,6 +1,5 @@
 # Standard library imports
 import os
-import re
 import secrets
 import string
 from pathlib import Path
@@ -30,6 +29,8 @@ from flask_login import (
 from flask_wtf.csrf import CSRFProtect
 from werkzeug.security import check_password_hash
 from PIL import Image, UnidentifiedImageError
+
+from validation import validate_order_fields
 
 
 # Application configuration
@@ -445,101 +446,21 @@ def reserve():
         delivery_date = request.form.get("delivery_date", "").strip()
         quantity = request.form.get("quantity", "").strip()
 
-        if not customer_name or not phone or not delivery_date or not quantity:
-            return render_template(
-                "reserve.html",
-                title="Reserve Bread",
-                error="Please complete all fields.",
-                customer_name=customer_name,
-                phone=phone,
-                delivery_date=delivery_date,
-                quantity=quantity,
-                available_days=available_days,
-                submission_token=submission_token
-            )
-
-        if len(customer_name) < 2:
-            return render_template(
-                "reserve.html",
-                title="Reserve Bread",
-                error="Please enter a name with at least 2 characters.",
-                customer_name=customer_name,
-                phone=phone,
-                delivery_date=delivery_date,
-                quantity=quantity,
-                available_days=available_days,
-                submission_token=submission_token
-            )
-
-        if not re.fullmatch(r"[0-9+()\-\s]+", phone):
-            return render_template(
-                "reserve.html",
-                title="Reserve Bread",
-                error="Please enter a valid phone number.",
-                customer_name=customer_name,
-                phone=phone,
-                delivery_date=delivery_date,
-                quantity=quantity,
-                available_days=available_days,
-                submission_token=submission_token
-            )
-
-        phone_digits = re.sub(r"\D", "", phone)
-        if len(phone_digits) < 7 or len(phone_digits) > 15:
-            return render_template(
-                "reserve.html",
-                title="Reserve Bread",
-                error="The phone number must contain between 7 and 15 digits.",
-                customer_name=customer_name,
-                phone=phone,
-                delivery_date=delivery_date,
-                quantity=quantity,
-                available_days=available_days,
-                submission_token=submission_token
-            )
-
-        try:
-            delivery_date_value = date.fromisoformat(delivery_date)
-        except ValueError:
-            return render_template(
-                "reserve.html",
-                title="Reserve Bread",
-                error="Please enter a valid production date.",
-                customer_name=customer_name,
-                phone=phone,
-                delivery_date=delivery_date,
-                quantity=quantity,
-                available_days=available_days,
-                submission_token=submission_token
-            )
-
-        if delivery_date_value < minimum_date or delivery_date_value > maximum_date:
-            return render_template(
-                "reserve.html",
-                title="Reserve Bread",
-                error="Please select a production date within the available booking period.",
-                customer_name=customer_name,
-                phone=phone,
-                delivery_date=delivery_date,
-                quantity=quantity,
-                available_days=available_days,
-                submission_token=submission_token
-            )
-
-        selected_day = next(
-            (
-                day
-                for day in available_days
-                if day["date_value"] == delivery_date
-            ),
-            None
+        validated_data, error = validate_order_fields(
+            customer_name=customer_name,
+            phone=phone,
+            delivery_date=delivery_date,
+            quantity=quantity,
+            minimum_date=minimum_date,
+            maximum_date=maximum_date,
+            available_days=available_days
         )
 
-        if selected_day is None:
+        if error:
             return render_template(
                 "reserve.html",
                 title="Reserve Bread",
-                error="Please select an available production date.",
+                error=error,
                 customer_name=customer_name,
                 phone=phone,
                 delivery_date=delivery_date,
@@ -548,63 +469,16 @@ def reserve():
                 submission_token=submission_token
             )
 
-        if selected_day["sold_out"]:
-            return render_template(
-                "reserve.html",
-                title="Reserve Bread",
-                error="The selected production date is sold out.",
-                customer_name=customer_name,
-                phone=phone,
-                delivery_date="",
-                quantity=quantity,
-                available_days=available_days,
-                submission_token=submission_token
-            )
+        customer_name = validated_data["customer_name"]
+        phone = validated_data["phone"]
 
-        try:
-            quantity_number = int(quantity)
-        except ValueError:
-            return render_template(
-                "reserve.html",
-                title="Reserve Bread",
-                error="Please enter a valid bread quantity.",
-                customer_name=customer_name,
-                phone=phone,
-                delivery_date=delivery_date,
-                quantity=quantity,
-                available_days=available_days,
-                submission_token=submission_token
-            )
+        delivery_date_value = validated_data[
+            "delivery_date_value"
+        ]
 
-        if quantity_number < 1 or quantity_number > 21:
-            return render_template(
-                "reserve.html",
-                title="Reserve Bread",
-                error="Quantity must be between 1 and 21 breads.",
-                customer_name=customer_name,
-                phone=phone,
-                delivery_date=delivery_date,
-                quantity=quantity,
-                available_days=available_days,
-                submission_token=submission_token
-            )
-
-        if quantity_number > selected_day["remaining_capacity"]:
-            return render_template(
-                "reserve.html",
-                title="Reserve Bread",
-                error=(
-                    "Only "
-                    f"{selected_day['remaining_capacity']} "
-                    "breads are available for the selected date."
-                ),
-                customer_name=customer_name,
-                phone=phone,
-                delivery_date=delivery_date,
-                quantity=quantity,
-                available_days=available_days,
-                submission_token=submission_token
-            )
+        quantity_number = validated_data[
+            "quantity_number"
+        ]
 
         amount_cents = calculate_price_cents(quantity_number)
         order_code = generate_order_code()
@@ -809,60 +683,17 @@ def edit_order(order_code):
     )
 
     if request.method == "POST":
-        if (
-            not customer_name
-            or not phone
-            or not delivery_date
-            or not quantity
-        ):
-            return render_template(
-                "edit_order.html",
-                title="Edit Order",
-                order=order,
-                available_days=available_days,
-                customer_name=customer_name,
-                phone=phone,
-                delivery_date=delivery_date,
-                quantity=quantity,
-                error="Please complete all fields."
-            )
-
-        if len(customer_name) < 2:
-            return render_template(
-                "edit_order.html",
-                title="Edit Order",
-                order=order,
-                available_days=available_days,
-                customer_name=customer_name,
-                phone=phone,
-                delivery_date=delivery_date,
-                quantity=quantity,
-                error=(
-                    "Please enter a name with at least "
-                    "2 characters."
-                )
-            )
-
-        if not re.fullmatch(r"[0-9+()\-\s]+", phone):
-            return render_template(
-                "edit_order.html",
-                title="Edit Order",
-                order=order,
-                available_days=available_days,
-                customer_name=customer_name,
-                phone=phone,
-                delivery_date=delivery_date,
-                quantity=quantity,
-                error="Please enter a valid phone number."
-            )
-
-        phone_digits = re.sub(
-            r"\D",
-            "",
-            phone
+        validated_data, error = validate_order_fields(
+            customer_name=customer_name,
+            phone=phone,
+            delivery_date=delivery_date,
+            quantity=quantity,
+            minimum_date=minimum_date,
+            maximum_date=maximum_date,
+            available_days=available_days
         )
 
-        if len(phone_digits) < 7 or len(phone_digits) > 15:
+        if error:
             return render_template(
                 "edit_order.html",
                 title="Edit Order",
@@ -872,137 +703,17 @@ def edit_order(order_code):
                 phone=phone,
                 delivery_date=delivery_date,
                 quantity=quantity,
-                error=(
-                    "The phone number must contain "
-                    "between 7 and 15 digits."
-                )
+                error=error
             )
 
-        try:
-            delivery_date_value = date.fromisoformat(
-                delivery_date
-            )
-        except ValueError:
-            return render_template(
-                "edit_order.html",
-                title="Edit Order",
-                order=order,
-                available_days=available_days,
-                customer_name=customer_name,
-                phone=phone,
-                delivery_date=delivery_date,
-                quantity=quantity,
-                error="Please select a valid production date."
-            )
-
-        if (
-            delivery_date_value < minimum_date
-            or delivery_date_value > maximum_date
-        ):
-            return render_template(
-                "edit_order.html",
-                title="Edit Order",
-                order=order,
-                available_days=available_days,
-                customer_name=customer_name,
-                phone=phone,
-                delivery_date=delivery_date,
-                quantity=quantity,
-                error=(
-                    "Please select a production date within "
-                    "the available booking period."
-                )
-            )
-
-        selected_day = next(
-            (
-                day
-                for day in available_days
-                if day["date_value"] == delivery_date
-            ),
-            None
-        )
-
-        if selected_day is None:
-            return render_template(
-                "edit_order.html",
-                title="Edit Order",
-                order=order,
-                available_days=available_days,
-                customer_name=customer_name,
-                phone=phone,
-                delivery_date=delivery_date,
-                quantity=quantity,
-                error=(
-                    "Please select an available "
-                    "production date."
-                )
-            )
-
-        try:
-            quantity_number = int(quantity)
-        except ValueError:
-            return render_template(
-                "edit_order.html",
-                title="Edit Order",
-                order=order,
-                available_days=available_days,
-                customer_name=customer_name,
-                phone=phone,
-                delivery_date=delivery_date,
-                quantity=quantity,
-                error="Please enter a valid bread quantity."
-            )
-
-        if quantity_number < 1 or quantity_number > 21:
-            return render_template(
-                "edit_order.html",
-                title="Edit Order",
-                order=order,
-                available_days=available_days,
-                customer_name=customer_name,
-                phone=phone,
-                delivery_date=delivery_date,
-                quantity=quantity,
-                error=(
-                    "Quantity must be between "
-                    "1 and 21 breads."
-                )
-            )
-
-        if selected_day["sold_out"]:
-            return render_template(
-                "edit_order.html",
-                title="Edit Order",
-                order=order,
-                available_days=available_days,
-                customer_name=customer_name,
-                phone=phone,
-                delivery_date=delivery_date,
-                quantity=quantity,
-                error=(
-                    "The selected production date "
-                    "is sold out."
-                )
-            )
-
-        if quantity_number > selected_day["remaining_capacity"]:
-            return render_template(
-                "edit_order.html",
-                title="Edit Order",
-                order=order,
-                available_days=available_days,
-                customer_name=customer_name,
-                phone=phone,
-                delivery_date=delivery_date,
-                quantity=quantity,
-                error=(
-                    "Only "
-                    f"{selected_day['remaining_capacity']} "
-                    "breads are available for the "
-                    "selected date."
-                )
-            )
+        customer_name = validated_data["customer_name"]
+        phone = validated_data["phone"]
+        delivery_date_value = validated_data[
+            "delivery_date_value"
+        ]
+        quantity_number = validated_data[
+            "quantity_number"
+        ]
 
         amount_cents = calculate_price_cents(
             quantity_number
@@ -1025,7 +736,7 @@ def edit_order(order_code):
                 "payment",
                 order_code=order.order_code
             )
-        )    
+        )   
 
     return render_template(
         "edit_order.html",
