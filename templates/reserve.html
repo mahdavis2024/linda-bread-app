@@ -4,6 +4,52 @@
 
 <h1>Reserve Bread</h1>
 
+{% if existing_order %}
+
+<h2>Reservation Already Created</h2>
+
+<p>
+    This reservation has already been created.
+</p>
+
+<p>
+    <strong>Order code:</strong>
+    {{ existing_order.order_code }}
+</p>
+
+<p>
+    <strong>Current status:</strong>
+    {{ existing_order.status }}
+</p>
+
+{% if existing_order.status == "AWAITING_PAYMENT" %}
+<p>
+    <a href="{{ url_for(
+        'payment',
+        order_code=existing_order.order_code
+    ) }}">
+        Continue to Payment
+    </a>
+</p>
+{% else %}
+<p>
+    <a href="{{ url_for(
+        'confirmation',
+        order_code=existing_order.order_code
+    ) }}">
+        View Existing Order
+    </a>
+</p>
+{% endif %}
+
+<p>
+    <a href="{{ url_for('reserve') }}">
+        Create Another Order
+    </a>
+</p>
+
+{% else %}
+
 {% if error %}
 <p>{{ error }}</p>
 {% endif %}
@@ -101,7 +147,16 @@
     <button type="submit">Continue</button>
 </form>
 
+
+
 <script>
+
+    window.addEventListener("pageshow", (event) => {
+        if (event.persisted) {
+            window.location.reload();
+        }
+    });
+
     const deliveryDateSelect = document.getElementById(
         "delivery_date"
     );
@@ -160,5 +215,7 @@
 
     updateQuantityLimit();
 </script>
+
+{% endif %}
 
 {% endblock %}

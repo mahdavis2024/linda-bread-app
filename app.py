@@ -412,28 +412,32 @@ def reserve():
             ""
         ).strip()
 
-    if request.method == "POST" and submission_token:
+
+    existing_order = None
+
+    if submission_token:
         existing_order = db.session.execute(
             db.select(Order).filter_by(
                 submission_token=submission_token
             )
         ).scalar_one_or_none()
 
-        if existing_order is not None:
-            if existing_order.status == "AWAITING_PAYMENT":
-                return redirect(
-                    url_for(
-                        "payment",
-                        order_code=existing_order.order_code
-                    )
-                )
 
+    if request.method == "POST" and existing_order is not None:
+        if existing_order.status == "AWAITING_PAYMENT":
             return redirect(
                 url_for(
-                    "confirmation",
+                    "payment",
                     order_code=existing_order.order_code
                 )
             )
+
+        return redirect(
+            url_for(
+                "confirmation",
+                order_code=existing_order.order_code
+            )
+        )
 
     if request.method == "POST":
         customer_name = request.form.get("customer_name", "").strip()
@@ -632,7 +636,8 @@ def reserve():
         "reserve.html",
         title="Reserve Bread",
         available_days=available_days,
-        submission_token=submission_token
+        submission_token=submission_token,
+        existing_order=existing_order
     )
 
 
