@@ -191,6 +191,17 @@
         </option>
     </select>
 
+    <label for="delivery_date">
+        Delivery Date:
+    </label>
+
+    <input
+        type="date"
+        id="delivery_date"
+        name="delivery_date"
+        value="{{ delivery_date_filter }}"
+    >
+
     <label for="sort">
         Sort by:
     </label>
@@ -285,7 +296,7 @@
     <button type="submit">
         Apply
     </button>
-    
+
     <a href="{{ url_for('admin_orders') }}">
         Reset
     </a>
@@ -485,13 +496,16 @@
 
 {% else %}
 
-    {% if search_text %}
+    {% if
+        search_text
+        or status_filter
+        or delivery_date_filter
+    %}
         <p>
-            No orders match your search for
-            <strong>{{ search_text }}</strong>.
+            No orders match the current search and filters.
         </p>
     {% else %}
-       <p>No orders have been received yet.</p>
+        <p>No orders have been received yet.</p>
     {% endif %}
 
 {% endif %}

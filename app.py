@@ -855,6 +855,11 @@ def admin_orders():
         ""
     ).strip()
 
+    delivery_date_filter = request.args.get(
+        "delivery_date",
+        ""
+    ).strip()
+
     allowed_statuses = {
         "AWAITING_PAYMENT",
         "PENDING_VERIFICATION",
@@ -864,6 +869,16 @@ def admin_orders():
 
     if status_filter not in allowed_statuses:
         status_filter = ""
+
+    delivery_date_value = None
+
+    if delivery_date_filter:
+        try:
+            delivery_date_value = date.fromisoformat(
+                delivery_date_filter
+            )
+        except ValueError:
+            delivery_date_filter = ""
 
     sort_columns = {
         "created_at": Order.created_at,
@@ -907,6 +922,11 @@ def admin_orders():
     if status_filter:
         orders_query = orders_query.where(
             Order.status == status_filter
+        )
+
+    if delivery_date_value is not None:
+        orders_query = orders_query.where(
+            Order.delivery_date == delivery_date_value
         )
 
     orders_query = orders_query.order_by(
@@ -973,7 +993,8 @@ def admin_orders():
         sort_name=sort_name,
         sort_direction=sort_direction,
         search_text=search_text,
-        status_filter=status_filter
+        status_filter=status_filter,
+        delivery_date_filter=delivery_date_filter
     )
 
 
