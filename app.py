@@ -850,6 +850,21 @@ def admin_orders():
         ""
     ).strip()
 
+    status_filter = request.args.get(
+        "status",
+        ""
+    ).strip()
+
+    allowed_statuses = {
+        "AWAITING_PAYMENT",
+        "PENDING_VERIFICATION",
+        "APPROVED",
+        "REJECTED"
+    }
+
+    if status_filter not in allowed_statuses:
+        status_filter = ""
+
     sort_columns = {
         "created_at": Order.created_at,
         "delivery_date": Order.delivery_date,
@@ -887,6 +902,11 @@ def admin_orders():
                     search_pattern
                 )
             )
+        )
+
+    if status_filter:
+        orders_query = orders_query.where(
+            Order.status == status_filter
         )
 
     orders_query = orders_query.order_by(
@@ -952,7 +972,8 @@ def admin_orders():
         dashboard_counts=dashboard_counts,
         sort_name=sort_name,
         sort_direction=sort_direction,
-        search_text=search_text
+        search_text=search_text,
+        status_filter=status_filter
     )
 
 

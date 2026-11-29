@@ -137,6 +137,60 @@
         placeholder="Code, customer, or phone"
     >
 
+    <label for="status">
+        Status:
+    </label>
+
+    <select
+        id="status"
+        name="status"
+    >
+        <option
+            value=""
+            {% if not status_filter %}
+                selected
+            {% endif %}
+        >
+            All statuses
+        </option>
+
+        <option
+            value="AWAITING_PAYMENT"
+            {% if status_filter == "AWAITING_PAYMENT" %}
+                selected
+            {% endif %}
+        >
+            Awaiting Payment
+        </option>
+
+        <option
+            value="PENDING_VERIFICATION"
+            {% if status_filter == "PENDING_VERIFICATION" %}
+                selected
+            {% endif %}
+        >
+            Pending Verification
+        </option>
+
+        <option
+            value="APPROVED"
+            {% if status_filter == "APPROVED" %}
+                selected
+            {% endif %}
+        >
+            Approved
+        </option>
+
+        <option
+            value="REJECTED"
+            {% if status_filter == "REJECTED" %}
+                selected
+            {% endif %}
+        >
+            Rejected
+        </option>
+    </select>
+
     <label for="sort">
         Sort by:
     </label>
@@ -231,6 +285,7 @@
     <button type="submit">
         Apply
     </button>
+    
     <a href="{{ url_for('admin_orders') }}">
         Reset
     </a>
