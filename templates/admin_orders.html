@@ -122,6 +122,106 @@
 
 {% if orders %}
 
+<form
+    method="GET"
+    action="{{ url_for('admin_orders') }}"
+>
+    <label for="sort">
+        Sort by:
+    </label>
+
+    <select
+        id="sort"
+        name="sort"
+    >
+        <option
+            value="created_at"
+            {% if sort_name == "created_at" %}
+                selected
+            {% endif %}
+        >
+            Ordered At
+        </option>
+
+        <option
+            value="delivery_date"
+            {% if sort_name == "delivery_date" %}
+                selected
+            {% endif %}
+        >
+            Delivery Date
+        </option>
+
+        <option
+            value="customer_name"
+            {% if sort_name == "customer_name" %}
+                selected
+            {% endif %}
+        >
+            Customer
+        </option>
+
+        <option
+            value="quantity"
+            {% if sort_name == "quantity" %}
+                selected
+            {% endif %}
+        >
+            Quantity
+        </option>
+
+        <option
+            value="amount"
+            {% if sort_name == "amount" %}
+                selected
+            {% endif %}
+        >
+            Amount
+        </option>
+
+        <option
+            value="status"
+            {% if sort_name == "status" %}
+                selected
+            {% endif %}
+        >
+            Status
+        </option>
+
+    </select>
+
+    <label for="direction">
+        Direction:
+    </label>
+
+    <select
+        id="direction"
+        name="direction"
+    >
+        <option
+            value="desc"
+            {% if sort_direction == "desc" %}
+                selected
+            {% endif %}
+        >
+            Descending
+        </option>
+
+        <option
+            value="asc"
+            {% if sort_direction == "asc" %}
+                selected
+            {% endif %}
+        >
+            Ascending
+        </option>
+    </select>
+
+    <button type="submit">
+        Sort
+    </button>
+</form>
+
 <table>
     <thead>
         <tr>
