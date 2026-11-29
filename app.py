@@ -850,7 +850,6 @@ def admin_orders():
         ""
     ).strip()
 
-
     sort_columns = {
         "created_at": Order.created_at,
         "delivery_date": Order.delivery_date,
@@ -860,12 +859,10 @@ def admin_orders():
         "status": Order.status
     }
 
-
     sort_column = sort_columns.get(
         sort_name,
         Order.created_at
     )
-
 
     if sort_direction == "asc":
         sort_expression = sort_column.asc()
@@ -873,12 +870,32 @@ def admin_orders():
         sort_direction = "desc"
         sort_expression = sort_column.desc()
 
+    orders_query = db.select(Order)
+
+    if search_text:
+        search_pattern = f"%{search_text}%"
+
+        orders_query = orders_query.where(
+            or_(
+                Order.order_code.ilike(
+                    search_pattern
+                ),
+                Order.customer_name.ilike(
+                    search_pattern
+                ),
+                Order.phone.ilike(
+                    search_pattern
+                )
+            )
+        )
+
+    orders_query = orders_query.order_by(
+        sort_expression,
+        Order.id.desc()
+    )
 
     orders = db.session.execute(
-        db.select(Order).order_by(
-            sort_expression,
-            Order.id.desc()
-        )
+        orders_query
     ).scalars().all()
 
     status_count_rows = db.session.execute(
@@ -934,7 +951,8 @@ def admin_orders():
         capacity_days=capacity_days,
         dashboard_counts=dashboard_counts,
         sort_name=sort_name,
-        sort_direction=sort_direction
+        sort_direction=sort_direction,
+        search_text=search_text
     )
 
 
