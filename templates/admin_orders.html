@@ -41,51 +41,84 @@
     {% endif %}
 {% endwith %}
 
+<div class="dashboard-overview">
+    <section class="order-summary">
+        <h2>Order Summary</h2>
 
-<h2>Production Capacity</h2>
+        <p>
+            <strong>All orders:</strong>
+            {{ dashboard_counts.all }}
+        </p>
 
-<table>
-    <thead>
-        <tr>
-            <th>Day</th>
-            <th>Production Date</th>
-            <th>Total</th>
-            <th>Approved</th>
-            <th>Pending Verification</th>
-            <th>Remaining</th>
-            <th>Availability</th>
-        </tr>
-    </thead>
+        <p>
+            <strong>Awaiting payment:</strong>
+            {{ dashboard_counts.awaiting_payment }}
+        </p>
 
-    <tbody>
-        {% for day in capacity_days %}
-        <tr>
-            <td>{{ day.weekday }}</td>
+        <p>
+            <strong>Pending verification:</strong>
+            {{ dashboard_counts.pending_verification }}
+        </p>
 
-            <td>{{ day.date_display }}</td>
+        <p>
+            <strong>Approved:</strong>
+            {{ dashboard_counts.approved }}
+        </p>
 
-            <td>{{ day.capacity_total }}</td>
+        <p>
+            <strong>Rejected:</strong>
+            {{ dashboard_counts.rejected }}
+        </p>
+    </section>
 
-            <td>{{ day.capacity_used }}</td>
+    <section class="capacity-overview">
+        <h2>Production Capacity</h2>
 
-            <td>{{ day.pending_quantity }}</td>
+        <table>
+            <thead>
+                <tr>
+                    <th>Day</th>
+                    <th>Production Date</th>
+                    <th>Total</th>
+                    <th>Approved</th>
+                    <th>Pending Verification</th>
+                    <th>Remaining</th>
+                    <th>Availability</th>
+                </tr>
+            </thead>
 
-            <td>{{ day.remaining_capacity }}</td>
+            <tbody>
+                {% for day in capacity_days %}
+                <tr>
+                    <td>{{ day.weekday }}</td>
 
-            <td>
-                {% if day.sold_out %}
-                    Sold out
-                {% else %}
-                    Available
-                {% endif %}
-            </td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
+                    <td>{{ day.date_display }}</td>
+
+                    <td>{{ day.capacity_total }}</td>
+
+                    <td>{{ day.capacity_used }}</td>
+
+                    <td>{{ day.pending_quantity }}</td>
+
+                    <td>{{ day.remaining_capacity }}</td>
+
+                    <td>
+                        {% if day.sold_out %}
+                            Sold out
+                        {% else %}
+                            Available
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+</div>
+
 
 <h2>Orders</h2>
-
 
 {% if orders %}
 

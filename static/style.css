@@ -1,0 +1,28 @@
+.dashboard-overview {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.order-summary {
+    flex: 0 0 15rem;
+}
+
+.capacity-overview {
+    flex: 1 1 40rem;
+    min-width: 0;
+    overflow-x: auto;
+}
+
+.capacity-overview table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.capacity-overview th,
+.capacity-overview td {
+    padding: 0.35rem 0.5rem;
+    text-align: left;
+    white-space: nowrap;
+}

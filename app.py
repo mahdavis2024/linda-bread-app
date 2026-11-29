@@ -838,6 +838,40 @@ def admin_orders():
         db.select(Order).order_by(Order.created_at.desc())
     ).scalars().all()
 
+    status_count_rows = db.session.execute(
+        db.select(
+            Order.status,
+            db.func.count(Order.id)
+        ).group_by(
+            Order.status
+        )
+    ).all()
+
+    status_counts = {
+        status: count
+        for status, count in status_count_rows
+    }
+
+    dashboard_counts = {
+        "all": len(orders),
+        "awaiting_payment": status_counts.get(
+            "AWAITING_PAYMENT",
+            0
+        ),
+        "pending_verification": status_counts.get(
+            "PENDING_VERIFICATION",
+            0
+        ),
+        "approved": status_counts.get(
+            "APPROVED",
+            0
+        ),
+        "rejected": status_counts.get(
+            "REJECTED",
+            0
+        )
+    }
+
     minimum_date, maximum_date = get_booking_window()
 
     ensure_booking_window_capacities(
@@ -854,7 +888,8 @@ def admin_orders():
         "admin_orders.html",
         title="Orders",
         orders=orders,
-        capacity_days=capacity_days
+        capacity_days=capacity_days,
+        dashboard_counts=dashboard_counts
     )
 
 
