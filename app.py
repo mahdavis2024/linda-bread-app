@@ -860,6 +860,11 @@ def admin_orders():
         ""
     ).strip()
 
+    proof_filter = request.args.get(
+        "proof",
+        ""
+    ).strip()
+
     allowed_statuses = {
         "AWAITING_PAYMENT",
         "PENDING_VERIFICATION",
@@ -869,6 +874,15 @@ def admin_orders():
 
     if status_filter not in allowed_statuses:
         status_filter = ""
+
+    allowed_proof_filters = {
+        "screenshot",
+        "reported_elsewhere",
+        "not_reported"
+    }
+
+    if proof_filter not in allowed_proof_filters:
+        proof_filter = ""
 
     delivery_date_value = None
 
@@ -927,6 +941,27 @@ def admin_orders():
     if delivery_date_value is not None:
         orders_query = orders_query.where(
             Order.delivery_date == delivery_date_value
+        )
+
+    if proof_filter == "screenshot":
+        orders_query = orders_query.where(
+            Order.screenshot_path.is_not(None)
+        )
+
+    elif proof_filter == "reported_elsewhere":
+        orders_query = orders_query.where(
+            Order.screenshot_path.is_(None),
+            Order.status.in_(
+                {
+                    "PENDING_VERIFICATION",
+                    "APPROVED"
+                }
+            )
+        )
+
+    elif proof_filter == "not_reported":
+        orders_query = orders_query.where(
+            Order.status == "AWAITING_PAYMENT"
         )
 
     orders_query = orders_query.order_by(
@@ -994,7 +1029,8 @@ def admin_orders():
         sort_direction=sort_direction,
         search_text=search_text,
         status_filter=status_filter,
-        delivery_date_filter=delivery_date_filter
+        delivery_date_filter=delivery_date_filter,
+        proof_filter=proof_filter
     )
 
 

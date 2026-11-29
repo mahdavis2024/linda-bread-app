@@ -202,6 +202,51 @@
         value="{{ delivery_date_filter }}"
     >
 
+    <label for="proof">
+        Payment Proof:
+    </label>
+
+    <select
+        id="proof"
+        name="proof"
+    >
+        <option
+            value=""
+            {% if not proof_filter %}
+                selected
+            {% endif %}
+        >
+            All proof types
+        </option>
+
+        <option
+            value="screenshot"
+            {% if proof_filter == "screenshot" %}
+                selected
+            {% endif %}
+        >
+            Screenshot uploaded
+        </option>
+
+        <option
+            value="reported_elsewhere"
+            {% if proof_filter == "reported_elsewhere" %}
+                selected
+            {% endif %}
+        >
+            Reported elsewhere
+        </option>
+
+        <option
+            value="not_reported"
+            {% if proof_filter == "not_reported" %}
+                selected
+            {% endif %}
+        >
+            No payment reported
+        </option>
+    </select>
+
     <label for="sort">
         Sort by:
     </label>
@@ -500,6 +545,7 @@
         search_text
         or status_filter
         or delivery_date_filter
+        or proof_filter
     %}
         <p>
             No orders match the current search and filters.
