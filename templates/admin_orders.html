@@ -247,97 +247,6 @@
         </option>
     </select>
 
-    <label for="sort">
-        Sort by:
-    </label>
-
-    <select
-        id="sort"
-        name="sort"
-    >
-        <option
-            value="created_at"
-            {% if sort_name == "created_at" %}
-                selected
-            {% endif %}
-        >
-            Ordered At
-        </option>
-
-        <option
-            value="delivery_date"
-            {% if sort_name == "delivery_date" %}
-                selected
-            {% endif %}
-        >
-            Delivery Date
-        </option>
-
-        <option
-            value="customer_name"
-            {% if sort_name == "customer_name" %}
-                selected
-            {% endif %}
-        >
-            Customer
-        </option>
-
-        <option
-            value="quantity"
-            {% if sort_name == "quantity" %}
-                selected
-            {% endif %}
-        >
-            Quantity
-        </option>
-
-        <option
-            value="amount"
-            {% if sort_name == "amount" %}
-                selected
-            {% endif %}
-        >
-            Amount
-        </option>
-
-        <option
-            value="status"
-            {% if sort_name == "status" %}
-                selected
-            {% endif %}
-        >
-            Status
-        </option>
-
-    </select>
-
-    <label for="direction">
-        Direction:
-    </label>
-
-    <select
-        id="direction"
-        name="direction"
-    >
-        <option
-            value="desc"
-            {% if sort_direction == "desc" %}
-                selected
-            {% endif %}
-        >
-            Descending
-        </option>
-
-        <option
-            value="asc"
-            {% if sort_direction == "asc" %}
-                selected
-            {% endif %}
-        >
-            Ascending
-        </option>
-    </select>
-
     <button type="submit">
         Apply
     </button>
@@ -349,20 +258,160 @@
 
 {% if orders %}
 
-    <table>
+    <table  id="orders-table">
         <thead>
             <tr>
                 <th>ID</th>
                 <th>Code</th>
-                <th>Ordered At</th>
-                <th>Customer</th>
+                <th
+                    scope="col"
+                    id="ordered-at-heading"
+                >
+                    <button
+                        type="button"
+                        class="table-sort-button"
+                        data-column-index="2"
+                        data-sort-type="text"
+                        data-column-label="ordered time"
+                    >
+                        Ordered At
+
+                        <span
+                            class="sort-indicator"
+                            aria-hidden="true"
+                        >
+                            ▲▼
+                        </span>
+                    </button>
+                </th>
+                <th scope="col">
+                    <button
+                        type="button"
+                        class="table-sort-button"
+                        data-column-index="3"
+                        data-sort-type="text"
+                        data-column-label="customer name"
+                    >
+                        Customer
+
+                        <span
+                            class="sort-indicator"
+                            aria-hidden="true"
+                        >
+                            ▲▼
+                        </span>
+                    </button>
+                </th>
                 <th>Phone</th>
-                <th>Delivery Date</th>
-                <th>Quantity</th>
-                <th>Amount</th>
-                <th>Status</th>
-                <th>Approved At</th>
-                <th>Rejected At</th>
+                <th scope="col">
+                    <button
+                        type="button"
+                        class="table-sort-button"
+                        data-column-index="5"
+                        data-sort-type="text"
+                        data-column-label="delivery date"
+                    >
+                        Delivery Date
+
+                        <span
+                            class="sort-indicator"
+                            aria-hidden="true"
+                        >
+                            ▲▼
+                        </span>
+                    </button>
+                </th>
+
+                <th scope="col">
+                    <button
+                        type="button"
+                        class="table-sort-button"
+                        data-column-index="6"
+                        data-sort-type="number"
+                        data-column-label="quantity"
+                    >
+                        Quantity
+
+                        <span
+                            class="sort-indicator"
+                            aria-hidden="true"
+                        >
+                            ▲▼
+                        </span>
+                    </button>
+                </th>
+                <th scope="col">
+                    <button
+                        type="button"
+                        class="table-sort-button"
+                        data-column-index="7"
+                        data-sort-type="number"
+                        data-column-label="amount"
+                    >
+                        Amount
+
+                        <span
+                            class="sort-indicator"
+                            aria-hidden="true"
+                        >
+                            ▲▼
+                        </span>
+                    </button>
+                </th>
+                <th scope="col">
+                    <button
+                        type="button"
+                        class="table-sort-button"
+                        data-column-index="8"
+                        data-sort-type="text"
+                        data-column-label="status"
+                    >
+                        Status
+
+                        <span
+                            class="sort-indicator"
+                            aria-hidden="true"
+                        >
+                            ▲▼
+                        </span>
+                    </button>
+                </th>
+                <th scope="col">
+                    <button
+                        type="button"
+                        class="table-sort-button"
+                        data-column-index="9"
+                        data-sort-type="text"
+                        data-column-label="approval time"
+                    >
+                        Approved At
+
+                        <span
+                            class="sort-indicator"
+                            aria-hidden="true"
+                        >
+                            ▲▼
+                        </span>
+                    </button>
+                </th>
+                <th scope="col">
+                    <button
+                        type="button"
+                        class="table-sort-button"
+                        data-column-index="10"
+                        data-sort-type="text"
+                        data-column-label="rejection time"
+                    >
+                        Rejected At
+
+                        <span
+                            class="sort-indicator"
+                            aria-hidden="true"
+                        >
+                            ▲▼
+                        </span>
+                    </button>
+                </th>
                 <th>Rejection Reason</th>
                 <th>Payment Proof</th>
                 <th>Actions</th>
@@ -374,12 +423,28 @@
             <tr>
                 <td>{{ order.id }}</td>
                 <td>{{ order.order_code }}</td>
-                <td>{{ order.created_at | portugal_datetime }}</td>
+                <td
+                    data-sort-value="{{
+                        order.created_at.strftime(
+                            '%Y-%m-%dT%H:%M:%S'
+                        )
+                    }}"
+                >
+                    {{ order.created_at | portugal_datetime }}
+                </td>
                 <td>{{ order.customer_name }}</td>
                 <td>{{ order.phone }}</td>
-                <td>{{ order.delivery_date.strftime("%d-%m-%Y") }}</td>
+                <td
+                    data-sort-value="{{
+                        order.delivery_date.isoformat()
+                    }}"
+                >
+                    {{ order.delivery_date.strftime("%d-%m-%Y") }}
+                </td>
                 <td>{{ order.quantity }}</td>
-                <td>€{{ "%.2f" | format(order.amount_cents / 100) }}</td>
+                <td data-sort-value="{{ order.amount_cents }}">
+                    €{{ "%.2f" | format(order.amount_cents / 100) }}
+                </td>
                 <td>{{ order.status }}</td>
                 <td>
                     {% if order.approved_at %}
@@ -388,7 +453,15 @@
                         —
                     {% endif %}
                 </td>
-                <td>
+                <td
+                    data-sort-value="{{
+                        order.rejected_at.strftime(
+                            '%Y-%m-%dT%H:%M:%S'
+                        )
+                        if order.rejected_at
+                        else ''
+                    }}"
+                >
                     {% if order.rejected_at %}
                         {{ order.rejected_at | portugal_datetime }}
                     {% else %}
@@ -539,6 +612,11 @@
         </tbody>
     </table>
 
+    <p
+        id="table-sort-message"
+        aria-live="polite"
+    ></p>
+
 {% else %}
 
     {% if
@@ -555,5 +633,13 @@
     {% endif %}
 
 {% endif %}
+
+<script
+    src="{{ url_for(
+        'static',
+        filename='admin_orders.js'
+    ) }}"
+    defer
+></script>
 
 {% endblock %}

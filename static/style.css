@@ -26,3 +26,24 @@
     text-align: left;
     white-space: nowrap;
 }
+
+.table-sort-button {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: inherit;
+    cursor: pointer;
+    padding: 0.25rem;
+}
+
+.table-sort-button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.sort-indicator {
+    display: inline-block;
+    margin-left: 0.25rem;
+    font-size: 0.7em;
+}
