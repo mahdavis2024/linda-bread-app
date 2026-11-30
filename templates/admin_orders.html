@@ -2,644 +2,768 @@
 
 {% block content %}
 
-<h1>Admin Dashboard</h1>
+<div class="admin-page">
+    <header class="admin-header">
+        <h1>Admin Dashboard</h1>
 
-<nav aria-label="Admin navigation">
-    <a href="{{ url_for('admin_orders') }}">
-        Orders and Capacity
-    </a>
+        <nav aria-label="Admin navigation">
+            <a href="{{ url_for('admin_orders') }}">
+                Orders and Capacity
+            </a>
 
-    |
+            |
 
-    <a href="{{ url_for('admin_settings') }}">
-        Payment Settings
-    </a>
-</nav>
+            <a href="{{ url_for('admin_settings') }}">
+                Payment Settings
+            </a>
+        </nav>
 
-<form
-    method="POST"
-    action="{{ url_for('admin_logout') }}"
->
-    <input
-        type="hidden"
-        name="csrf_token"
-        value="{{ csrf_token() }}"
+        <form
+            method="POST"
+            action="{{ url_for('admin_logout') }}"
+        >
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token() }}"
+            >
+
+            <button type="submit">
+                Log Out
+            </button>
+        </form>
+    </header>
+
+    <hr>
+
+    <div class="dashboard-overview">
+        <section class="order-summary">
+            <h2>Order Summary</h2>
+
+            <p>
+                <strong>All orders:</strong>
+                {{ dashboard_counts.all }}
+            </p>
+
+            <p>
+                <strong>Awaiting payment:</strong>
+                {{ dashboard_counts.awaiting_payment }}
+            </p>
+
+            <p>
+                <strong>Pending verification:</strong>
+                {{ dashboard_counts.pending_verification }}
+            </p>
+
+            <p>
+                <strong>Approved:</strong>
+                {{ dashboard_counts.approved }}
+            </p>
+
+            <p>
+                <strong>Rejected:</strong>
+                {{ dashboard_counts.rejected }}
+            </p>
+        </section>
+
+        <section class="capacity-overview">
+            <h2>Production Capacity</h2>
+
+            <table class="admin-table capacity-table">
+                <thead>
+                    <tr>
+                        <th>Day</th>
+                        <th>Production Date</th>
+                        <th>Total</th>
+                        <th>Approved</th>
+                        <th>Pending Verification</th>
+                        <th>Remaining</th>
+                        <th>Availability</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for day in capacity_days %}
+                    <tr>
+                        <td>{{ day.weekday }}</td>
+
+                        <td>{{ day.date_display }}</td>
+
+                        <td>{{ day.capacity_total }}</td>
+
+                        <td>{{ day.capacity_used }}</td>
+
+                        <td>{{ day.pending_quantity }}</td>
+
+                        <td>{{ day.remaining_capacity }}</td>
+
+                        <td>
+                            {% if day.sold_out %}
+                                Sold out
+                            {% else %}
+                                Available
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+
+    </div>
+
+
+    <h2 id="orders-heading">Orders</h2>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="admin-messages">
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <form
+        class="orders-filter-bar"
+        method="GET"
+        action="{{ url_for('admin_orders') }}"
     >
 
-    <button type="submit">
-        Log Out
-    </button>
-</form>
+        <label for="search">
+            Search:
+        </label>
 
-<hr>
+        <input
+            type="search"
+            id="search"
+            name="search"
+            value="{{ search_text }}"
+            placeholder="Code, customer, or phone"
+        >
 
-{% with messages = get_flashed_messages() %}
-    {% if messages %}
-        {% for message in messages %}
-            <p>{{ message }}</p>
-        {% endfor %}
-    {% endif %}
-{% endwith %}
+        <label for="status">
+            Status:
+        </label>
 
-<div class="dashboard-overview">
-    <section class="order-summary">
-        <h2>Order Summary</h2>
+        <select
+            id="status"
+            name="status"
+        >
+            <option
+                value=""
+                {% if not status_filter %}
+                    selected
+                {% endif %}
+            >
+                All statuses
+            </option>
 
-        <p>
-            <strong>All orders:</strong>
-            {{ dashboard_counts.all }}
-        </p>
+            <option
+                value="AWAITING_PAYMENT"
+                {% if status_filter == "AWAITING_PAYMENT" %}
+                    selected
+                {% endif %}
+            >
+                Awaiting Payment
+            </option>
 
-        <p>
-            <strong>Awaiting payment:</strong>
-            {{ dashboard_counts.awaiting_payment }}
-        </p>
+            <option
+                value="PENDING_VERIFICATION"
+                {% if status_filter == "PENDING_VERIFICATION" %}
+                    selected
+                {% endif %}
+            >
+                Pending Verification
+            </option>
 
-        <p>
-            <strong>Pending verification:</strong>
-            {{ dashboard_counts.pending_verification }}
-        </p>
+            <option
+                value="APPROVED"
+                {% if status_filter == "APPROVED" %}
+                    selected
+                {% endif %}
+            >
+                Approved
+            </option>
 
-        <p>
-            <strong>Approved:</strong>
-            {{ dashboard_counts.approved }}
-        </p>
+            <option
+                value="REJECTED"
+                {% if status_filter == "REJECTED" %}
+                    selected
+                {% endif %}
+            >
+                Rejected
+            </option>
+        </select>
 
-        <p>
-            <strong>Rejected:</strong>
-            {{ dashboard_counts.rejected }}
-        </p>
-    </section>
+        <label for="delivery_date">
+            Delivery Date:
+        </label>
 
-    <section class="capacity-overview">
-        <h2>Production Capacity</h2>
+        <input
+            type="date"
+            id="delivery_date"
+            name="delivery_date"
+            value="{{ delivery_date_filter }}"
+        >
 
-        <table>
+        <label for="proof">
+            Payment Proof:
+        </label>
+
+        <select
+            id="proof"
+            name="proof"
+        >
+            <option
+                value=""
+                {% if not proof_filter %}
+                    selected
+                {% endif %}
+            >
+                All proof types
+            </option>
+
+            <option
+                value="screenshot"
+                {% if proof_filter == "screenshot" %}
+                    selected
+                {% endif %}
+            >
+                Screenshot uploaded
+            </option>
+
+            <option
+                value="reported_elsewhere"
+                {% if proof_filter == "reported_elsewhere" %}
+                    selected
+                {% endif %}
+            >
+                Reported elsewhere
+            </option>
+
+            <option
+                value="not_reported"
+                {% if proof_filter == "not_reported" %}
+                    selected
+                {% endif %}
+            >
+                No payment reported
+            </option>
+        </select>
+
+        <label for="rejection_reason">
+            Rejection Reason:
+        </label>
+
+        <select
+            id="rejection_reason"
+            name="rejection_reason"
+        >
+            <option
+                value=""
+                {% if not rejection_reason_filter %}
+                    selected
+                {% endif %}
+            >
+                All reasons
+            </option>
+
+            <option
+                value="Payment not received"
+                {% if rejection_reason_filter == "Payment not received" %}
+                    selected
+                {% endif %}
+            >
+                Payment not received
+            </option>
+
+            <option
+                value="Invalid payment proof"
+                {% if rejection_reason_filter == "Invalid payment proof" %}
+                    selected
+                {% endif %}
+            >
+                Invalid payment proof
+            </option>
+
+            <option
+                value="Customer cancelled"
+                {% if rejection_reason_filter == "Customer cancelled" %}
+                    selected
+                {% endif %}
+            >
+                Customer cancelled
+            </option>
+
+            <option
+                value="Duplicate order"
+                {% if rejection_reason_filter == "Duplicate order" %}
+                    selected
+                {% endif %}
+            >
+                Duplicate order
+            </option>
+
+            <option
+                value="Production unavailable"
+                {% if rejection_reason_filter == "Production unavailable" %}
+                    selected
+                {% endif %}
+            >
+                Production unavailable
+            </option>
+
+            <option
+                value="Other"
+                {% if rejection_reason_filter == "Other" %}
+                    selected
+                {% endif %}
+            >
+                Other
+            </option>
+        </select>
+
+        <div class="filter-actions">
+            <button type="submit">
+                Apply
+            </button>
+
+            <a href="{{ url_for('admin_orders') }}">
+                Reset
+            </a>
+        </div>
+    </form>
+
+    {% if orders %}
+
+        <table
+            id="orders-table"
+            class="admin-table orders-table"
+        >
             <thead>
                 <tr>
-                    <th>Day</th>
-                    <th>Production Date</th>
-                    <th>Total</th>
-                    <th>Approved</th>
-                    <th>Pending Verification</th>
-                    <th>Remaining</th>
-                    <th>Availability</th>
+                    <th>ID</th>
+                    <th>Code</th>
+                    <th
+                        scope="col"
+                        id="ordered-at-heading"
+                    >
+                        <button
+                            type="button"
+                            class="table-sort-button"
+                            data-column-index="2"
+                            data-sort-type="text"
+                            data-column-label="ordered time"
+                        >
+                            Ordered At
+
+                            <span
+                                class="sort-indicator"
+                                aria-hidden="true"
+                            >
+                                ▲▼
+                            </span>
+                        </button>
+                    </th>
+                    <th scope="col">
+                        <button
+                            type="button"
+                            class="table-sort-button"
+                            data-column-index="3"
+                            data-sort-type="text"
+                            data-column-label="customer name"
+                        >
+                            Customer
+
+                            <span
+                                class="sort-indicator"
+                                aria-hidden="true"
+                            >
+                                ▲▼
+                            </span>
+                        </button>
+                    </th>
+                    <th>Phone</th>
+                    <th scope="col">
+                        <button
+                            type="button"
+                            class="table-sort-button"
+                            data-column-index="5"
+                            data-sort-type="text"
+                            data-column-label="delivery date"
+                        >
+                            Delivery Date
+
+                            <span
+                                class="sort-indicator"
+                                aria-hidden="true"
+                            >
+                                ▲▼
+                            </span>
+                        </button>
+                    </th>
+
+                    <th scope="col">
+                        <button
+                            type="button"
+                            class="table-sort-button"
+                            data-column-index="6"
+                            data-sort-type="number"
+                            data-column-label="quantity"
+                        >
+                            Quantity
+
+                            <span
+                                class="sort-indicator"
+                                aria-hidden="true"
+                            >
+                                ▲▼
+                            </span>
+                        </button>
+                    </th>
+                    <th scope="col">
+                        <button
+                            type="button"
+                            class="table-sort-button"
+                            data-column-index="7"
+                            data-sort-type="number"
+                            data-column-label="amount"
+                        >
+                            Amount
+
+                            <span
+                                class="sort-indicator"
+                                aria-hidden="true"
+                            >
+                                ▲▼
+                            </span>
+                        </button>
+                    </th>
+                    <th scope="col">
+                        <button
+                            type="button"
+                            class="table-sort-button"
+                            data-column-index="8"
+                            data-sort-type="text"
+                            data-column-label="status"
+                        >
+                            Status
+
+                            <span
+                                class="sort-indicator"
+                                aria-hidden="true"
+                            >
+                                ▲▼
+                            </span>
+                        </button>
+                    </th>
+                    <th scope="col">
+                        <button
+                            type="button"
+                            class="table-sort-button"
+                            data-column-index="9"
+                            data-sort-type="text"
+                            data-column-label="approval time"
+                        >
+                            Approved At
+
+                            <span
+                                class="sort-indicator"
+                                aria-hidden="true"
+                            >
+                                ▲▼
+                            </span>
+                        </button>
+                    </th>
+                    <th scope="col">
+                        <button
+                            type="button"
+                            class="table-sort-button"
+                            data-column-index="10"
+                            data-sort-type="text"
+                            data-column-label="rejection time"
+                        >
+                            Rejected At
+
+                            <span
+                                class="sort-indicator"
+                                aria-hidden="true"
+                            >
+                                ▲▼
+                            </span>
+                        </button>
+                    </th>
+                    <th scope="col">
+                        <button
+                            type="button"
+                            class="table-sort-button"
+                            data-column-index="11"
+                            data-sort-type="text"
+                            data-column-label="rejection reason"
+                        >
+                            Rejection Reason
+
+                            <span
+                                class="sort-indicator"
+                                aria-hidden="true"
+                            >
+                                ▲▼
+                            </span>
+                        </button>
+                    </th>
+                    <th>Payment Proof</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
 
             <tbody>
-                {% for day in capacity_days %}
+                {% for order in orders %}
                 <tr>
-                    <td>{{ day.weekday }}</td>
-
-                    <td>{{ day.date_display }}</td>
-
-                    <td>{{ day.capacity_total }}</td>
-
-                    <td>{{ day.capacity_used }}</td>
-
-                    <td>{{ day.pending_quantity }}</td>
-
-                    <td>{{ day.remaining_capacity }}</td>
-
-                    <td>
-                        {% if day.sold_out %}
-                            Sold out
+                    <td>{{ order.id }}</td>
+                    <td>{{ order.order_code }}</td>
+                    <td
+                        data-sort-value="{{
+                            order.created_at.strftime(
+                                '%Y-%m-%dT%H:%M:%S'
+                            )
+                        }}"
+                    >
+                        {{ order.created_at | portugal_datetime }}
+                    </td>
+                    <td>{{ order.customer_name }}</td>
+                    <td>{{ order.phone }}</td>
+                    <td
+                        data-sort-value="{{
+                            order.delivery_date.isoformat()
+                        }}"
+                    >
+                        {{ order.delivery_date.strftime("%d-%m-%Y") }}
+                    </td>
+                    <td>{{ order.quantity }}</td>
+                    <td data-sort-value="{{ order.amount_cents }}">
+                        €{{ "%.2f" | format(order.amount_cents / 100) }}
+                    </td>
+                    <td>{{ order.status }}</td>
+                    <td
+                        data-sort-value="{{
+                            order.approved_at.strftime(
+                                '%Y-%m-%dT%H:%M:%S'
+                            )
+                            if order.approved_at
+                            else ''
+                        }}"
+                    >
+                        {% if order.approved_at %}
+                            {{ order.approved_at | portugal_datetime }}
                         {% else %}
-                            Available
+                            —
                         {% endif %}
+                    </td>
+                    <td
+                        data-sort-value="{{
+                            order.rejected_at.strftime(
+                                '%Y-%m-%dT%H:%M:%S'
+                            )
+                            if order.rejected_at
+                            else ''
+                        }}"
+                    >
+                        {% if order.rejected_at %}
+                            {{ order.rejected_at | portugal_datetime }}
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+                    <td
+                        data-sort-value="{{
+                            order.rejection_reason
+                            if order.rejection_reason
+                            else ''
+                        }}"
+                    >
+                        {% if order.rejection_reason %}
+                            {{ order.rejection_reason }}
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if order.screenshot_path %}
+                            <a
+                                href="{{ url_for(
+                                    'admin_payment_proof',
+                                    order_code=order.order_code
+                                ) }}"
+                                target="_blank"
+                            >
+                                View Screenshot
+                            </a>
+                        {% elif order.status == "PENDING_VERIFICATION" %}
+                            Reported elsewhere
+                        {% else %}
+                            Not uploaded
+                        {% endif %}
+                    </td>
+                    <td>
+                        <form
+                            method="POST"
+                            action="{{ url_for(
+                                'admin_order_action',
+                                order_code=order.order_code
+                            ) }}"
+                        >
+                            <input
+                                type="hidden"
+                                name="csrf_token"
+                                value="{{ csrf_token() }}"
+                            >
+                            
+                            <div class="action-choice-fields">
+                                <label
+                                    for="action-{{ order.id }}"
+                                >
+                                    Action:
+                                </label>
+
+                                <select
+                                    id="action-{{ order.id }}"
+                                    class="order-action-select"
+                                    name="action"
+                                    required
+                                >
+                                    <option value="">
+                                        Select action
+                                    </option>
+
+                                    <option
+                                        value="mark_payment_reported"
+                                        {% if order.status != "AWAITING_PAYMENT" %}
+                                            disabled
+                                        {% endif %}
+                                    >
+                                        Mark payment reported
+                                    </option>
+
+                                    <option
+                                        value="undo_payment_reported"
+                                        {% if
+                                            order.status != "PENDING_VERIFICATION"
+                                            or order.screenshot_path
+                                        %}
+                                            disabled
+                                        {% endif %}
+                                    >
+                                        Undo payment reported
+                                    </option>
+
+                                    <option
+                                        value="approve"
+                                        {% if order.status != "PENDING_VERIFICATION" %}
+                                            disabled
+                                        {% endif %}
+                                    >
+                                        Approve order
+                                    </option>
+
+                                    <option
+                                        value="reject"
+                                        {% if order.status not in [
+                                            "AWAITING_PAYMENT",
+                                            "PENDING_VERIFICATION"
+                                        ] %}
+                                            disabled
+                                        {% endif %}
+                                    >
+                                        Reject order
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div
+                                class="rejection-reason-fields"
+                                hidden
+                            >
+                                <label for="rejection-reason-{{ order.id }}">
+                                    Rejection reason:
+                                </label>
+
+                                <select
+                                    id="rejection-reason-{{ order.id }}"
+                                    name="rejection_reason"
+                                >
+                                    <option value="">
+                                        Select if rejecting
+                                    </option>
+
+                                    <option value="Payment not received">
+                                        Payment not received
+                                    </option>
+
+                                    <option value="Invalid payment proof">
+                                        Invalid payment proof
+                                    </option>
+
+                                    <option value="Customer cancelled">
+                                        Customer cancelled
+                                    </option>
+
+                                    <option value="Duplicate order">
+                                        Duplicate order
+                                    </option>
+
+                                    <option value="Production unavailable">
+                                        Production unavailable
+                                    </option>
+
+                                    <option value="Other">
+                                        Other
+                                    </option>
+                                </select>
+                            </div>
+                            
+
+                            <button type="submit">
+                                Apply
+                            </button>
+                        </form>
                     </td>
                 </tr>
                 {% endfor %}
             </tbody>
         </table>
-    </section>
 
-</div>
+        <p
+            id="table-sort-message"
+            aria-live="polite"
+        ></p>
 
-
-<h2>Orders</h2>
-
-<form
-    method="GET"
-    action="{{ url_for('admin_orders') }}"
->
-
-    <label for="search">
-        Search:
-    </label>
-
-    <input
-        type="search"
-        id="search"
-        name="search"
-        value="{{ search_text }}"
-        placeholder="Code, customer, or phone"
-    >
-
-    <label for="status">
-        Status:
-    </label>
-
-    <select
-        id="status"
-        name="status"
-    >
-        <option
-            value=""
-            {% if not status_filter %}
-                selected
-            {% endif %}
-        >
-            All statuses
-        </option>
-
-        <option
-            value="AWAITING_PAYMENT"
-            {% if status_filter == "AWAITING_PAYMENT" %}
-                selected
-            {% endif %}
-        >
-            Awaiting Payment
-        </option>
-
-        <option
-            value="PENDING_VERIFICATION"
-            {% if status_filter == "PENDING_VERIFICATION" %}
-                selected
-            {% endif %}
-        >
-            Pending Verification
-        </option>
-
-        <option
-            value="APPROVED"
-            {% if status_filter == "APPROVED" %}
-                selected
-            {% endif %}
-        >
-            Approved
-        </option>
-
-        <option
-            value="REJECTED"
-            {% if status_filter == "REJECTED" %}
-                selected
-            {% endif %}
-        >
-            Rejected
-        </option>
-    </select>
-
-    <label for="delivery_date">
-        Delivery Date:
-    </label>
-
-    <input
-        type="date"
-        id="delivery_date"
-        name="delivery_date"
-        value="{{ delivery_date_filter }}"
-    >
-
-    <label for="proof">
-        Payment Proof:
-    </label>
-
-    <select
-        id="proof"
-        name="proof"
-    >
-        <option
-            value=""
-            {% if not proof_filter %}
-                selected
-            {% endif %}
-        >
-            All proof types
-        </option>
-
-        <option
-            value="screenshot"
-            {% if proof_filter == "screenshot" %}
-                selected
-            {% endif %}
-        >
-            Screenshot uploaded
-        </option>
-
-        <option
-            value="reported_elsewhere"
-            {% if proof_filter == "reported_elsewhere" %}
-                selected
-            {% endif %}
-        >
-            Reported elsewhere
-        </option>
-
-        <option
-            value="not_reported"
-            {% if proof_filter == "not_reported" %}
-                selected
-            {% endif %}
-        >
-            No payment reported
-        </option>
-    </select>
-
-    <button type="submit">
-        Apply
-    </button>
-
-    <a href="{{ url_for('admin_orders') }}">
-        Reset
-    </a>
-</form>
-
-{% if orders %}
-
-    <table  id="orders-table">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Code</th>
-                <th
-                    scope="col"
-                    id="ordered-at-heading"
-                >
-                    <button
-                        type="button"
-                        class="table-sort-button"
-                        data-column-index="2"
-                        data-sort-type="text"
-                        data-column-label="ordered time"
-                    >
-                        Ordered At
-
-                        <span
-                            class="sort-indicator"
-                            aria-hidden="true"
-                        >
-                            ▲▼
-                        </span>
-                    </button>
-                </th>
-                <th scope="col">
-                    <button
-                        type="button"
-                        class="table-sort-button"
-                        data-column-index="3"
-                        data-sort-type="text"
-                        data-column-label="customer name"
-                    >
-                        Customer
-
-                        <span
-                            class="sort-indicator"
-                            aria-hidden="true"
-                        >
-                            ▲▼
-                        </span>
-                    </button>
-                </th>
-                <th>Phone</th>
-                <th scope="col">
-                    <button
-                        type="button"
-                        class="table-sort-button"
-                        data-column-index="5"
-                        data-sort-type="text"
-                        data-column-label="delivery date"
-                    >
-                        Delivery Date
-
-                        <span
-                            class="sort-indicator"
-                            aria-hidden="true"
-                        >
-                            ▲▼
-                        </span>
-                    </button>
-                </th>
-
-                <th scope="col">
-                    <button
-                        type="button"
-                        class="table-sort-button"
-                        data-column-index="6"
-                        data-sort-type="number"
-                        data-column-label="quantity"
-                    >
-                        Quantity
-
-                        <span
-                            class="sort-indicator"
-                            aria-hidden="true"
-                        >
-                            ▲▼
-                        </span>
-                    </button>
-                </th>
-                <th scope="col">
-                    <button
-                        type="button"
-                        class="table-sort-button"
-                        data-column-index="7"
-                        data-sort-type="number"
-                        data-column-label="amount"
-                    >
-                        Amount
-
-                        <span
-                            class="sort-indicator"
-                            aria-hidden="true"
-                        >
-                            ▲▼
-                        </span>
-                    </button>
-                </th>
-                <th scope="col">
-                    <button
-                        type="button"
-                        class="table-sort-button"
-                        data-column-index="8"
-                        data-sort-type="text"
-                        data-column-label="status"
-                    >
-                        Status
-
-                        <span
-                            class="sort-indicator"
-                            aria-hidden="true"
-                        >
-                            ▲▼
-                        </span>
-                    </button>
-                </th>
-                <th scope="col">
-                    <button
-                        type="button"
-                        class="table-sort-button"
-                        data-column-index="9"
-                        data-sort-type="text"
-                        data-column-label="approval time"
-                    >
-                        Approved At
-
-                        <span
-                            class="sort-indicator"
-                            aria-hidden="true"
-                        >
-                            ▲▼
-                        </span>
-                    </button>
-                </th>
-                <th scope="col">
-                    <button
-                        type="button"
-                        class="table-sort-button"
-                        data-column-index="10"
-                        data-sort-type="text"
-                        data-column-label="rejection time"
-                    >
-                        Rejected At
-
-                        <span
-                            class="sort-indicator"
-                            aria-hidden="true"
-                        >
-                            ▲▼
-                        </span>
-                    </button>
-                </th>
-                <th>Rejection Reason</th>
-                <th>Payment Proof</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-
-        <tbody>
-            {% for order in orders %}
-            <tr>
-                <td>{{ order.id }}</td>
-                <td>{{ order.order_code }}</td>
-                <td
-                    data-sort-value="{{
-                        order.created_at.strftime(
-                            '%Y-%m-%dT%H:%M:%S'
-                        )
-                    }}"
-                >
-                    {{ order.created_at | portugal_datetime }}
-                </td>
-                <td>{{ order.customer_name }}</td>
-                <td>{{ order.phone }}</td>
-                <td
-                    data-sort-value="{{
-                        order.delivery_date.isoformat()
-                    }}"
-                >
-                    {{ order.delivery_date.strftime("%d-%m-%Y") }}
-                </td>
-                <td>{{ order.quantity }}</td>
-                <td data-sort-value="{{ order.amount_cents }}">
-                    €{{ "%.2f" | format(order.amount_cents / 100) }}
-                </td>
-                <td>{{ order.status }}</td>
-                <td>
-                    {% if order.approved_at %}
-                        {{ order.approved_at | portugal_datetime }}
-                    {% else %}
-                        —
-                    {% endif %}
-                </td>
-                <td
-                    data-sort-value="{{
-                        order.rejected_at.strftime(
-                            '%Y-%m-%dT%H:%M:%S'
-                        )
-                        if order.rejected_at
-                        else ''
-                    }}"
-                >
-                    {% if order.rejected_at %}
-                        {{ order.rejected_at | portugal_datetime }}
-                    {% else %}
-                        —
-                    {% endif %}
-                </td>
-
-                <td>
-                    {% if order.rejection_reason %}
-                        {{ order.rejection_reason }}
-                    {% else %}
-                        —
-                    {% endif %}
-                </td>
-                <td>
-                    {% if order.screenshot_path %}
-                        <a
-                            href="{{ url_for(
-                                'admin_payment_proof',
-                                order_code=order.order_code
-                            ) }}"
-                            target="_blank"
-                        >
-                            View Screenshot
-                        </a>
-                    {% elif order.status == "PENDING_VERIFICATION" %}
-                        Reported elsewhere
-                    {% else %}
-                        Not uploaded
-                    {% endif %}
-                </td>
-                <td>
-                    <form
-                        method="POST"
-                        action="{{ url_for(
-                            'admin_order_action',
-                            order_code=order.order_code
-                        ) }}"
-                    >
-                        <input
-                            type="hidden"
-                            name="csrf_token"
-                            value="{{ csrf_token() }}"
-                        >
-
-                        <label
-                            for="action-{{ order.id }}"
-                        >
-                            Action:
-                        </label>
-
-                        <select
-                            id="action-{{ order.id }}"
-                            name="action"
-                            required
-                        >
-                            <option value="">
-                                Select action
-                            </option>
-
-                            <option
-                                value="mark_payment_reported"
-                                {% if order.status != "AWAITING_PAYMENT" %}
-                                    disabled
-                                {% endif %}
-                            >
-                                Mark payment reported
-                            </option>
-
-                            <option
-                                value="undo_payment_reported"
-                                {% if
-                                    order.status != "PENDING_VERIFICATION"
-                                    or order.screenshot_path
-                                %}
-                                    disabled
-                                {% endif %}
-                            >
-                                Undo payment reported
-                            </option>
-
-                            <option
-                                value="approve"
-                                {% if order.status != "PENDING_VERIFICATION" %}
-                                    disabled
-                                {% endif %}
-                            >
-                                Approve order
-                            </option>
-
-                            <option
-                                value="reject"
-                                {% if order.status not in [
-                                    "AWAITING_PAYMENT",
-                                    "PENDING_VERIFICATION"
-                                ] %}
-                                    disabled
-                                {% endif %}
-                            >
-                                Reject order
-                            </option>
-                        </select>
-
-                        <label for="rejection-reason-{{ order.id }}">
-                            Rejection reason:
-                        </label>
-
-                        <select
-                            id="rejection-reason-{{ order.id }}"
-                            name="rejection_reason"
-                        >
-                            <option value="">
-                                Select if rejecting
-                            </option>
-
-                            <option value="Payment not received">
-                                Payment not received
-                            </option>
-
-                            <option value="Invalid payment proof">
-                                Invalid payment proof
-                            </option>
-
-                            <option value="Customer cancelled">
-                                Customer cancelled
-                            </option>
-
-                            <option value="Duplicate order">
-                                Duplicate order
-                            </option>
-
-                            <option value="Production unavailable">
-                                Production unavailable
-                            </option>
-
-                            <option value="Other">
-                                Other
-                            </option>
-                        </select>
-
-                        <button type="submit">
-                            Apply
-                        </button>
-                    </form>
-                </td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-
-    <p
-        id="table-sort-message"
-        aria-live="polite"
-    ></p>
-
-{% else %}
-
-    {% if
-        search_text
-        or status_filter
-        or delivery_date_filter
-        or proof_filter
-    %}
-        <p>
-            No orders match the current search and filters.
-        </p>
     {% else %}
-        <p>No orders have been received yet.</p>
+
+        {% if
+            search_text
+            or status_filter
+            or delivery_date_filter
+            or proof_filter
+            or rejection_reason_filter
+        %}
+            <p>
+                No orders match the current search and filters.
+            </p>
+        {% else %}
+            <p>No orders have been received yet.</p>
+        {% endif %}
+
     {% endif %}
 
-{% endif %}
-
-<script
-    src="{{ url_for(
-        'static',
-        filename='admin_orders.js'
-    ) }}"
-    defer
-></script>
+    <script
+        src="{{ url_for(
+            'static',
+            filename='admin_orders.js'
+        ) }}"
+        defer
+    ></script>
+</div>
 
 {% endblock %}

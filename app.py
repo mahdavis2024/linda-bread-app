@@ -856,6 +856,11 @@ def admin_orders():
         ""
     ).strip()
 
+    rejection_reason_filter = request.args.get(
+        "rejection_reason",
+        ""
+    ).strip()
+
     allowed_statuses = {
         "AWAITING_PAYMENT",
         "PENDING_VERIFICATION",
@@ -874,6 +879,21 @@ def admin_orders():
 
     if proof_filter not in allowed_proof_filters:
         proof_filter = ""
+
+    allowed_rejection_reasons = {
+        "Payment not received",
+        "Invalid payment proof",
+        "Customer cancelled",
+        "Duplicate order",
+        "Production unavailable",
+        "Other"
+    }
+
+    if (
+        rejection_reason_filter
+        not in allowed_rejection_reasons
+    ):
+        rejection_reason_filter = ""
 
     delivery_date_value = None
 
@@ -933,6 +953,12 @@ def admin_orders():
     elif proof_filter == "not_reported":
         orders_query = orders_query.where(
             Order.status == "AWAITING_PAYMENT"
+        )
+
+    if rejection_reason_filter:
+        orders_query = orders_query.where(
+            Order.rejection_reason
+            == rejection_reason_filter
         )
 
     orders_query = orders_query.order_by(
@@ -999,7 +1025,8 @@ def admin_orders():
         search_text=search_text,
         status_filter=status_filter,
         delivery_date_filter=delivery_date_filter,
-        proof_filter=proof_filter
+        proof_filter=proof_filter,
+        rejection_reason_filter=rejection_reason_filter
     )
 
 
@@ -1268,7 +1295,7 @@ def admin_order_action(order_code):
         db.session.commit()
 
         flash(
-            f"Order {order.order_code} rejected."
+            f"Order {order.order_code} rejected because {rejection_reason}."
         )
 
     else:
@@ -1277,7 +1304,10 @@ def admin_order_action(order_code):
         )
 
     return redirect(
-        url_for("admin_orders")
+        url_for(
+            "admin_orders",
+            _anchor="orders-heading"
+        )
     )
 
 

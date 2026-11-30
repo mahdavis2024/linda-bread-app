@@ -137,7 +137,7 @@ function sortTableByButton(button) {
 }
 
 function getSortValue(cell) {
-    if (cell.dataset.sortValue) {
+    if (cell.hasAttribute("data-sort-value")) {
         return cell.dataset.sortValue;
     }
 
@@ -165,3 +165,42 @@ function resetSortHeadings() {
         indicator.textContent = "▲▼";
     });
 }
+
+const orderActionSelects =
+    document.querySelectorAll(
+        ".order-action-select"
+    );
+
+orderActionSelects.forEach((actionSelect) => {
+    const actionForm =
+        actionSelect.closest("form");
+
+    const reasonFields =
+        actionForm.querySelector(
+            ".rejection-reason-fields"
+        );
+
+    const reasonSelect =
+        reasonFields.querySelector(
+            'select[name="rejection_reason"]'
+        );
+
+    function updateRejectionReasonVisibility() {
+        const isRejecting =
+            actionSelect.value === "reject";
+
+        reasonFields.hidden = !isRejecting;
+        reasonSelect.required = isRejecting;
+
+        if (!isRejecting) {
+            reasonSelect.value = "";
+        }
+    }
+
+    actionSelect.addEventListener(
+        "change",
+        updateRejectionReasonVisibility
+    );
+
+    updateRejectionReasonVisibility();
+});
