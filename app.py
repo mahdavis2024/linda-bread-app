@@ -202,6 +202,13 @@ class DayCapacity(db.Model):
         default=0
     )
 
+    is_active = db.Column(
+        db.Boolean,
+        nullable=False,
+        default=True
+    )
+
+
 
 # Authentication helpers
 @login_manager.user_loader
@@ -1027,6 +1034,27 @@ def admin_orders():
         delivery_date_filter=delivery_date_filter,
         proof_filter=proof_filter,
         rejection_reason_filter=rejection_reason_filter
+    )
+
+@app.route("/admin/capacity")
+@login_required
+def admin_capacity():
+    minimum_date, maximum_date = get_booking_window()
+
+    ensure_booking_window_capacities(
+        minimum_date,
+        maximum_date
+    )
+
+    capacity_days = get_available_booking_days(
+        minimum_date,
+        maximum_date
+    )
+
+    return render_template(
+        "admin_capacity.html",
+        title="Daily Capacity",
+        capacity_days=capacity_days
     )
 
 

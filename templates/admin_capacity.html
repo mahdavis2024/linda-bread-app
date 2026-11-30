@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="admin-page">
+
+    <header class="admin-header">
+        <h1>Daily Capacity</h1>
+
+        <nav aria-label="Admin navigation">
+            <a href="{{ url_for('admin_orders') }}">
+                Dashboard
+            </a>
+
+            <span aria-hidden="true">|</span>
+
+            <a href="{{ url_for('admin_capacity') }}">
+                Daily Capacity
+            </a>
+
+            <span aria-hidden="true">|</span>
+
+            <a href="{{ url_for('admin_settings') }}">
+                Payment Settings
+            </a>
+        </nav>
+
+        <form
+            method="POST"
+            action="{{ url_for('admin_logout') }}"
+        >
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token() }}"
+            >
+
+            <button type="submit">
+                Log Out
+            </button>
+        </form>
+    </header>
+
+    <hr>
+
+    <section>
+        <h2>Production Days</h2>
+
+        <p>
+            This page currently shows the production plan and
+            existing commitments. Editing controls will be added
+            after the activity rule is stored in the database.
+        </p>
+
+        <table class="admin-table capacity-table">
+            <thead>
+                <tr>
+                    <th>Day</th>
+                    <th>Production Date</th>
+                    <th>Total Capacity</th>
+                    <th>Approved</th>
+                    <th>Pending Verification</th>
+                    <th>Committed</th>
+                    <th>Remaining</th>
+                    <th>Availability</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for day in capacity_days %}
+                    <tr>
+                        <td>{{ day.weekday }}</td>
+
+                        <td>{{ day.date_display }}</td>
+
+                        <td>{{ day.capacity_total }}</td>
+
+                        <td>{{ day.capacity_used }}</td>
+
+                        <td>{{ day.pending_quantity }}</td>
+
+                        <td>
+                            {{
+                                day.capacity_used
+                                + day.pending_quantity
+                            }}
+                        </td>
+
+                        <td>{{ day.remaining_capacity }}</td>
+
+                        <td>
+                            {% if day.sold_out %}
+                                Sold out
+                            {% else %}
+                                Available
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+</div>
+
+{% endblock %}

@@ -8,15 +8,22 @@
 
         <nav aria-label="Admin navigation">
             <a href="{{ url_for('admin_orders') }}">
-                Orders and Capacity
+                Dashboard
             </a>
 
-            |
+            <span aria-hidden="true">|</span>
+
+            <a href="{{ url_for('admin_capacity') }}">
+                Daily Capacity
+            </a>
+
+            <span aria-hidden="true">|</span>
 
             <a href="{{ url_for('admin_settings') }}">
                 Payment Settings
             </a>
         </nav>
+
 
         <form
             method="POST"
