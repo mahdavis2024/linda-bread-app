@@ -9,9 +9,9 @@
     --marble-light: #f7f7f5;
     --marble-shadow: #dddeda;
 
-    --gold-light: #f3df9e;
-    --gold: #c99a3d;
-    --gold-deep: #957126;
+    --gold-light: #ffd58a;
+    --gold: #d99a32;
+    --gold-deep: #a86418;
 
     --text-main: #302f34;
     --text-soft: #68666d;
@@ -40,7 +40,7 @@
         0 0.35rem 1.2rem rgba(80, 77, 91, 0.12);
 
     --gold-glow:
-        0 0 0.6rem rgba(201, 154, 61, 0.18);
+        0 0 0.65rem rgba(217, 154, 50, 0.24);
 }
 
 * {
@@ -111,9 +111,11 @@ select {
     flex-wrap: wrap;
     margin-bottom: 1rem;
     padding: 1rem 1.15rem;
-    border: 1px solid rgba(201, 154, 61, 0.65);
     border-radius: 0.8rem;
-    background: var(--pearl-gradient);
+    border: 2px solid transparent;
+    background:
+        var(--pearl-gradient) padding-box,
+        var(--gold-line) border-box;
     box-shadow:
         var(--pearl-shadow),
         var(--gold-glow);
@@ -236,22 +238,23 @@ select {
     flex-wrap: wrap;
     margin-bottom: 0.7rem;
     padding: 0.55rem 0.65rem;
-    border: 1px solid rgba(201, 154, 61, 0.55);
     border-radius: 0.7rem;
+    border: 2px solid transparent;
     background:
         linear-gradient(
             135deg,
             rgba(255, 255, 255, 0.82),
             rgba(234, 245, 246, 0.72),
             rgba(248, 236, 232, 0.68)
-        );
+        ) padding-box,
+        var(--gold-line) border-box;
     box-shadow:
         0 0.25rem 0.9rem rgba(80, 77, 91, 0.08),
         inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .orders-filter-bar label {
-    color: var(--text-soft);
+    color: var(--text-main);
     font-size: 0.78rem;
     font-weight: 650;
 }
@@ -259,7 +262,7 @@ select {
 .orders-filter-bar input,
 .orders-filter-bar select {
     min-height: 1.8rem;
-    border: 1px solid rgba(149, 113, 38, 0.5);
+    border: 1px solid var(--gold);
     border-radius: 0.4rem;
     background-color: rgba(255, 255, 255, 0.88);
     color: var(--text-main);
@@ -340,16 +343,22 @@ select {
     font-size: 0.76rem;
     border-collapse: separate;
     border-spacing: 0;
-    border: 1px solid rgba(201, 154, 61, 0.48);
     border-radius: 0.65rem;
-    background: rgba(255, 255, 255, 0.55);
+    border: 2px solid transparent;
+    background:
+        linear-gradient(
+            135deg,
+            var(--pearl-white),
+            var(--marble-light)
+        ) padding-box,
+        var(--gold-line) border-box;
     box-shadow:
         0 0.25rem 1rem rgba(80, 77, 91, 0.08),
         var(--gold-glow);
 }
 
 .admin-table th {
-    border-bottom: 1px solid rgba(149, 113, 38, 0.65);
+    border-bottom: 1px solid var(--gold-deep);
     background:
         linear-gradient(
             135deg,
@@ -372,6 +381,22 @@ select {
 
 .admin-table tbody td {
     border-bottom: 1px solid rgba(221, 222, 218, 0.8);
+}
+
+.admin-table thead th:first-child {
+    border-top-left-radius: 0.5rem;
+}
+
+.admin-table thead th:last-child {
+    border-top-right-radius: 0.5rem;
+}
+
+.admin-table tbody tr:last-child td:first-child {
+    border-bottom-left-radius: 0.5rem;
+}
+
+.admin-table tbody tr:last-child td:last-child {
+    border-bottom-right-radius: 0.5rem;
 }
 
 .admin-table tbody tr:last-child td {
