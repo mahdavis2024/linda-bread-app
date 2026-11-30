@@ -835,15 +835,6 @@ def admin_logout():
 @app.route("/admin/orders")
 @login_required
 def admin_orders():
-    sort_name = request.args.get(
-        "sort",
-        "created_at"
-    ).strip()
-
-    sort_direction = request.args.get(
-        "direction",
-        "desc"
-    ).strip()
 
     search_text = request.args.get(
         "search",
@@ -893,26 +884,6 @@ def admin_orders():
             )
         except ValueError:
             delivery_date_filter = ""
-
-    sort_columns = {
-        "created_at": Order.created_at,
-        "delivery_date": Order.delivery_date,
-        "customer_name": Order.customer_name,
-        "quantity": Order.quantity,
-        "amount": Order.amount_cents,
-        "status": Order.status
-    }
-
-    sort_column = sort_columns.get(
-        sort_name,
-        Order.created_at
-    )
-
-    if sort_direction == "asc":
-        sort_expression = sort_column.asc()
-    else:
-        sort_direction = "desc"
-        sort_expression = sort_column.desc()
 
     orders_query = db.select(Order)
 
@@ -965,7 +936,7 @@ def admin_orders():
         )
 
     orders_query = orders_query.order_by(
-        sort_expression,
+        Order.created_at.desc(),
         Order.id.desc()
     )
 
@@ -1025,8 +996,6 @@ def admin_orders():
         orders=orders,
         capacity_days=capacity_days,
         dashboard_counts=dashboard_counts,
-        sort_name=sort_name,
-        sort_direction=sort_direction,
         search_text=search_text,
         status_filter=status_filter,
         delivery_date_filter=delivery_date_filter,
