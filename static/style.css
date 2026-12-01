@@ -54,7 +54,7 @@ body {
     background:
         radial-gradient(
             circle at 15% 10%,
-            rgba(218, 241, 242, 0.7),
+            rgba(241, 251, 252, 0.7),
             transparent 28rem
         ),
         radial-gradient(
@@ -93,15 +93,52 @@ select {
     font: inherit;
 }
 
+.customer-navigation {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+    width: calc(100% - 2rem);
+    max-width: 70rem;
+    margin: 1rem auto 0;
+    padding: 0.65rem 0.9rem;
+    border: 2px solid transparent;
+    border-radius: 0.7rem;
+    background:
+        var(--pearl-gradient) padding-box,
+        var(--gold-line) border-box;
+    box-shadow:
+        var(--pearl-shadow),
+        var(--gold-glow);
+}
+
+.customer-navigation a {
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.customer-navigation a:hover {
+    text-decoration: underline;
+}
+
 .admin-page {
     width: 100%;
-    max-width: 100rem;
+    max-width: 110rem;
+    font-size: 0.82rem;
     margin: 0 auto;
     padding: 1.5rem;
 }
 
-.admin-page h1,
+
+.admin-page h1 {
+    color: var(--text-main);
+    font-size: 1.65rem;
+}
+
 .admin-page h2 {
+    margin-top: 1.25rem;
+    margin-bottom: 0.65rem;
+    font-size: 1.15rem;
     color: var(--text-main);
 }
 
@@ -109,10 +146,10 @@ select {
     position: relative;
     display: flex;
     align-items: center;
-    gap: 1.25rem;
+    gap: 0.8rem;
+    padding: 0.65rem 0.8rem;
     flex-wrap: wrap;
     margin-bottom: 1rem;
-    padding: 1rem 1.15rem;
     border-radius: 0.8rem;
     border: 2px solid transparent;
     background:
@@ -141,7 +178,7 @@ select {
 .admin-header nav {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.5rem;
 }
 
 .admin-header form {
@@ -149,6 +186,7 @@ select {
 }
 
 .admin-header button {
+    padding: 0.3rem 0.6rem;
     border: 1px solid var(--gold);
     border-radius: 0.45rem;
     background:
@@ -158,7 +196,6 @@ select {
             rgba(245, 235, 211, 0.8)
         );
     color: var(--text-main);
-    padding: 0.45rem 0.8rem;
     box-shadow:        
         0 0.25rem 0.9rem rgba(80, 77, 91, 0.08),
         inset 0 1px 0 rgba(255, 255, 255, 0.9);
@@ -421,35 +458,6 @@ select {
         );
 }
 
-/* Compact admin dashboard */
-
-.admin-page {
-    max-width: 110rem;
-    font-size: 0.82rem;
-}
-
-.admin-page h1 {
-    font-size: 1.65rem;
-}
-
-.admin-page h2 {
-    margin-top: 1.25rem;
-    margin-bottom: 0.65rem;
-    font-size: 1.15rem;
-}
-
-.admin-header {
-    gap: 0.8rem;
-    padding: 0.65rem 0.8rem;
-}
-
-.admin-header nav {
-    gap: 0.5rem;
-}
-
-.admin-header button {
-    padding: 0.3rem 0.6rem;
-}
 
 
 /* Compact overview */

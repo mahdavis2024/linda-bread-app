@@ -7,10 +7,22 @@
 </head>
 <body>
 
-<nav>
-    <a href="{{ url_for('home') }}">Home</a>
-    |
-    <a href="{{ url_for('reserve') }}">Reserve</a>
+<nav class="customer-navigation">
+    <a href="{{ url_for('home') }}">
+        Home 
+    </a>
+
+    <span aria-hidden="true">|</span>
+
+    <a href="{{ url_for('reserve') }}">
+        Reserve 
+    </a>
+
+    <span aria-hidden="true">|</span>
+
+    <a href="{{ url_for('order_status') }}">
+        Check Order Status 
+    </a>
 </nav>
 
 <hr>
