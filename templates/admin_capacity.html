@@ -109,7 +109,9 @@
                         </td>
 
                         <td>
-                            {% if day.sold_out %}
+                            {% if not day.is_active %}
+                                Not available
+                            {% elif day.remaining_capacity == 0 %}
                                 Sold out
                             {% else %}
                                 Available
