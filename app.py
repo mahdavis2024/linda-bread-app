@@ -803,6 +803,46 @@ def confirmation(order_code):
     )
 
 
+@app.route(
+    "/order-status",
+    methods=["GET", "POST"]
+)
+def order_status():
+    order = None
+    error = None
+    searched_code = ""
+
+    if request.method == "POST":
+        searched_code = request.form.get(
+            "order_code",
+            ""
+        ).strip().upper()
+
+        if not searched_code:
+            error = "Please enter your order code."
+
+        else:
+            order = db.session.execute(
+                db.select(Order).filter_by(
+                    order_code=searched_code
+                )
+            ).scalar_one_or_none()
+
+            if order is None:
+                error = (
+                    "No order was found with that code. "
+                    "Please check the code and try again."
+                )
+
+    return render_template(
+        "order_status.html",
+        title="Order Status",
+        order=order,
+        error=error,
+        searched_code=searched_code
+    )
+
+
 # Protected admin routes
 @app.route("/admin/login", methods=["GET", "POST"])
 def admin_login():

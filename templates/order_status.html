@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Check Order Status</h1>
+
+<p>
+    Enter the order code you received when placing
+    your reservation.
+</p>
+
+<form
+    method="POST"
+    action="{{ url_for('order_status') }}"
+>
+    <input
+        type="hidden"
+        name="csrf_token"
+        value="{{ csrf_token() }}"
+    >
+
+    <label for="order_code">
+        Order code:
+    </label>
+
+    <input
+        type="text"
+        id="order_code"
+        name="order_code"
+        value="{{ searched_code }}"
+        minlength="7"
+        maxlength="7"
+        autocomplete="off"
+        required
+    >
+
+    <button type="submit">
+        Check Status
+    </button>
+</form>
+
+{% if error %}
+    <p>{{ error }}</p>
+{% endif %}
+
+{% if order %}
+    <section>
+        <h2>Order {{ order.order_code }}</h2>
+
+        <p>
+            <strong>Status:</strong>
+            {{ order.status }}
+        </p>
+
+        <p>
+            <strong>Production date:</strong>
+            {{ order.delivery_date.strftime("%d-%m-%Y") }}
+        </p>
+
+        <p>
+            <strong>Quantity:</strong>
+            {{ order.quantity }}
+        </p>
+
+        <p>
+            <strong>Amount:</strong>
+            €{{ "%.2f" | format(order.amount_cents / 100) }}
+        </p>
+
+        {% if order.status == "AWAITING_PAYMENT" %}
+            <p>
+                <a href="{{ url_for(
+                    'payment',
+                    order_code=order.order_code
+                ) }}">
+                    Continue to Payment
+                </a>
+            </p>
+
+            <p>
+                <a href="{{ url_for(
+                    'edit_order',
+                    order_code=order.order_code
+                ) }}">
+                    Edit This Order
+                </a>
+            </p>
+        {% elif order.status == "PENDING_VERIFICATION" %}
+            {% if order.screenshot_path %}
+                <p>
+                    Your payment screenshot was received and is
+                    awaiting verification.
+                </p>
+            {% else %}
+                <p>
+                    Your payment was reported without a screenshot
+                    and is awaiting verification.
+                </p>
+            {% endif %}
+        {% elif order.status == "APPROVED" %}
+            <p>
+                Your order has been approved.
+            </p>
+        {% elif order.status == "REJECTED" %}
+            <p>
+                Your order was not approved.
+            </p>
+
+            {% if order.rejection_reason %}
+                <p>
+                    <strong>Reason:</strong>
+                    {{ order.rejection_reason }}
+                </p>
+            {% else %}
+                <p>
+                    Please contact us if you need more information.
+                </p>
+            {% endif %}
+        {% endif %}
+    </section>
+{% endif %}
+
+{% endblock %}
