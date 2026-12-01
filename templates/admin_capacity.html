@@ -43,13 +43,23 @@
 
     <hr>
 
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="admin-messages">
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
     <section>
-        <h2>Production Days</h2>
+        <h2>Current Booking Window</h2>
 
         <p>
-            This page currently shows the production plan and
-            existing commitments. Editing controls will be added
-            after the activity rule is stored in the database.
+            These dates are currently available to customers.
+            Existing approved and pending orders are included
+            in the committed quantity.
         </p>
 
         <table class="admin-table capacity-table">
@@ -62,12 +72,14 @@
                     <th>Pending Verification</th>
                     <th>Committed</th>
                     <th>Remaining</th>
+                    <th>Activity</th>
                     <th>Availability</th>
+                    <th>Update</th>
                 </tr>
             </thead>
 
             <tbody>
-                {% for day in capacity_days %}
+                {% for day in booking_window_days %}
                     <tr>
                         <td>{{ day.weekday }}</td>
 
@@ -89,11 +101,83 @@
                         <td>{{ day.remaining_capacity }}</td>
 
                         <td>
+                            {% if day.is_active %}
+                                Active
+                            {% else %}
+                                Inactive
+                            {% endif %}
+                        </td>
+
+                        <td>
                             {% if day.sold_out %}
                                 Sold out
                             {% else %}
                                 Available
                             {% endif %}
+                        </td>
+                        <td>
+                            <form
+                                method="POST"
+                                action="{{ url_for(
+                                    'admin_capacity_update',
+                                    production_date=day.date_value
+                                ) }}"
+                            >
+                                <input
+                                    type="hidden"
+                                    name="csrf_token"
+                                    value="{{ csrf_token() }}"
+                                >
+
+                                <label for="capacity-current-{{ day.date_value }}">
+                                    Capacity:
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="capacity-current-{{ day.date_value }}"
+                                    name="capacity_total"
+                                    value="{{ day.capacity_total }}"
+                                    min="{{
+                                        day.capacity_used
+                                        + day.pending_quantity
+                                    }}"
+                                    step="1"
+                                    required
+                                >
+
+                                <label for="activity-current-{{ day.date_value }}">
+                                    Activity:
+                                </label>
+
+                                <select
+                                    id="activity-current-{{ day.date_value }}"
+                                    name="activity"
+                                    required
+                                >
+                                    <option
+                                        value="active"
+                                        {% if day.is_active %}
+                                            selected
+                                        {% endif %}
+                                    >
+                                        Active
+                                    </option>
+
+                                    <option
+                                        value="inactive"
+                                        {% if not day.is_active %}
+                                            selected
+                                        {% endif %}
+                                    >
+                                        Inactive
+                                    </option>
+                                </select>
+
+                                <button type="submit">
+                                    Update
+                                </button>
+                            </form>
                         </td>
                     </tr>
                 {% endfor %}
@@ -101,6 +185,134 @@
         </table>
     </section>
 
+
+    <section>
+        <h2>Advance Planning</h2>
+
+        <p>
+            These dates are not yet visible in the customer
+            booking window. Their activity and capacity can be
+            prepared before they become bookable.
+        </p>
+
+        <table class="admin-table capacity-table">
+            <thead>
+                <tr>
+                    <th>Day</th>
+                    <th>Production Date</th>
+                    <th>Planned Capacity</th>
+                    <th>Approved</th>
+                    <th>Pending Verification</th>
+                    <th>Committed</th>
+                    <th>Remaining</th>
+                    <th>Activity</th>
+                    <th>Planning Status</th>
+                    <th>Update</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for day in planning_days %}
+                    <tr>
+                        <td>{{ day.weekday }}</td>
+
+                        <td>{{ day.date_display }}</td>
+
+                        <td>{{ day.capacity_total }}</td>
+
+                        <td>{{ day.capacity_used }}</td>
+
+                        <td>{{ day.pending_quantity }}</td>
+
+                        <td>
+                            {{
+                                day.capacity_used
+                                + day.pending_quantity
+                            }}
+                        </td>
+
+                        <td>{{ day.remaining_capacity }}</td>
+
+                        <td>
+                            {% if day.is_active %}
+                                Active
+                            {% else %}
+                                Inactive
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            Advance planning
+                        </td>
+                        <td>
+                            <form
+                                method="POST"
+                                action="{{ url_for(
+                                    'admin_capacity_update',
+                                    production_date=day.date_value
+                                ) }}"
+                            >
+                                <input
+                                    type="hidden"
+                                    name="csrf_token"
+                                    value="{{ csrf_token() }}"
+                                >
+
+                                <label for="capacity-planning-{{ day.date_value }}">
+                                    Capacity:
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="capacity-planning-{{ day.date_value }}"
+                                    name="capacity_total"
+                                    value="{{ day.capacity_total }}"
+                                    min="{{
+                                        day.capacity_used
+                                        + day.pending_quantity
+                                    }}"
+                                    step="1"
+                                    required
+                                >
+
+                                <label for="activity-planning-{{ day.date_value }}">
+                                    Activity:
+                                </label>
+
+                                <select
+                                    id="activity-planning-{{ day.date_value }}"
+                                    name="activity"
+                                    required
+                                >
+                                    <option
+                                        value="active"
+                                        {% if day.is_active %}
+                                            selected
+                                        {% endif %}
+                                    >
+                                        Active
+                                    </option>
+
+                                    <option
+                                        value="inactive"
+                                        {% if not day.is_active %}
+                                            selected
+                                        {% endif %}
+                                    >
+                                        Inactive
+                                    </option>
+                                </select>
+
+                                <button type="submit">
+                                    Update
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
 </div>
 
 {% endblock %}

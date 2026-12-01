@@ -376,6 +376,7 @@ def get_available_booking_days(
             "date_value": day.production_date.isoformat(),
             "weekday": day.production_date.strftime("%A"),
             "date_display": day.production_date.strftime("%d-%m-%Y"),
+            "is_active": day.is_active,
             "capacity_total": day.capacity_total,
             "capacity_used": day.capacity_used,
             "pending_quantity": pending_quantity,
@@ -1039,22 +1040,157 @@ def admin_orders():
 @app.route("/admin/capacity")
 @login_required
 def admin_capacity():
-    minimum_date, maximum_date = get_booking_window()
-
-    ensure_booking_window_capacities(
-        minimum_date,
-        maximum_date
+    booking_minimum_date, booking_maximum_date = (
+        get_booking_window()
     )
 
-    capacity_days = get_available_booking_days(
-        minimum_date,
-        maximum_date
+    planning_minimum_date = (
+        booking_maximum_date
+        + timedelta(days=1)
+    )
+
+    planning_maximum_date = (
+        date.today()
+        + timedelta(days=28)
+    )
+
+    ensure_booking_window_capacities(
+        booking_minimum_date,
+        planning_maximum_date
+    )
+
+    booking_window_days = get_available_booking_days(
+        booking_minimum_date,
+        booking_maximum_date
+    )
+
+    planning_days = get_available_booking_days(
+        planning_minimum_date,
+        planning_maximum_date
     )
 
     return render_template(
         "admin_capacity.html",
         title="Daily Capacity",
-        capacity_days=capacity_days
+        booking_window_days=booking_window_days,
+        planning_days=planning_days
+    )
+
+@app.route(
+    "/admin/capacity/<production_date>/update",
+    methods=["POST"]
+)
+@login_required
+def admin_capacity_update(production_date):
+    try:
+        production_date_value = date.fromisoformat(
+            production_date
+        )
+    except ValueError:
+        flash("Invalid production date.")
+
+        return redirect(
+            url_for("admin_capacity")
+        )
+
+    day_capacity = db.session.execute(
+        db.select(DayCapacity).filter_by(
+            production_date=production_date_value
+        )
+    ).scalar_one_or_none()
+
+    if day_capacity is None:
+        flash("Production day not found.")
+
+        return redirect(
+            url_for("admin_capacity")
+        )
+
+    capacity_text = request.form.get(
+        "capacity_total",
+        ""
+    ).strip()
+
+    activity_value = request.form.get(
+        "activity",
+        ""
+    ).strip()
+
+    try:
+        new_capacity = int(capacity_text)
+    except ValueError:
+        flash(
+            "Capacity must be a whole number."
+        )
+
+        return redirect(
+            url_for("admin_capacity")
+        )
+
+    if new_capacity < 0:
+        flash(
+            "Capacity cannot be negative."
+        )
+
+        return redirect(
+            url_for("admin_capacity")
+        )
+
+    pending_quantity = db.session.execute(
+        db.select(
+            db.func.coalesce(
+                db.func.sum(Order.quantity),
+                0
+            )
+        ).where(
+            Order.delivery_date
+            == production_date_value,
+            Order.status
+            == "PENDING_VERIFICATION"
+        )
+    ).scalar_one()
+
+    committed_quantity = (
+        day_capacity.capacity_used
+        + pending_quantity
+    )
+
+    if new_capacity < committed_quantity:
+        flash(
+            "Capacity cannot be lower than the "
+            f"committed quantity of "
+            f"{committed_quantity}."
+        )
+
+        return redirect(
+            url_for("admin_capacity")
+        )
+
+    if activity_value not in {
+        "active",
+        "inactive"
+    }:
+        flash("Please select a valid activity state.")
+
+        return redirect(
+            url_for("admin_capacity")
+        )
+
+    day_capacity.capacity_total = new_capacity
+    day_capacity.is_active = (
+        activity_value == "active"
+    )
+
+    db.session.commit()
+
+    flash(
+        f"Capacity for "
+        f"{production_date_value.strftime('%d-%m-%Y')} "
+        "updated successfully."
+    )
+
+    return redirect(
+        url_for("admin_capacity")
     )
 
 

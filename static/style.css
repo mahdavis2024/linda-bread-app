@@ -1,6 +1,7 @@
 :root {
     --pearl-white: #fffefd;
     --pearl-cream: #fbf8f2;
+    --seashell: #fff5ee;
     --shell-blush: #f8ece8;
     --shell-lilac: #f0edf8;
     --shell-blue: #eaf5f6;
@@ -20,9 +21,10 @@
         linear-gradient(
             135deg,
             var(--pearl-white) 0%,
-            var(--shell-blue) 24%,
+            var(--seashell) 12%,
+            var(--shell-blue) 20%,
             var(--shell-blush) 48%,
-            var(--shell-lilac) 70%,
+            var(--shell-lilac) 60%,
             var(--pearl-cream) 100%
         );
 
@@ -65,7 +67,7 @@ body {
             rgba(229, 222, 244, 0.55),
             transparent 32rem
         ),
-        var(--pearl-cream);
+        var(--pearl-gradient);
     color: var(--text-main);
     font-family:
         system-ui,
@@ -117,8 +119,8 @@ select {
         var(--pearl-gradient) padding-box,
         var(--gold-line) border-box;
     box-shadow:
-        var(--pearl-shadow),
-        var(--gold-glow);
+        0 0.25rem 0.9rem rgba(80, 77, 91, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .admin-header::after {
@@ -157,7 +159,9 @@ select {
         );
     color: var(--text-main);
     padding: 0.45rem 0.8rem;
-    box-shadow: var(--gold-glow);
+    box-shadow:        
+        0 0.25rem 0.9rem rgba(80, 77, 91, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
     cursor: pointer;
 }
 
