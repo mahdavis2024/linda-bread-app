@@ -4,8 +4,8 @@
     --seashell: #fff5ee;
     --shell-blush: #f8ece8;
     --shell-lilac: #f0edf8;
-    --shell-blue: #eaf5f6;
-    --shell-mint: #edf6ef;
+    --shell-blue: #f7fcfc;
+    --shell-mint: #f7fcf9;
 
     --marble-light: #f7f7f5;
     --marble-shadow: #dddeda;
@@ -548,4 +548,21 @@ select {
 
 .rejection-reason-fields select {
     width: 100%;
+}
+
+
+/* Daily Capacity page - Capacity table */
+.capacity-table input[type="number"] {
+    width: 3rem;
+}
+
+.capacity-table select {
+    width: 5rem;
+}
+
+.capacity-table form {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    white-space: nowrap;
 }

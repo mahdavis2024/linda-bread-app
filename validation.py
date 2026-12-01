@@ -92,6 +92,12 @@ def validate_order_fields(
             "Quantity must be between 1 and 21 breads."
         )
 
+    if not selected_day["is_active"]:
+        return (
+            None,
+            "The selected production date is not active."
+        )
+
     if selected_day["sold_out"]:
         return (
             None,

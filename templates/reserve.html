@@ -126,7 +126,9 @@
                     {{ day.weekday }}
                     — {{ day.date_display }}
                     —
-                    {% if day.sold_out %}
+                    {% if not day.is_active %}
+                        Not available
+                    {% elif day.sold_out %}
                         Sold out
                     {% else %}
                         {{ day.remaining_capacity }}

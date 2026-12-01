@@ -377,11 +377,18 @@ def get_available_booking_days(
             "weekday": day.production_date.strftime("%A"),
             "date_display": day.production_date.strftime("%d-%m-%Y"),
             "is_active": day.is_active,
+            "is_available": (
+                day.is_active
+                and remaining_capacity > 0
+            ),
             "capacity_total": day.capacity_total,
             "capacity_used": day.capacity_used,
             "pending_quantity": pending_quantity,
             "remaining_capacity": remaining_capacity,
-            "sold_out": remaining_capacity == 0
+            "sold_out": (
+                remaining_capacity == 0 
+                or not day.is_active
+            )
         })
 
     return available_days
