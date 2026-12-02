@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="customer-page">
+
+    <h1>About Linda Bread</h1>
+
+    <p>
+        Linda Bread offers fresh handmade Persian bread
+        in Braga.
+    </p>
+
+    <p>
+        Each batch is prepared in limited quantities.
+        Customers can reserve bread online, select an
+        available production date, and report payment
+        through the website.
+    </p>
+
+    <h2>Our Bread</h2>
+
+    <p>
+        More information about the bread, its ingredients,
+        preparation, and cultural history will be added
+        here.
+    </p>
+
+    <h2>Freshly Made in Braga</h2>
+
+    <p>
+        Bread photographs and more information about
+        Linda Bread will be added after the next bake.
+    </p>
+
+    <p>
+        <a href="{{ url_for('reserve') }}">
+            Reserve Bread
+        </a>
+    </p>
+
+</div>
+
+{% endblock %}

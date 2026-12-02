@@ -29,6 +29,7 @@ from flask_login import (
 )
 from flask_wtf.csrf import CSRFProtect
 from werkzeug.security import check_password_hash
+from werkzeug.exceptions import RequestEntityTooLarge
 from PIL import Image, UnidentifiedImageError
 
 from validation import validate_order_fields
@@ -41,7 +42,7 @@ app = Flask(__name__)
 
 app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///linda_bread.db"
-app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
+app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024
 
 
 # Flask extensions
@@ -394,6 +395,16 @@ def get_available_booking_days(
 
     return available_days
 
+
+# Error handlers
+
+@app.errorhandler(RequestEntityTooLarge)
+def handle_file_too_large(error):
+    return (
+        "The screenshot is too large. "
+        "Please upload an image smaller than 16 MB.",
+        413
+    )
 
 
 # Public customer routes
@@ -842,6 +853,23 @@ def order_status():
         error=error,
         searched_code=searched_code
     )
+
+
+@app.route("/about")
+def about():
+    return render_template(
+        "about.html",
+        title="About Linda Bread"
+    )
+
+
+@app.route("/faq")
+def faq():
+    return render_template(
+        "faq.html",
+        title="Frequently Asked Questions"
+    )
+
 
 
 # Protected admin routes
