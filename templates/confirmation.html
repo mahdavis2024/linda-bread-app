@@ -2,30 +2,32 @@
 
 {% block content %}
 
-<h1>Payment Proof Received</h1>
+<div class="customer-page">
+    <h1>Payment Proof Received</h1>
 
-<p>Thank you, {{ customer_name }}.</p>
+    <p>Thank you, {{ customer_name }}.</p>
 
-<p>
-    Your payment screenshot has been received.
-    Your order is now pending verification.
-</p>
+    <p>
+        Your payment screenshot has been received.
+        Your order is now pending verification.
+    </p>
 
-<p>
-    <strong>Order code:</strong> {{ order_code }}
-</p>
+    <p>
+        <strong>Order code:</strong> {{ order_code }}
+    </p>
 
-<p>
-    <strong>Current status:</strong> PENDING_VERIFICATION
-</p>
+    <p>
+        <strong>Current status:</strong> PENDING_VERIFICATION
+    </p>
 
-<p>
-    We will use this phone number if we need to contact you:
-    {{ phone }}
-</p>
+    <p>
+        We will use this phone number if we need to contact you:
+        {{ phone }}
+    </p>
 
-<p>
-    <a href="{{ url_for('home') }}">Return to Home</a>
-</p>
+    <p>
+        <a href="{{ url_for('home') }}">Return to Home</a>
+    </p>
+</div>
 
 {% endblock %}

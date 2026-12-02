@@ -1,233 +1,232 @@
 {% extends "base.html" %}
 
 {% block content %}
+<div class="customer-page">
+    <h1>Reserve Bread</h1>
 
-<h1>Reserve Bread</h1>
+    {% if existing_order %}
 
-{% if existing_order %}
-
-<h2>Reservation Already Created</h2>
-
-<p>
-    This reservation has already been created.
-</p>
-
-<p>
-    <strong>Order code:</strong>
-    {{ existing_order.order_code }}
-</p>
-
-<p>
-    <strong>Current status:</strong>
-    {{ existing_order.status }}
-</p>
-
-{% if existing_order.status == "AWAITING_PAYMENT" %}
-<p>
-    <a href="{{ url_for(
-        'payment',
-        order_code=existing_order.order_code
-    ) }}">
-        Continue to Payment
-    </a>
-</p>
-
-<p>
-    <a href="{{ url_for(
-        'edit_order',
-        order_code=existing_order.order_code
-    ) }}">
-        Edit This Order
-    </a>
-</p>
-
-{% else %}
-<p>
-    <a href="{{ url_for(
-        'confirmation',
-        order_code=existing_order.order_code
-    ) }}">
-        View Existing Order
-    </a>
-</p>
-{% endif %}
-
-<p>
-    <a href="{{ url_for('reserve') }}">
-        Create Another Order
-    </a>
-</p>
-
-{% else %}
-
-{% if error %}
-<p>{{ error }}</p>
-{% endif %}
-
-<form method="POST" action="{{ url_for('reserve') }}">
-    <input
-        type="hidden"
-        name="csrf_token"
-        value="{{ csrf_token() }}"
-    >
-
-    <input
-        type="hidden"
-        name="submission_token"
-        value="{{ submission_token }}"
-    >
+    <h2>Reservation Already Created</h2>
 
     <p>
-        <label for="customer_name">Name:</label>
-        <input 
-            type="text" 
-            id="customer_name" 
-            name="customer_name" 
-            value="{{ customer_name | default('') }}"
-            minlength="2"
-            maxlength="100" 
-            required
-        >
+        This reservation has already been created.
     </p>
 
     <p>
-        <label for="phone">Phone number:</label>
-        <input 
-            type="tel" 
-            id="phone" 
-            name="phone" 
-            value="{{ phone | default('') }}" 
-            required
-        >
+        <strong>Order code:</strong>
+        {{ existing_order.order_code }}
     </p>
 
     <p>
-        <label for="delivery_date">Production date:</label>
-        <select
-            id="delivery_date"
-            name="delivery_date"
-            required
-        >
-            <option value="">
-                Select a production date
-            </option>
+        <strong>Current status:</strong>
+        {{ existing_order.status }}
+    </p>
 
-            {% for day in available_days %}
-                <option
-                    value="{{ day.date_value }}"
-                    data-remaining-capacity="{{ day.remaining_capacity }}"
-                    {% if delivery_date | default('') == day.date_value %}
-                        selected
-                    {% endif %}
-                    {% if day.sold_out %}
-                        disabled
-                    {% endif %}
-                >
-                    {{ day.weekday }}
-                    — {{ day.date_display }}
-                    —
-                    {% if not day.is_active %}
-                        Not available
-                    {% elif day.sold_out %}
-                        Sold out
-                    {% else %}
-                        {{ day.remaining_capacity }}
-                        breads available
-                    {% endif %}
-                </option>
-            {% endfor %}
-        </select>
+    {% if existing_order.status == "AWAITING_PAYMENT" %}
+    <p>
+        <a href="{{ url_for(
+            'payment',
+            order_code=existing_order.order_code
+        ) }}">
+            Continue to Payment
+        </a>
     </p>
 
     <p>
-        <label for="quantity">Quantity:</label>
+        <a href="{{ url_for(
+            'edit_order',
+            order_code=existing_order.order_code
+        ) }}">
+            Edit This Order
+        </a>
+    </p>
+
+    {% else %}
+    <p>
+        <a href="{{ url_for(
+            'confirmation',
+            order_code=existing_order.order_code
+        ) }}">
+            View Existing Order
+        </a>
+    </p>
+    {% endif %}
+
+    <p>
+        <a href="{{ url_for('reserve') }}">
+            Create Another Order
+        </a>
+    </p>
+
+    {% else %}
+
+    {% if error %}
+    <p>{{ error }}</p>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('reserve') }}">
         <input
-            type="number"
-            id="quantity"
-            name="quantity"
-            value="{{ quantity | default('3') }}"
-            min="1"
-            max="21"
-            step="1"
-            required
+            type="hidden"
+            name="csrf_token"
+            value="{{ csrf_token() }}"
         >
-        <span id="quantity-help">
-            Select a production date to see the available quantity.
-        </span>
-    </p>
 
-    <button type="submit">Continue</button>
-</form>
+        <input
+            type="hidden"
+            name="submission_token"
+            value="{{ submission_token }}"
+        >
+
+        <p>
+            <label for="customer_name">Name:</label>
+            <input 
+                type="text" 
+                id="customer_name" 
+                name="customer_name" 
+                value="{{ customer_name | default('') }}"
+                minlength="2"
+                maxlength="100" 
+                required
+            >
+        </p>
+
+        <p>
+            <label for="phone">Phone number:</label>
+            <input 
+                type="tel" 
+                id="phone" 
+                name="phone" 
+                value="{{ phone | default('') }}" 
+                required
+            >
+        </p>
+
+        <p>
+            <label for="delivery_date">Production date:</label>
+            <select
+                id="delivery_date"
+                name="delivery_date"
+                required
+            >
+                <option value="">
+                    Select a production date
+                </option>
+
+                {% for day in available_days %}
+                    <option
+                        value="{{ day.date_value }}"
+                        data-remaining-capacity="{{ day.remaining_capacity }}"
+                        {% if delivery_date | default('') == day.date_value %}
+                            selected
+                        {% endif %}
+                        {% if day.sold_out %}
+                            disabled
+                        {% endif %}
+                    >
+                        {{ day.weekday }}
+                        — {{ day.date_display }}
+                        —
+                        {% if not day.is_active %}
+                            Not available
+                        {% elif day.sold_out %}
+                            Sold out
+                        {% else %}
+                            {{ day.remaining_capacity }}
+                            breads available
+                        {% endif %}
+                    </option>
+                {% endfor %}
+            </select>
+        </p>
+
+        <p>
+            <label for="quantity">Quantity:</label>
+            <input
+                type="number"
+                id="quantity"
+                name="quantity"
+                value="{{ quantity | default('3') }}"
+                min="1"
+                max="21"
+                step="1"
+                required
+            >
+            <span id="quantity-help">
+                Select a production date to see the available quantity.
+            </span>
+        </p>
+
+        <button type="submit">Continue</button>
+    </form>
 
 
 
-<script>
+    <script>
 
-    window.addEventListener("pageshow", (event) => {
-        if (event.persisted) {
-            window.location.reload();
-        }
-    });
+        window.addEventListener("pageshow", (event) => {
+            if (event.persisted) {
+                window.location.reload();
+            }
+        });
 
-    const deliveryDateSelect = document.getElementById(
-        "delivery_date"
-    );
-
-    const quantityInput = document.getElementById(
-        "quantity"
-    );
-
-    const quantityHelp = document.getElementById(
-        "quantity-help"
-    );
-
-    function updateQuantityLimit() {
-        const selectedOption =
-            deliveryDateSelect.options[
-                deliveryDateSelect.selectedIndex
-            ];
-
-        const remainingCapacity = Number(
-            selectedOption.dataset.remainingCapacity
+        const deliveryDateSelect = document.getElementById(
+            "delivery_date"
         );
 
-        if (
-            !selectedOption.value ||
-            !Number.isInteger(remainingCapacity)
-        ) {
-            quantityInput.max = "21";
-
-            quantityHelp.textContent =
-                "Select a production date to see the available quantity.";
-
-            return;
-        }
-
-        quantityInput.max = String(
-            remainingCapacity
+        const quantityInput = document.getElementById(
+            "quantity"
         );
 
-        quantityHelp.textContent =
-            `Maximum available for this date: ${remainingCapacity}`;
+        const quantityHelp = document.getElementById(
+            "quantity-help"
+        );
 
-        if (
-            Number(quantityInput.value) >
-            remainingCapacity
-        ) {
-            quantityInput.value = String(
+        function updateQuantityLimit() {
+            const selectedOption =
+                deliveryDateSelect.options[
+                    deliveryDateSelect.selectedIndex
+                ];
+
+            const remainingCapacity = Number(
+                selectedOption.dataset.remainingCapacity
+            );
+
+            if (
+                !selectedOption.value ||
+                !Number.isInteger(remainingCapacity)
+            ) {
+                quantityInput.max = "21";
+
+                quantityHelp.textContent =
+                    "Select a production date to see the available quantity.";
+
+                return;
+            }
+
+            quantityInput.max = String(
                 remainingCapacity
             );
+
+            quantityHelp.textContent =
+                `Maximum available for this date: ${remainingCapacity}`;
+
+            if (
+                Number(quantityInput.value) >
+                remainingCapacity
+            ) {
+                quantityInput.value = String(
+                    remainingCapacity
+                );
+            }
         }
-    }
 
-    deliveryDateSelect.addEventListener(
-        "change",
-        updateQuantityLimit
-    );
+        deliveryDateSelect.addEventListener(
+            "change",
+            updateQuantityLimit
+        );
 
-    updateQuantityLimit();
-</script>
-
-{% endif %}
-
+        updateQuantityLimit();
+    </script>
+    {% endif %}
+</div>
 {% endblock %}

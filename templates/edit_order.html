@@ -1,136 +1,136 @@
 {% extends "base.html" %}
 
 {% block content %}
+<div class="customer-page">
+    <h1>Edit Order</h1>
 
-<h1>Edit Order</h1>
-
-{% if error %}
-<p>{{ error }}</p>
-{% endif %}
-
-<p>
-    <strong>Order code:</strong>
-    {{ order.order_code }}
-</p>
-
-<p>
-    Changes are allowed only before payment is reported.
-</p>
-
-<form
-    method="POST"
-    action="{{ url_for(
-        'edit_order',
-        order_code=order.order_code
-    ) }}"
->
-<input
-    type="hidden"
-    name="csrf_token"
-    value="{{ csrf_token() }}"
->
+    {% if error %}
+    <p>{{ error }}</p>
+    {% endif %}
 
     <p>
-        <label for="customer_name">
-            Name:
-        </label>
-
-        <input
-            type="text"
-            id="customer_name"
-            name="customer_name"
-            value="{{ customer_name }}"
-            minlength="2"
-            maxlength="100"
-            required
-        >
+        <strong>Order code:</strong>
+        {{ order.order_code }}
     </p>
 
     <p>
-        <label for="phone">
-            Phone number:
-        </label>
-
-        <input
-            type="tel"
-            id="phone"
-            name="phone"
-            value="{{ phone }}"
-            required
-        >
+        Changes are allowed only before payment is reported.
     </p>
+
+    <form
+        method="POST"
+        action="{{ url_for(
+            'edit_order',
+            order_code=order.order_code
+        ) }}"
+    >
+    <input
+        type="hidden"
+        name="csrf_token"
+        value="{{ csrf_token() }}"
+    >
+
+        <p>
+            <label for="customer_name">
+                Name:
+            </label>
+
+            <input
+                type="text"
+                id="customer_name"
+                name="customer_name"
+                value="{{ customer_name }}"
+                minlength="2"
+                maxlength="100"
+                required
+            >
+        </p>
+
+        <p>
+            <label for="phone">
+                Phone number:
+            </label>
+
+            <input
+                type="tel"
+                id="phone"
+                name="phone"
+                value="{{ phone }}"
+                required
+            >
+        </p>
+
+        <p>
+            <label for="delivery_date">
+                Production date:
+            </label>
+
+            <select
+                id="delivery_date"
+                name="delivery_date"
+                required
+            >
+                {% for day in available_days %}
+                    <option
+                        value="{{ day.date_value }}"
+                        data-remaining-capacity="{{
+                            day.remaining_capacity
+                        }}"
+                        {% if delivery_date == day.date_value %}
+                            selected
+                        {% endif %}
+                        {% if
+                            day.sold_out
+                            and
+                            order.delivery_date.isoformat()
+                            != day.date_value
+                        %}
+                            disabled
+                        {% endif %}
+                    >
+                        {{ day.weekday }}
+                        — {{ day.date_display }}
+                        —
+                        {% if day.sold_out %}
+                            Sold out
+                        {% else %}
+                            {{ day.remaining_capacity }}
+                            breads available
+                        {% endif %}
+                    </option>
+                {% endfor %}
+            </select>
+        </p>
+
+        <p>
+            <label for="quantity">
+                Quantity:
+            </label>
+
+            <input
+                type="number"
+                id="quantity"
+                name="quantity"
+                value="{{ quantity }}"
+                min="1"
+                max="21"
+                step="1"
+                required
+            >
+        </p>
+
+        <button type="submit">
+            Save Changes
+        </button>
+    </form>
 
     <p>
-        <label for="delivery_date">
-            Production date:
-        </label>
-
-        <select
-            id="delivery_date"
-            name="delivery_date"
-            required
-        >
-            {% for day in available_days %}
-                <option
-                    value="{{ day.date_value }}"
-                    data-remaining-capacity="{{
-                        day.remaining_capacity
-                    }}"
-                    {% if delivery_date == day.date_value %}
-                        selected
-                    {% endif %}
-                    {% if
-                        day.sold_out
-                        and
-                        order.delivery_date.isoformat()
-                        != day.date_value
-                    %}
-                        disabled
-                    {% endif %}
-                >
-                    {{ day.weekday }}
-                    — {{ day.date_display }}
-                    —
-                    {% if day.sold_out %}
-                        Sold out
-                    {% else %}
-                        {{ day.remaining_capacity }}
-                        breads available
-                    {% endif %}
-                </option>
-            {% endfor %}
-        </select>
+        <a href="{{ url_for(
+            'payment',
+            order_code=order.order_code
+        ) }}">
+            Return to Payment
+        </a>
     </p>
-
-    <p>
-        <label for="quantity">
-            Quantity:
-        </label>
-
-        <input
-            type="number"
-            id="quantity"
-            name="quantity"
-            value="{{ quantity }}"
-            min="1"
-            max="21"
-            step="1"
-            required
-        >
-    </p>
-
-    <button type="submit">
-        Save Changes
-    </button>
-</form>
-
-<p>
-    <a href="{{ url_for(
-        'payment',
-        order_code=order.order_code
-    ) }}">
-        Return to Payment
-    </a>
-</p>
-
+</div>
 {% endblock %}

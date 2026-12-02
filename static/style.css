@@ -1,3 +1,4 @@
+/* 1. Brand tokens */
 :root {
     --pearl-white: #fffefd;
     --pearl-cream: #fbf8f2;
@@ -45,6 +46,7 @@
         0 0 0.65rem rgba(217, 154, 50, 0.24);
 }
 
+/* 2. Global elements */
 * {
     box-sizing: border-box;
 }
@@ -64,7 +66,7 @@ body {
         ),
         radial-gradient(
             circle at 55% 90%,
-            rgba(229, 222, 244, 0.55),
+            rgba(239, 233, 252, 0.55),
             transparent 32rem
         ),
         var(--pearl-gradient);
@@ -93,6 +95,7 @@ select {
     font: inherit;
 }
 
+/* 3. Shared customer navigation */
 .customer-navigation {
     display: flex;
     align-items: center;
@@ -121,6 +124,7 @@ select {
     text-decoration: underline;
 }
 
+/* 4. Admin page and header */
 .admin-page {
     width: 100%;
     max-width: 110rem;
@@ -212,6 +216,7 @@ select {
         );
 }
 
+/* 5. Dashboard overview */
 .admin-page hr {
     height: 1px;
     margin: 0 0 1.5rem;
@@ -222,12 +227,16 @@ select {
 .dashboard-overview {
     display: flex;
     align-items: flex-start;
-    gap: 2rem;
+    gap: 1.25rem;
     flex-wrap: wrap;
 }
 
 .order-summary {
-    flex: 0 0 15rem;
+    flex: 0 0 12rem;
+}
+
+.order-summary p {
+    margin: 0.4rem 0;
 }
 
 .capacity-overview {
@@ -236,15 +245,8 @@ select {
     overflow-x: auto;
 }
 
-.capacity-overview table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-.capacity-overview th,
-.capacity-overview td {
-    padding: 0.35rem 0.5rem;
-    text-align: left;
+.capacity-table th,
+.capacity-table td {
     white-space: nowrap;
 }
 
@@ -378,7 +380,7 @@ select {
 }
 
 
-
+/* 7. Shared admin tables */
 .admin-table {
     width: 100%;
     font-size: 0.76rem;
@@ -460,21 +462,7 @@ select {
 
 
 
-/* Compact overview */
-
-.dashboard-overview {
-    gap: 1.25rem;
-}
-
-.order-summary {
-    flex-basis: 12rem;
-}
-
-.order-summary p {
-    margin: 0.4rem 0;
-}
-
-
+/* 8. Order sorting and actions */
 
 /* Keep short values on one line */
 
@@ -538,28 +526,8 @@ select {
     display: none !important;
 }
 
-.orders-table td:last-child form {
-    display: grid;
-    grid-template-columns: minmax(8rem, 1fr) auto;
-    gap: 0.3rem;
-    align-items: center;
-}
 
-.rejection-reason-fields {
-    grid-column: 1 / -1;
-}
-
-.rejection-reason-fields label {
-    display: block;
-    margin-bottom: 0.15rem;
-}
-
-.rejection-reason-fields select {
-    width: 100%;
-}
-
-
-/* Daily Capacity page - Capacity table */
+/* Daily Capacity page - Capacity controls */
 .capacity-table input[type="number"] {
     width: 3rem;
 }
@@ -573,4 +541,22 @@ select {
     align-items: center;
     gap: 0.25rem;
     white-space: nowrap;
+}
+
+
+/* Customer page container */
+
+.customer-page {
+    width: calc(100% - 2rem);
+    max-width: 46rem;
+    margin: 1rem auto 2rem;
+    padding: 1.25rem;
+    border: 2px solid transparent;
+    border-radius: 0.8rem;
+    background:
+        var(--pearl-gradient) padding-box,
+        var(--gold-line) border-box;
+    box-shadow:
+        var(--pearl-shadow),
+        var(--gold-glow);
 }
