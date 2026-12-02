@@ -88,9 +88,8 @@
                             disabled
                         {% endif %}
                     >
-                        {{ day.weekday }}
-                        — {{ day.date_display }}
-                        —
+                        {{ day.weekday_short }}
+                        — {{ day.date_display }} —
                         {% if day.sold_out %}
                             Sold out
                         {% else %}

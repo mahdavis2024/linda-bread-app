@@ -375,6 +375,7 @@ def get_available_booking_days(
         available_days.append({
             "date_value": day.production_date.isoformat(),
             "weekday": day.production_date.strftime("%A"),
+            "weekday_short": day.production_date.strftime("%a"),
             "date_display": day.production_date.strftime("%d-%m-%Y"),
             "is_active": day.is_active,
             "is_available": (

@@ -123,9 +123,8 @@
                             disabled
                         {% endif %}
                     >
-                        {{ day.weekday }}
-                        — {{ day.date_display }}
-                        —
+                        {{ day.weekday_short }}
+                        — {{ day.date_display }} —
                         {% if not day.is_active %}
                             Not available
                         {% elif day.sold_out %}

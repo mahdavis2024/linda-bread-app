@@ -2,9 +2,9 @@
 :root {
     --pearl-white: #fffefd;
     --pearl-cream: #fbf8f2;
-    --seashell: #fff5ee;
-    --shell-blush: #f8ece8;
-    --shell-lilac: #f0edf8;
+    --seashell: #fcf5f1;
+    --shell-blush: #fffaf7;
+    --shell-lilac: #f9f7ff;
     --shell-blue: #f7fcfc;
     --shell-mint: #f7fcf9;
 
@@ -22,11 +22,11 @@
         linear-gradient(
             135deg,
             var(--pearl-white) 0%,
-            var(--seashell) 12%,
-            var(--shell-blue) 20%,
+            var(--seashell) 15%,
+            var(--shell-blue) 27%,
             var(--shell-blush) 48%,
             var(--shell-lilac) 60%,
-            var(--pearl-cream) 100%
+            var(--pearl-cream) 90%
         );
 
     --gold-line:
@@ -53,6 +53,8 @@
 
 body {
     margin: 0;
+    min-height: 100vh;
+
     background:
         radial-gradient(
             circle at 15% 10%,
@@ -70,6 +72,10 @@ body {
             transparent 32rem
         ),
         var(--pearl-gradient);
+        
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
     color: var(--text-main);
     font-family:
         system-ui,
@@ -549,6 +555,7 @@ select {
 .customer-page {
     width: calc(100% - 2rem);
     max-width: 46rem;
+    min-width: 0;
     margin: 1rem auto 2rem;
     padding: 1.25rem;
     border: 2px solid transparent;
@@ -559,4 +566,88 @@ select {
     box-shadow:
         var(--pearl-shadow),
         var(--gold-glow);
+}
+
+/* Customer forms */
+
+.customer-page form {
+    min-width: 0;
+}
+
+.customer-page form p {
+    margin: 0 0 1rem;
+}
+
+.customer-page label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 650;
+}
+
+.customer-page input,
+.customer-page select,
+.customer-page textarea {
+    display: block;
+    width: 100%;
+    max-width: 24rem;
+    min-width: 0;
+    min-height: 2.5rem;
+    padding: 0.45rem 0.55rem;
+    border: 1px solid var(--gold);
+    border-radius: 0.4rem;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: var(--text-main);
+}
+
+.customer-page input:focus,
+.customer-page select:focus,
+.customer-page textarea:focus {
+    border-color: var(--gold-deep);
+    outline: 2px solid rgba(255, 213, 138, 0.55);
+    outline-offset: 1px;
+}
+
+.customer-page input[type="number"] {
+    width: 6rem;
+}
+
+.customer-page input[type="file"] {
+    min-height: auto;
+}
+
+.customer-page button {
+    min-height: 2.5rem;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--gold);
+    border-radius: 0.4rem;
+    background:
+        linear-gradient(
+            145deg,
+            var(--pearl-white),
+            var(--gold-light)
+        );
+    color: var(--text-main);
+    cursor: pointer;
+}
+
+/* Responsive customer layout */
+
+@media (max-width: 40rem) {
+    .customer-navigation {
+        width: calc(100% - 1rem);
+        margin-top: 0.5rem;
+        padding: 0.55rem 0.65rem;
+        gap: 0.45rem;
+    }
+
+    .customer-page {
+        width: calc(100% - 1rem);
+        margin: 0.75rem auto 1rem;
+        padding: 1rem;
+    }
+
+    .customer-page h1 {
+        font-size: 1.65rem;
+        line-height: 1.2;
+    }
 }
