@@ -1,4 +1,5 @@
 # Standard library imports
+from itertools import product
 import os
 import secrets
 import string
@@ -68,6 +69,27 @@ UPLOAD_FOLDER.mkdir(
     exist_ok=True
 )
 
+BAKLAVA_CATALOGUE= {
+    "WALNUT": {
+        "name": "Walnut Baklava",
+        "weight": "190 g",
+        "single_price_cents": 600,
+        "three_price_cents": 1500
+    },
+    "MIXED": {
+        "name": "Mixed Baklava",
+        "weight": "190 g",
+        "single_price_cents": 800,
+        "three_price_cents": 2100
+    },
+    "PISTACHIO": {
+        "name": "Pistachio Baklava",
+        "weight": "190 g",
+        "single_price_cents": 1100,
+        "three_price_cents": 3000
+    }
+}
+
 
 # Database models
 class Order(db.Model):
@@ -93,6 +115,24 @@ class Order(db.Model):
     phone = db.Column(
         db.String(30),
         nullable=False
+    )
+
+    walnut_quantity = db.Column(
+        db.Integer,
+        nullable=False,
+        default=0
+    )
+
+    mixed_quantity = db.Column(
+        db.Integer,
+        nullable=False,
+        default=0
+    )
+
+    pistachio_quantity = db.Column(
+        db.Integer,
+        nullable=False,
+        default=0
     )
 
     quantity = db.Column(
@@ -141,7 +181,6 @@ class Order(db.Model):
         db.String(255),
         nullable=True
     )
-
 
 
 class Admin(UserMixin, db.Model):
@@ -287,20 +326,45 @@ def generate_order_code():
             return order_code
 
 
-def calculate_price_cents(quantity):
-    prices_up_to_six = {
-        1: 200,
-        2: 400,
-        3: 500,
-        4: 700,
-        5: 900,
-        6: 1000
-    }
+def calculate_product_price_cents(
+    product_code,
+    quantity
+):
+    product = BAKLAVA_CATALOGUE[
+        product_code
+    ]
 
-    if quantity <= 6:
-        return prices_up_to_six[quantity]
+    groups_of_three, individual_dishes = divmod(
+        quantity,
+        3
+    )
 
-    return 1000 + (quantity - 6) * 150
+    return (
+        groups_of_three
+        * product["three_price_cents"]
+        + individual_dishes
+        * product["single_price_cents"]
+    )
+
+def calculate_order_price_cents(
+    walnut_quantity,
+    mixed_quantity,
+    pistachio_quantity
+):
+    return (
+        calculate_product_price_cents(
+            "WALNUT",
+            walnut_quantity
+        )
+        + calculate_product_price_cents(
+            "MIXED",
+            mixed_quantity
+        )
+        + calculate_product_price_cents(
+            "PISTACHIO",
+            pistachio_quantity
+        )
+    )
 
 
 def get_business_settings():
@@ -492,7 +556,7 @@ def reserve():
             quantity=quantity,
             minimum_date=minimum_date,
             maximum_date=maximum_date,
-            available_days=available_days
+            available_days=available_days,
         )
 
         if error:
@@ -510,14 +574,8 @@ def reserve():
 
         customer_name = validated_data["customer_name"]
         phone = validated_data["phone"]
-
-        delivery_date_value = validated_data[
-            "delivery_date_value"
-        ]
-
-        quantity_number = validated_data[
-            "quantity_number"
-        ]
+        delivery_date_value = validated_data["delivery_date_value"]
+        quantity_number = validated_data["quantity_number"]
 
         amount_cents = calculate_price_cents(quantity_number)
         order_code = generate_order_code()
@@ -536,7 +594,7 @@ def reserve():
         db.session.add(new_order)
         db.session.commit()
 
-        # Success: If all validations pass, redirect to the confirmation page
+        # Success: If all validations pass, redirect to the payment page
         return redirect(
             url_for(
                 "payment",
@@ -550,7 +608,7 @@ def reserve():
         title="Reserve Bread",
         available_days=available_days,
         submission_token=submission_token,
-        existing_order=existing_order
+        existing_order=existing_order,
     )
 
 
@@ -729,7 +787,7 @@ def edit_order(order_code):
             quantity=quantity,
             minimum_date=minimum_date,
             maximum_date=maximum_date,
-            available_days=available_days
+            available_days=available_days,
         )
 
         if error:
@@ -747,16 +805,10 @@ def edit_order(order_code):
 
         customer_name = validated_data["customer_name"]
         phone = validated_data["phone"]
-        delivery_date_value = validated_data[
-            "delivery_date_value"
-        ]
-        quantity_number = validated_data[
-            "quantity_number"
-        ]
+        delivery_date_value = validated_data["delivery_date_value"]
+        quantity_number = validated_data["quantity_number"]
 
-        amount_cents = calculate_price_cents(
-            quantity_number
-        )
+        amount_cents = calculate_price_cents( quantity_number)
 
         order.customer_name = customer_name
         order.phone = phone
@@ -785,7 +837,7 @@ def edit_order(order_code):
         customer_name=customer_name,
         phone=phone,
         delivery_date=delivery_date,
-        quantity=quantity
+        quantity=quantity,
     )
 
 
