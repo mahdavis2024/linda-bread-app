@@ -468,7 +468,7 @@ select {
 
 
 
-/* 8. Order sorting and actions */
+/* 8. Order sorting */
 
 /* Keep short values on one line */
 
@@ -484,52 +484,47 @@ select {
 }
 
 
-/* Compact order actions */
-
-.orders-table td:last-child {
-    min-width: 11rem;
+[hidden] {
+    display: none !important;
 }
 
-.orders-table td:last-child form {
+/* Admin order actions and corrections */
+
+.order-action-cell,
+.order-correction-cell {
+    width: 8.5rem;
+    min-width: 8.5rem;
+}
+
+.order-action-cell form,
+.order-correction-cell form {
     display: grid;
-    gap: 0.3rem;
+    gap: 0.25rem;
 }
 
-.action-choice-fields label,
-.rejection-reason-fields label {
-    display: block;
-    margin-bottom: 0.1rem;
-}
-
-.action-choice-fields select,
-.rejection-reason-fields select {
+.order-action-cell select,
+.order-correction-cell select {
     width: 100%;
-    min-width: 10rem;
-}
-
-.orders-table td:last-child form > button {
-    width: 100%;
-}
-
-.orders-table td:last-child label {
+    min-width: 0;
+    padding: 0.15rem 0.25rem;
     font-size: 0.72rem;
 }
 
-.orders-table td:last-child select {
-    min-width: 0;
+.order-action-cell button,
+.order-correction-cell button {
     width: 100%;
-    padding: 0.15rem 0.25rem;
-    font-size: 0.74rem;
+    padding: 0.2rem 0.35rem;
+    font-size: 0.72rem;
 }
 
-.orders-table td:last-child button {
-    padding: 0.2rem 0.45rem;
-    font-size: 0.74rem;
+.rejection-reason-fields label {
+    display: block;
+    margin-bottom: 0.1rem;
+    font-size: 0.7rem;
 }
 
-
-[hidden] {
-    display: none !important;
+.rejection-reason-fields select {
+    width: 100%;
 }
 
 

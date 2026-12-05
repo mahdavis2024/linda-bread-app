@@ -415,14 +415,26 @@
                     </th>
 
                     <th scope="col">
+                        Walnut
+                    </th>
+
+                    <th scope="col">
+                        Mixed
+                    </th>
+
+                    <th scope="col">
+                        Pistachio
+                    </th>
+
+                    <th scope="col">
                         <button
                             type="button"
                             class="table-sort-button"
-                            data-column-index="6"
+                            data-column-index="9"
                             data-sort-type="number"
-                            data-column-label="quantity"
+                            data-column-label="total dishes"
                         >
-                            Quantity
+                            Total Dishes
 
                             <span
                                 class="sort-indicator"
@@ -436,7 +448,7 @@
                         <button
                             type="button"
                             class="table-sort-button"
-                            data-column-index="7"
+                            data-column-index="10"
                             data-sort-type="number"
                             data-column-label="amount"
                         >
@@ -454,7 +466,7 @@
                         <button
                             type="button"
                             class="table-sort-button"
-                            data-column-index="8"
+                            data-column-index="11"
                             data-sort-type="text"
                             data-column-label="status"
                         >
@@ -472,7 +484,7 @@
                         <button
                             type="button"
                             class="table-sort-button"
-                            data-column-index="9"
+                            data-column-index="12"
                             data-sort-type="text"
                             data-column-label="approval time"
                         >
@@ -490,7 +502,7 @@
                         <button
                             type="button"
                             class="table-sort-button"
-                            data-column-index="10"
+                            data-column-index="13"
                             data-sort-type="text"
                             data-column-label="rejection time"
                         >
@@ -508,7 +520,7 @@
                         <button
                             type="button"
                             class="table-sort-button"
-                            data-column-index="11"
+                            data-column-index="14"
                             data-sort-type="text"
                             data-column-label="rejection reason"
                         >
@@ -524,6 +536,7 @@
                     </th>
                     <th>Payment Proof</th>
                     <th>Actions</th>
+                    <th>Corrections</th>
                 </tr>
             </thead>
 
@@ -550,7 +563,21 @@
                     >
                         {{ order.delivery_date.strftime("%d-%m-%Y") }}
                     </td>
-                    <td>{{ order.quantity }}</td>
+                    <td>
+                        {{ order.walnut_quantity }}
+                    </td>
+
+                    <td>
+                        {{ order.mixed_quantity }}
+                    </td>
+
+                    <td>
+                        {{ order.pistachio_quantity }}
+                    </td>
+
+                    <td>
+                        {{ order.quantity }}
+                    </td>
                     <td data-sort-value="{{ order.amount_cents }}">
                         €{{ "%.2f" | format(order.amount_cents / 100) }}
                     </td>
@@ -615,7 +642,7 @@
                             Not uploaded
                         {% endif %}
                     </td>
-                    <td>
+                    <td class="order-action-cell">
                         <form
                             method="POST"
                             action="{{ url_for(
@@ -630,12 +657,6 @@
                             >
                             
                             <div class="action-choice-fields">
-                                <label
-                                    for="action-{{ order.id }}"
-                                >
-                                    Action:
-                                </label>
-
                                 <select
                                     id="action-{{ order.id }}"
                                     class="order-action-select"
@@ -653,18 +674,6 @@
                                         {% endif %}
                                     >
                                         Mark payment reported
-                                    </option>
-
-                                    <option
-                                        value="undo_payment_reported"
-                                        {% if
-                                            order.status != "PENDING_VERIFICATION"
-                                            or order.screenshot_path
-                                        %}
-                                            disabled
-                                        {% endif %}
-                                    >
-                                        Undo payment reported
                                     </option>
 
                                     <option
@@ -732,6 +741,58 @@
                                 </select>
                             </div>
                             
+
+                            <button type="submit">
+                                Apply
+                            </button>
+                        </form>
+                    </td>
+                    <td class="order-correction-cell">
+                        <form
+                            method="POST"
+                            action="{{ url_for(
+                                'admin_order_action',
+                                order_code=order.order_code
+                            ) }}"
+                        >
+                            <input
+                                type="hidden"
+                                name="csrf_token"
+                                value="{{ csrf_token() }}"
+                            >
+
+                            <select
+                                name="action"
+                                aria-label="Correct order status"
+                                required
+                            >
+                                <option value="">
+                                    Select correction
+                                </option>
+
+                                {% if order.status == "APPROVED" %}
+                                    <option value="undo_approval">
+                                        Undo approval
+                                    </option>
+
+                                {% elif order.status == "REJECTED" %}
+                                    <option value="reopen_pending">
+                                        Reopen for verification
+                                    </option>
+
+                                    <option value="reopen_awaiting_payment">
+                                        Reopen awaiting payment
+                                    </option>
+
+                                {% elif
+                                    order.status == "PENDING_VERIFICATION"
+                                    and not order.screenshot_path
+                                %}
+                                    <option value="undo_payment_reported">
+                                        Undo payment report
+                                    </option>
+                                {% endif %}
+                            </select>
 
                             <button type="submit">
                                 Apply

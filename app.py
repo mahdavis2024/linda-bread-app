@@ -1567,6 +1567,107 @@ def admin_order_action(order_code):
             f"{order.order_code}."
         )
 
+    elif action == "undo_approval":
+        if order.status != "APPROVED":
+            flash(
+                "Only approved orders can have "
+                "their approval undone."
+            )
+
+            return redirect(
+                url_for(
+                    "admin_orders",
+                    _anchor="orders-heading"
+                )
+            )
+
+        day_capacity = db.session.execute(
+            db.select(DayCapacity).filter_by(
+                production_date=order.delivery_date
+            )
+        ).scalar_one_or_none()
+
+        if day_capacity is None:
+            flash(
+                "No capacity record exists for this "
+                "production date."
+            )
+
+            return redirect(
+                url_for(
+                    "admin_orders",
+                    _anchor="orders-heading"
+                )
+            )
+
+        day_capacity.capacity_used = max(
+            day_capacity.capacity_used
+            - order.quantity,
+            0
+        )
+
+        order.status = "PENDING_VERIFICATION"
+        order.approved_at = None
+
+        db.session.commit()
+
+        flash(
+            f"Approval was undone for order "
+            f"{order.order_code}."
+        )
+
+
+    elif action == "reopen_pending":
+        if order.status != "REJECTED":
+            flash(
+                "Only rejected orders can be "
+                "reopened."
+            )
+
+            return redirect(
+                url_for(
+                    "admin_orders",
+                    _anchor="orders-heading"
+                )
+            )
+
+        order.status = "PENDING_VERIFICATION"
+        order.rejected_at = None
+        order.rejection_reason = None
+
+        db.session.commit()
+
+        flash(
+            f"Order {order.order_code} was reopened "
+            "for payment verification."
+        )
+
+
+    elif action == "reopen_awaiting_payment":
+        if order.status != "REJECTED":
+            flash(
+                "Only rejected orders can be "
+                "reopened."
+            )
+
+            return redirect(
+                url_for(
+                    "admin_orders",
+                    _anchor="orders-heading"
+                )
+            )
+
+        order.status = "AWAITING_PAYMENT"
+        order.rejected_at = None
+        order.rejection_reason = None
+
+        db.session.commit()
+
+        flash(
+            f"Order {order.order_code} was reopened "
+            "and is awaiting payment."
+        )
+
     elif action == "approve":
         if order.status != "PENDING_VERIFICATION":
             flash(
