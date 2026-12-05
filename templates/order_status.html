@@ -50,23 +50,53 @@
             <h2>Order {{ order.order_code }}</h2>
 
             <p>
-                <strong>Status:</strong>
-                {{ order.status }}
+                <strong>Current status:</strong>
+
+                {% if order.status == "AWAITING_PAYMENT" %}
+                    Awaiting payment
+                {% elif order.status == "PENDING_VERIFICATION" %}
+                    Payment awaiting verification
+                {% elif order.status == "APPROVED" %}
+                    Approved
+                {% elif order.status == "REJECTED" %}
+                    Not approved
+                {% else %}
+                    {{ order.status }}
+                {% endif %}
             </p>
 
             <p>
                 <strong>Production date:</strong>
-                {{ order.delivery_date.strftime("%d-%m-%Y") }}
+                {{
+                    order.delivery_date.strftime(
+                        "%d-%m-%Y"
+                    )
+                }}
             </p>
 
             <p>
-                <strong>Quantity:</strong>
+                <strong>Basket:</strong>
+
+                {% for line in order_lines %}
+                    {{ line.quantity }} {{ line.name }}
+                    {% if not loop.last %}
+                        ,
+                    {% endif %}
+                {% endfor %}
+            </p>
+
+            <p>
+                <strong>Total dishes:</strong>
                 {{ order.quantity }}
             </p>
 
             <p>
-                <strong>Amount:</strong>
-                €{{ "%.2f" | format(order.amount_cents / 100) }}
+                <strong>Total amount:</strong>
+                €{{
+                    "%.2f" | format(
+                        order.amount_cents / 100
+                    )
+                }}
             </p>
 
             {% if order.status == "AWAITING_PAYMENT" %}

@@ -361,6 +361,42 @@ def calculate_order_price_cents(
     )
 
 
+def build_order_summary(order):
+    product_quantities = {
+        "WALNUT": order.walnut_quantity,
+        "MIXED": order.mixed_quantity,
+        "PISTACHIO": order.pistachio_quantity
+    }
+
+    order_lines = []
+
+    for (
+        product_code,
+        quantity
+    ) in product_quantities.items():
+        if quantity == 0:
+            continue
+
+        product = BAKLAVA_CATALOGUE[
+            product_code
+        ]
+
+        line_amount_cents = (
+            calculate_product_price_cents(
+                product_code,
+                quantity
+            )
+        )
+
+        order_lines.append({
+            "name": product["name"],
+            "quantity": quantity,
+            "amount_cents": line_amount_cents
+        })
+
+    return order_lines
+
+
 def get_business_settings():
     settings = db.session.get(
         BusinessSettings,
@@ -648,6 +684,8 @@ def payment(order_code):
         f"{order.amount_cents % 100:02d}"
     )
 
+    order_lines = build_order_summary(order)    
+
     if request.method == "POST":
         screenshot = request.files.get(
             "payment_screenshot"
@@ -665,6 +703,7 @@ def payment(order_code):
                 order=order,
                 settings=settings,
                 amount=amount_text,
+                order_lines=order_lines,
                 error="Please select a payment screenshot."
             )
 
@@ -689,6 +728,7 @@ def payment(order_code):
                 order=order,
                 settings=settings,
                 amount=amount_text,
+                order_lines=order_lines,
                 error="The selected file is not a valid image."
             )
 
@@ -728,7 +768,8 @@ def payment(order_code):
         title="Complete Payment",
         order=order,
         settings=settings,
-        amount=amount_text
+        amount=amount_text,
+        order_lines=order_lines,
     )
 
 
@@ -872,20 +913,13 @@ def confirmation(order_code):
     if order is None:
         return "Order not found.", 404
 
-    amount_text = (
-        f"{order.amount_cents // 100}."
-        f"{order.amount_cents % 100:02d}"
-    )
+    order_lines = build_order_summary(order)    
 
     return render_template(
         "confirmation.html",
         title="Reservation Received",
-        customer_name=order.customer_name,
-        phone=order.phone,
-        delivery_date=order.delivery_date.isoformat(),
-        quantity=order.quantity,
-        amount=amount_text,
-        order_code=order.order_code
+        order=order,
+        order_lines=order_lines
     )
 
 
@@ -920,10 +954,18 @@ def order_status():
                     "Please check the code and try again."
                 )
 
+    order_lines = []
+
+    if order is not None:
+        order_lines = build_order_summary(
+            order
+        )
+
     return render_template(
         "order_status.html",
         title="Order Status",
         order=order,
+        order_lines=order_lines,
         error=error,
         searched_code=searched_code
     )
