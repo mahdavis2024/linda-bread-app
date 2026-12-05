@@ -52,5 +52,27 @@
 {% block content %}
 {% endblock %}
 
+
+<footer class="site-footer">
+    <p>
+        Linda Baklava by <strong>Linda Bread</strong>
+        <span aria-hidden="true">·</span>
+        Handmade in Braga, Portugal
+    </p>
+
+    {% if public_whatsapp_number %}
+    <p>
+        Questions and order support:
+
+        <a
+            href="https://wa.me/{{ public_whatsapp_digits }}"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            WhatsApp {{ public_whatsapp_number }}
+        </a>
+    </p>
+    {% endif %}
+</footer>
 </body>
 </html>

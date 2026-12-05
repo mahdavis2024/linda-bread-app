@@ -130,6 +130,27 @@ select {
     text-decoration: underline;
 }
 
+/* Shared site footer */
+
+.site-footer {
+    width: calc(100% - 2rem);
+    max-width: 70rem;
+    margin: 1rem auto 1.5rem;
+    padding: 0.8rem 1rem;
+    border-top: 1px solid var(--gold);
+    color: var(--text-soft);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.site-footer p {
+    margin: 0.2rem 0;
+}
+
+.site-footer a {
+    font-weight: 650;
+}
+
 /* 4. Admin page and header */
 .admin-page {
     width: 100%;

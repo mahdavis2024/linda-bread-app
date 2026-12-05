@@ -416,6 +416,26 @@ def get_business_settings():
     return settings
 
 
+@app.context_processor
+def inject_public_contact():
+    settings = get_business_settings()
+
+    whatsapp_digits = "".join(
+        character
+        for character in settings.whatsapp_number
+        if character.isdigit()
+    )
+
+    return {
+        "public_whatsapp_number": (
+            settings.whatsapp_number
+        ),
+        "public_whatsapp_digits": (
+            whatsapp_digits
+        )
+    }
+
+
 def get_available_booking_days(
     minimum_date,
     maximum_date
