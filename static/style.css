@@ -815,3 +815,162 @@ select {
         line-height: 1.2;
     }
 }
+
+/* Home photography */
+
+.home-hero {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.35fr)
+        minmax(14rem, 0.65fr);
+    gap: 1rem;
+    align-items: center;
+    margin: 1.25rem 0;
+}
+
+.home-hero > img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border: 1px solid var(--gold);
+    border-radius: 0.7rem;
+}
+
+.home-hero-text {
+    min-width: 0;
+}
+
+.home-gallery {
+    display: grid;
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+    gap: 0.7rem;
+    margin: 1rem 0;
+}
+
+.home-gallery img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: 1px solid var(--gold);
+    border-radius: 0.6rem;
+}
+
+@media (max-width: 40rem) {
+    .home-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .home-gallery {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* About page */
+
+.about-introduction {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(15rem, 0.8fr);
+    gap: 1.25rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.about-introduction h1 {
+    margin-top: 0;
+}
+
+.about-lead {
+    font-size: 1.08rem;
+    line-height: 1.65;
+}
+
+.about-introduction img,
+.about-section img,
+.about-story img {
+    display: block;
+    width: 100%;
+    border: 1px solid var(--gold);
+    border-radius: 0.7rem;
+    object-fit: cover;
+    aspect-ratio: 4 / 3;
+}
+
+.about-section {
+    display: grid;
+    grid-template-columns:
+        minmax(15rem, 0.8fr)
+        minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: center;
+    margin: 1.75rem 0;
+    padding-top: 1.5rem;
+    border-top:
+        1px solid var(--marble-shadow);
+}
+
+.about-section-reversed img {
+    order: 2;
+}
+
+.about-section-reversed div {
+    order: 1;
+}
+
+.about-section h2,
+.about-story h2,
+.about-entrepreneurship h2 {
+    margin-top: 0;
+}
+
+.about-story {
+    display: grid;
+    grid-template-columns:
+        minmax(15rem, 0.8fr)
+        minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: center;
+    margin: 1.75rem 0;
+    padding: 1.5rem 0;
+    border-top:
+        1px solid var(--marble-shadow);
+    border-bottom:
+        1px solid var(--marble-shadow);
+}
+
+.about-entrepreneurship {
+    margin-top: 1.75rem;
+    padding: 1rem;
+    border-left: 3px solid var(--gold);
+    background-color:
+        rgba(255, 255, 255, 0.42);
+}
+
+.about-closing {
+    font-weight: 700;
+}
+
+
+@media (max-width: 40rem) {
+    .about-introduction,
+    .about-section,
+    .about-story {
+        grid-template-columns: 1fr;
+    }
+
+    .about-section-reversed img,
+    .about-section-reversed div {
+        order: initial;
+    }
+
+    .about-introduction img,
+    .about-section img,
+    .about-story img {
+        aspect-ratio: 16 / 10;
+    }
+}

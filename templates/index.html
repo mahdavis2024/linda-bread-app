@@ -8,12 +8,68 @@
         Fresh homemade Turkish baklava in Braga.
     </p>
 
-    <p>
-        Reserve your delicious baklava online.
-    </p>
+    <section class="home-hero">
+        <img
+            src="{{ url_for(
+                'static',
+                filename='images/baklava-hero.webp'
+            ) }}"
+            alt="Turkish baklava with pistachio and syrup"
+        >
 
-    <p>
-        <a href="{{ url_for('reserve') }}">Reserve Now</a>
-    </p>
+        <div class="home-hero-text">
+            <h3>
+                Handmade in small batches
+            </h3>
+
+            <p>
+                Choose walnut, mixed, or pistachio
+                baklava and reserve an available
+                production date online.
+            </p>
+
+            <a
+                class="primary-link"
+                href="{{ url_for('reserve') }}"
+            >
+                <strong>Reserve Delicious Baklava</strong>
+            </a>
+        </div>
+    </section>
+
+    <section class="home-gallery">
+        <img
+            src="{{ url_for(
+                'static',
+                filename='images/baklava-round.webp'
+            ) }}"
+            alt="Round dish of Turkish baklava"
+        >
+
+        <img
+            src="{{ url_for(
+                'static',
+                filename='images/baklava-mixed.webp'
+            ) }}"
+            alt="Dish with mixed Turkish baklava"
+        >
+
+        <img
+            src="{{ url_for(
+                'static',
+                filename='images/baklava-table.webp'
+            ) }}"
+            alt="Baklava dishes arranged for serving"
+        >
+
+        <img
+            src="{{ url_for(
+                'static',
+                filename='images/baklava-tea.webp'
+            ) }}"
+            alt="Baklava served with tea"
+        >
+    </section>
+
 </div>
 {% endblock %}
