@@ -2,7 +2,7 @@
 
 {% block content %}
 <div class="customer-page">
-    <h1>Reserve Bread</h1>
+    <h1>Reserve Baklava</h1>
 
     {% if existing_order %}
 
@@ -131,29 +131,144 @@
                             Sold out
                         {% else %}
                             {{ day.remaining_capacity }}
-                            breads available
+                            dishes available
                         {% endif %}
                     </option>
                 {% endfor %}
             </select>
         </p>
 
-        <p>
-            <label for="quantity">Quantity:</label>
-            <input
-                type="number"
-                id="quantity"
-                name="quantity"
-                value="{{ quantity | default('3') }}"
-                min="1"
-                max="21"
-                step="1"
-                required
-            >
-            <span id="quantity-help">
-                Select a production date to see the available quantity.
-            </span>
-        </p>
+        {% set basket_products = [
+            (
+                "WALNUT",
+                "Walnut filling",
+                "walnut_quantity",
+                walnut_quantity | default("0"),
+                "walnut-subtotal"
+            ),
+            (
+                "MIXED",
+                "Mixed filling",
+                "mixed_quantity",
+                mixed_quantity | default("0"),
+                "mixed-subtotal"
+            ),
+            (
+                "PISTACHIO",
+                "Pistachio filling",
+                "pistachio_quantity",
+                pistachio_quantity | default("0"),
+                "pistachio-subtotal"
+            )
+        ] %}
+
+        <fieldset class="baklava-basket">
+            <legend>
+                Choose your baklava
+            </legend>
+
+            {% for
+                product_code,
+                product_name,
+                field_name,
+                field_value,
+                subtotal_id
+                in basket_products
+            %}
+                <div class="baklava-product">
+                    <div class="baklava-product-details">
+                        <strong>
+                            {{ product_name }}
+                        </strong>
+
+                        <span>
+                            €{{
+                                "%.2f" | format(
+                                    catalogue[product_code][
+                                        "single_price_cents"
+                                    ] / 100
+                                )
+                            }} each
+                        </span>
+
+                        <span>
+                            €{{
+                                "%.2f" | format(
+                                    catalogue[product_code][
+                                        "three_price_cents"
+                                    ] / 100
+                                )
+                            }} for 3 dishes
+                        </span>
+                    </div>
+
+                    <div class="baklava-product-order">
+                        <label for="{{ field_name }}">
+                            Quantity:
+                        </label>
+
+                        <input
+                            type="number"
+                            id="{{ field_name }}"
+                            name="{{ field_name }}"
+                            value="{{ field_value }}"
+                            min="0"
+                            step="1"
+                            inputmode="numeric"
+                            required
+                            data-single-price="{{
+                                catalogue[product_code][
+                                    'single_price_cents'
+                                ]
+                            }}"
+                            data-three-price="{{
+                                catalogue[product_code][
+                                    'three_price_cents'
+                                ]
+                            }}"
+                        >
+
+                        <span class="baklava-price-label">
+                            Price:
+                        </span>
+
+                        <strong id="{{ subtotal_id }}">
+                            €0.00
+                        </strong>
+                    </div>
+                </div>
+            {% endfor %}
+        </fieldset>
+
+
+        <div
+            class="basket-summary"
+            aria-live="polite"
+        >
+            <p id="capacity-help">
+                Select a production date to see the available
+                capacity.
+            </p>
+
+            <p>
+                <strong>Total dishes:</strong>
+                <span id="basket-total-quantity">
+                    0
+                </span>
+            </p>
+
+            <p>
+                <strong>Total price:</strong>
+                <span id="basket-total-price">
+                    €0.00
+                </span>
+            </p>
+
+            <p
+                id="basket-error"
+                class="basket-error"
+            ></p>
+        </div>
 
         <button type="submit">Continue</button>
     </form>
@@ -168,63 +283,252 @@
             }
         });
 
-        const deliveryDateSelect = document.getElementById(
-            "delivery_date"
-        );
+        const deliveryDateSelect =
+            document.getElementById(
+                "delivery_date"
+            );
 
-        const quantityInput = document.getElementById(
-            "quantity"
-        );
+        const productInputs = [
+            document.getElementById(
+                "walnut_quantity"
+            ),
+            document.getElementById(
+                "mixed_quantity"
+            ),
+            document.getElementById(
+                "pistachio_quantity"
+            )
+        ];
 
-        const quantityHelp = document.getElementById(
-            "quantity-help"
-        );
+        const subtotalElements = [
+            document.getElementById(
+                "walnut-subtotal"
+            ),
+            document.getElementById(
+                "mixed-subtotal"
+            ),
+            document.getElementById(
+                "pistachio-subtotal"
+            )
+        ];
 
-        function updateQuantityLimit() {
+        const capacityHelp =
+            document.getElementById(
+                "capacity-help"
+            );
+
+        const totalQuantityElement =
+            document.getElementById(
+                "basket-total-quantity"
+            );
+
+        const totalPriceElement =
+            document.getElementById(
+                "basket-total-price"
+            );
+
+        const basketError =
+            document.getElementById(
+                "basket-error"
+            );
+
+        const reservationForm =
+            deliveryDateSelect.closest("form");
+
+
+        function readQuantity(input) {
+            const quantity = Number(input.value);
+
+            if (
+                !Number.isInteger(quantity)
+                || quantity < 0
+            ) {
+                return 0;
+            }
+
+            return quantity;
+        }
+
+
+        function calculateProductSubtotal(
+            input,
+            quantity
+        ) {
+            const singlePrice = Number(
+                input.dataset.singlePrice
+            );
+
+            const threePrice = Number(
+                input.dataset.threePrice
+            );
+
+            const groupsOfThree = Math.floor(
+                quantity / 3
+            );
+
+            const individualDishes =
+                quantity % 3;
+
+            return (
+                groupsOfThree * threePrice
+                + individualDishes * singlePrice
+            );
+        }
+
+
+        function formatEuros(cents) {
+            return `€${(cents / 100).toFixed(2)}`;
+        }
+
+
+        function getRemainingCapacity() {
             const selectedOption =
                 deliveryDateSelect.options[
                     deliveryDateSelect.selectedIndex
                 ];
 
+            if (!selectedOption.value) {
+                return null;
+            }
+
             const remainingCapacity = Number(
-                selectedOption.dataset.remainingCapacity
+                selectedOption.dataset
+                    .remainingCapacity
             );
 
             if (
-                !selectedOption.value ||
-                !Number.isInteger(remainingCapacity)
+                !Number.isInteger(
+                    remainingCapacity
+                )
             ) {
-                quantityInput.max = "21";
+                return null;
+            }
 
-                quantityHelp.textContent =
-                    "Select a production date to see the available quantity.";
+            return remainingCapacity;
+        }
 
+
+        function updateBasket() {
+            let totalQuantity = 0;
+            let totalPrice = 0;
+
+            productInputs.forEach(
+                (input, index) => {
+                    const quantity =
+                        readQuantity(input);
+
+                    const subtotal =
+                        calculateProductSubtotal(
+                            input,
+                            quantity
+                        );
+
+                    totalQuantity += quantity;
+                    totalPrice += subtotal;
+
+                    subtotalElements[
+                        index
+                    ].textContent =
+                        formatEuros(subtotal);
+                }
+            );
+
+            totalQuantityElement.textContent =
+                String(totalQuantity);
+
+            totalPriceElement.textContent =
+                formatEuros(totalPrice);
+
+            const remainingCapacity =
+                getRemainingCapacity();
+
+            if (remainingCapacity === null) {
+                capacityHelp.textContent =
+                    "Select a production date to see "
+                    + "the available capacity.";
+
+                basketError.textContent = "";
                 return;
             }
 
-            quantityInput.max = String(
-                remainingCapacity
-            );
+            capacityHelp.textContent =
+                `${remainingCapacity} dishes are `
+                + "available for this date.";
 
-            quantityHelp.textContent =
-                `Maximum available for this date: ${remainingCapacity}`;
-
-            if (
-                Number(quantityInput.value) >
-                remainingCapacity
-            ) {
-                quantityInput.value = String(
+            productInputs.forEach((input) => {
+                input.max = String(
                     remainingCapacity
                 );
+            });
+
+            if (
+                totalQuantity
+                > remainingCapacity
+            ) {
+                basketError.textContent =
+                    `Please reduce the basket to `
+                    + `${remainingCapacity} dishes `
+                    + `or fewer. Currently selected: `
+                    + `${totalQuantity}.`;
+            } else {
+                basketError.textContent = "";
             }
         }
 
+
+        productInputs.forEach((input) => {
+            input.addEventListener(
+                "input",
+                updateBasket
+            );
+        });
+
         deliveryDateSelect.addEventListener(
             "change",
-            updateQuantityLimit
+            updateBasket
         );
 
-        updateQuantityLimit();
+        reservationForm.addEventListener(
+            "submit",
+            (event) => {
+                const totalQuantity =
+                    productInputs.reduce(
+                        (total, input) => (
+                            total
+                            + readQuantity(input)
+                        ),
+                        0
+                    );
+
+                const remainingCapacity =
+                    getRemainingCapacity();
+
+                if (totalQuantity < 1) {
+                    event.preventDefault();
+
+                    basketError.textContent =
+                        "Please select at least one "
+                        + "baklava dish.";
+
+                    return;
+                }
+
+                if (
+                    remainingCapacity !== null
+                    && totalQuantity
+                        > remainingCapacity
+                ) {
+                    event.preventDefault();
+
+                    basketError.textContent =
+                        `Please reduce the basket to `
+                        + `${remainingCapacity} dishes `
+                        + `or fewer.`;
+                }
+            }
+        );
+
+        updateBasket();
     </script>
     {% endif %}
 </div>

@@ -4,9 +4,9 @@
     --pearl-cream: #fbf8f2;
     --seashell: #fcf5f1;
     --shell-blush: #fffaf7;
-    --shell-lilac: #f9f7ff;
-    --shell-blue: #f7fcfc;
-    --shell-mint: #f7fcf9;
+    --shell-lime: #e7ffe7;
+    --shell-green: #f1ffdb;
+    --shell-mint: #e4fdee;
 
     --marble-light: #f7f7f5;
     --marble-shadow: #dddeda;
@@ -22,10 +22,10 @@
         linear-gradient(
             135deg,
             var(--pearl-white) 0%,
-            var(--seashell) 15%,
-            var(--shell-blue) 27%,
+            var(--seashell) 12%,
+            var(--shell-lime) 27%,
             var(--shell-blush) 48%,
-            var(--shell-lilac) 60%,
+            var(--shell-green) 60%,
             var(--pearl-cream) 90%
         );
 
@@ -58,7 +58,7 @@ body {
     background:
         radial-gradient(
             circle at 15% 10%,
-            rgba(241, 251, 252, 0.7),
+            rgba(238, 252, 214, 0.7),
             transparent 28rem
         ),
         radial-gradient(
@@ -628,6 +628,120 @@ select {
         );
     color: var(--text-main);
     cursor: pointer;
+}
+
+/* Baklava basket */
+
+.baklava-basket {
+    width: 100%;
+    max-width: 24rem;
+    margin: 1.25rem 0;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--gold);
+    border-radius: 0.7rem;
+    background-color:
+        rgba(255, 255, 255, 0.48);
+}
+
+.baklava-basket legend {
+    padding: 0 0.35rem;
+    font-weight: 700;
+}
+
+.baklava-product {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        auto;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 0.85rem 0;
+    border-bottom:
+        1px solid var(--marble-shadow);
+}
+
+.baklava-product:last-child {
+    border-bottom: 0;
+}
+
+.baklava-product-details {
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
+}
+
+.baklava-product-details strong {
+    margin-bottom: 0.15rem;
+}
+
+.baklava-product-order {
+    display: grid;
+    grid-template-columns:
+        auto
+        4.25rem;
+    gap: 0.35rem 0.5rem;
+    align-items: center;
+}
+
+.baklava-product-order label {
+    margin: 0;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.baklava-product-order input[type="number"] {
+    width: 4.25rem;
+    min-width: 0;
+}
+
+.baklava-price-label {
+    text-align: right;
+    font-weight: 650;
+}
+
+.baklava-product-order strong {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.basket-summary {
+    width: 100%;
+    max-width: 24rem;
+    margin-bottom: 1rem;
+    padding: 0.75rem;
+    border-left: 3px solid var(--gold);
+    background-color:
+        rgba(255, 255, 255, 0.42);
+}
+
+.basket-summary p {
+    margin: 0.3rem 0;
+}
+
+.basket-error {
+    color: #8a2f20;
+    font-weight: 650;
+}
+
+@media (max-width: 25rem) {
+    .baklava-basket {
+        padding: 0.65rem 0.75rem;
+    }
+
+    .baklava-product {
+        gap: 0.5rem;
+    }
+
+    .baklava-product-order {
+        grid-template-columns:
+            auto
+            4rem;
+        gap: 0.3rem;
+    }
+
+    .baklava-product-order input[type="number"] {
+        width: 4rem;
+    }
 }
 
 /* Responsive customer layout */

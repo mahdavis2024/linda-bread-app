@@ -1,5 +1,5 @@
 # Standard library imports
-from itertools import product
+
 import os
 import secrets
 import string
@@ -62,14 +62,8 @@ UPLOAD_FOLDER.mkdir(
     parents=True,
     exist_ok=True
 )
-UPLOAD_FOLDER = Path(app.instance_path) / "uploads"
 
-UPLOAD_FOLDER.mkdir(
-    parents=True,
-    exist_ok=True
-)
-
-BAKLAVA_CATALOGUE= {
+BAKLAVA_CATALOGUE = {
     "WALNUT": {
         "name": "Walnut Baklava",
         "weight": "190 g",
@@ -547,13 +541,17 @@ def reserve():
         customer_name = request.form.get("customer_name", "").strip()
         phone = request.form.get("phone", "").strip()
         delivery_date = request.form.get("delivery_date", "").strip()
-        quantity = request.form.get("quantity", "").strip()
+        walnut_quantity = request.form.get("walnut_quantity", "0").strip()
+        mixed_quantity = request.form.get("mixed_quantity", "0").strip()
+        pistachio_quantity = request.form.get("pistachio_quantity", "0").strip()
 
         validated_data, error = validate_order_fields(
             customer_name=customer_name,
             phone=phone,
             delivery_date=delivery_date,
-            quantity=quantity,
+            walnut_quantity=walnut_quantity,
+            mixed_quantity=mixed_quantity,
+            pistachio_quantity=pistachio_quantity,
             minimum_date=minimum_date,
             maximum_date=maximum_date,
             available_days=available_days,
@@ -567,7 +565,10 @@ def reserve():
                 customer_name=customer_name,
                 phone=phone,
                 delivery_date=delivery_date,
-                quantity=quantity,
+                walnut_quantity=walnut_quantity,
+                mixed_quantity=mixed_quantity,
+                pistachio_quantity=pistachio_quantity,
+                catalogue=BAKLAVA_CATALOGUE,
                 available_days=available_days,
                 submission_token=submission_token
             )
@@ -575,9 +576,16 @@ def reserve():
         customer_name = validated_data["customer_name"]
         phone = validated_data["phone"]
         delivery_date_value = validated_data["delivery_date_value"]
+        walnut_quantity_number = validated_data["walnut_quantity_number"]
+        mixed_quantity_number = validated_data["mixed_quantity_number"]
+        pistachio_quantity_number = validated_data["pistachio_quantity_number"]
         quantity_number = validated_data["quantity_number"]
 
-        amount_cents = calculate_price_cents(quantity_number)
+        amount_cents = calculate_order_price_cents(
+            walnut_quantity_number,
+            mixed_quantity_number,
+            pistachio_quantity_number
+        )
         order_code = generate_order_code()
 
         # Commit successful order to the database order table
@@ -586,6 +594,9 @@ def reserve():
             submission_token=submission_token,
             customer_name=customer_name,
             phone=phone,
+            walnut_quantity=walnut_quantity_number,
+            mixed_quantity=mixed_quantity_number,
+            pistachio_quantity=pistachio_quantity_number,
             quantity=quantity_number,
             amount_cents=amount_cents,
             delivery_date=delivery_date_value
@@ -609,6 +620,10 @@ def reserve():
         available_days=available_days,
         submission_token=submission_token,
         existing_order=existing_order,
+        walnut_quantity="0",
+        mixed_quantity="0",
+        pistachio_quantity="0",
+        catalogue=BAKLAVA_CATALOGUE,
     )
 
 
@@ -741,31 +756,20 @@ def edit_order(order_code):
         )
 
     if request.method == "POST":
-        customer_name = request.form.get(
-            "customer_name",
-            ""
-        ).strip()
-
-        phone = request.form.get(
-            "phone",
-            ""
-        ).strip()
-
-        delivery_date = request.form.get(
-            "delivery_date",
-            ""
-        ).strip()
-
-        quantity = request.form.get(
-            "quantity",
-            ""
-        ).strip()
+        customer_name = request.form.get("customer_name", "").strip()
+        phone = request.form.get("phone", "").strip()
+        delivery_date = request.form.get("delivery_date", "").strip()
+        walnut_quantity = request.form.get("walnut_quantity", "0").strip()
+        mixed_quantity = request.form.get("mixed_quantity", "0").strip()
+        pistachio_quantity = request.form.get("pistachio_quantity", "0").strip()
 
     else:
         customer_name = order.customer_name
         phone = order.phone
         delivery_date = order.delivery_date.isoformat()
-        quantity = str(order.quantity)
+        walnut_quantity = str(order.walnut_quantity)
+        mixed_quantity = str(order.mixed_quantity)
+        pistachio_quantity = str(order.pistachio_quantity)
 
     minimum_date, maximum_date = get_booking_window()
 
@@ -784,7 +788,9 @@ def edit_order(order_code):
             customer_name=customer_name,
             phone=phone,
             delivery_date=delivery_date,
-            quantity=quantity,
+            walnut_quantity=walnut_quantity,
+            mixed_quantity=mixed_quantity,
+            pistachio_quantity=pistachio_quantity,
             minimum_date=minimum_date,
             maximum_date=maximum_date,
             available_days=available_days,
@@ -799,21 +805,34 @@ def edit_order(order_code):
                 customer_name=customer_name,
                 phone=phone,
                 delivery_date=delivery_date,
-                quantity=quantity,
+                walnut_quantity=walnut_quantity,
+                mixed_quantity=mixed_quantity,
+                pistachio_quantity=pistachio_quantity,
+                catalogue=BAKLAVA_CATALOGUE,
                 error=error
             )
 
         customer_name = validated_data["customer_name"]
         phone = validated_data["phone"]
         delivery_date_value = validated_data["delivery_date_value"]
+        walnut_quantity_number = validated_data["walnut_quantity_number"]
+        mixed_quantity_number = validated_data["mixed_quantity_number"]
+        pistachio_quantity_number = validated_data["pistachio_quantity_number"]
         quantity_number = validated_data["quantity_number"]
 
-        amount_cents = calculate_price_cents( quantity_number)
+        amount_cents = calculate_order_price_cents(
+            walnut_quantity_number,
+            mixed_quantity_number,
+            pistachio_quantity_number
+        )
 
         order.customer_name = customer_name
         order.phone = phone
         order.delivery_date = delivery_date_value
         order.quantity = quantity_number
+        order.walnut_quantity = (walnut_quantity_number)
+        order.mixed_quantity = (mixed_quantity_number)
+        order.pistachio_quantity = (pistachio_quantity_number)
         order.amount_cents = amount_cents
 
         db.session.commit()
@@ -837,7 +856,10 @@ def edit_order(order_code):
         customer_name=customer_name,
         phone=phone,
         delivery_date=delivery_date,
-        quantity=quantity,
+        walnut_quantity=walnut_quantity,
+        mixed_quantity=mixed_quantity,
+        pistachio_quantity=pistachio_quantity,
+        catalogue=BAKLAVA_CATALOGUE,
     )
 
 
