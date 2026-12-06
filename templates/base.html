@@ -45,6 +45,65 @@
     <a href="{{ url_for('faq') }}">
         FAQ
     </a>
+
+    {% if not request.path.startswith("/admin") %}
+        <span aria-hidden="true">|</span>
+
+        <form
+            class="language-switcher"
+            method="POST"
+            action="{{ url_for(
+                'change_language',
+                locale_code=(
+                    'pt'
+                    if session.get(
+                        'locale',
+                        'en'
+                    ) == 'en'
+                    else 'en'
+                )
+            ) }}"
+        >
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token() }}"
+            >
+
+            <input
+                type="hidden"
+                name="next"
+                value="{{ request.full_path }}"
+            >
+
+            <button type="submit">
+                {% if session.get(
+                    "locale",
+                    "en"
+                ) == "en" %}
+                    <img
+                        src="{{ url_for(
+                            'static',
+                            filename='images/flag-portugal.png'
+                        ) }}"
+                        alt=""
+                        aria-hidden="true"
+                    >
+                    <span>PT</span>
+                {% else %}
+                    <img
+                        src="{{ url_for(
+                            'static',
+                            filename='images/flag-uk.png'
+                        ) }}"
+                        alt=""
+                        aria-hidden="true"
+                    >
+                    <span>EN</span>
+                {% endif %}
+            </button>
+        </form>
+    {% endif %}
 </nav>
 
 <hr>

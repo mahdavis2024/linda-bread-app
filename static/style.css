@@ -130,6 +130,38 @@ select {
     text-decoration: underline;
 }
 
+
+/* Language selector */
+.language-switcher {
+    margin: 0;
+}
+
+.language-switcher button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    white-space: nowrap;
+    padding: 0.15rem 0.4rem;
+    border: 1px solid var(--gold);
+    border-radius: 0.35rem;
+    background:
+        rgba(255, 255, 255, 0.55);
+    color: var(--gold-deep);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.language-switcher img {
+    display: block;
+    width: 1.25rem;
+    height: 0.85rem;
+    object-fit: cover;
+    border-radius: 0.1rem;
+    box-shadow:
+        0 0 0 1px rgba(80, 77, 91, 0.18);
+}
+
+
 /* Shared site footer */
 
 .site-footer {

@@ -17,7 +17,8 @@ from flask import (
     render_template, 
     request, 
     send_from_directory,
-    url_for
+    url_for,
+    session
 )
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import or_
@@ -30,6 +31,7 @@ from flask_login import (
     logout_user
 )
 from flask_wtf.csrf import CSRFProtect
+from flask_babel import Babel
 from werkzeug.security import (
     check_password_hash,
     generate_password_hash
@@ -45,6 +47,14 @@ from validation import validate_order_fields
 load_dotenv()
 
 app = Flask(__name__)
+
+
+SUPPORTED_LOCALES = {"en", "pt"}
+
+app.config["BABEL_DEFAULT_LOCALE"] = "en"
+app.config["BABEL_DEFAULT_TIMEZONE"] = (
+    "Europe/Lisbon"
+)
 
 app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
 
@@ -82,10 +92,30 @@ UPLOAD_FOLDER.mkdir(
     exist_ok=True
 )
 
+
+def select_locale():
+    selected_locale = session.get(
+        "locale",
+        "en"
+    )
+
+    if selected_locale not in (
+        SUPPORTED_LOCALES
+    ):
+        return "en"
+
+    return selected_locale
+
+
 # Flask extensions
 db = SQLAlchemy(app)
 migrate = Migrate(app, db)
 csrf = CSRFProtect(app)
+
+babel = Babel(
+    app,
+    locale_selector=select_locale
+)
 
 login_manager = LoginManager(app)
 login_manager.login_view = "admin_login"
@@ -592,6 +622,30 @@ def handle_file_too_large(error):
         "Please upload an image smaller than 16 MB.",
         413
     )
+
+
+# Localization routes
+@app.route(
+    "/language/<locale_code>",
+    methods=["POST"]
+)
+def change_language(locale_code):
+    if locale_code in SUPPORTED_LOCALES:
+        session["locale"] = locale_code
+
+    next_url = request.form.get(
+        "next",
+        ""
+    ).strip()
+
+    if (
+        not next_url
+        or not next_url.startswith("/")
+        or next_url.startswith("//")
+    ):
+        next_url = url_for("home")
+
+    return redirect(next_url)
 
 
 # Public customer routes
@@ -1861,3 +1915,4 @@ def admin_order_action(order_code):
 # Start the development server
 if __name__ == "__main__":
     app.run()
+
