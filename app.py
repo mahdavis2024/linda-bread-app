@@ -8,6 +8,7 @@ from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 # Third-party imports
+import click
 from dotenv import load_dotenv
 from flask import (
     Flask, 
@@ -29,7 +30,10 @@ from flask_login import (
     logout_user
 )
 from flask_wtf.csrf import CSRFProtect
-from werkzeug.security import check_password_hash
+from werkzeug.security import (
+    check_password_hash,
+    generate_password_hash
+)
 from werkzeug.exceptions import RequestEntityTooLarge
 from PIL import Image, UnidentifiedImageError
 
@@ -42,9 +46,40 @@ load_dotenv()
 app = Flask(__name__)
 
 app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///linda_bread.db"
+
 app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024
 
+
+# Persistent application data
+
+DATA_FOLDER = Path(
+    os.environ.get(
+        "DATA_FOLDER",
+        app.instance_path
+    )
+)
+
+DATA_FOLDER.mkdir(
+    parents=True,
+    exist_ok=True
+)
+
+DATABASE_PATH = (
+    DATA_FOLDER / "linda_bread.db"
+)
+
+app.config["SQLALCHEMY_DATABASE_URI"] = (
+    f"sqlite:///{DATABASE_PATH.as_posix()}"
+)
+
+UPLOAD_FOLDER = (
+    DATA_FOLDER / "uploads"
+)
+
+UPLOAD_FOLDER.mkdir(
+    parents=True,
+    exist_ok=True
+)
 
 # Flask extensions
 db = SQLAlchemy(app)
@@ -55,14 +90,7 @@ login_manager = LoginManager(app)
 login_manager.login_view = "admin_login"
 
 
-# File storage configuration
-UPLOAD_FOLDER = Path(app.instance_path) / "uploads"
-
-UPLOAD_FOLDER.mkdir(
-    parents=True,
-    exist_ok=True
-)
-
+# Application constants
 BAKLAVA_CATALOGUE = {
     "WALNUT": {
         "name": "Walnut Baklava",
@@ -249,6 +277,50 @@ class DayCapacity(db.Model):
 def load_admin(admin_id):
     return db.session.get(Admin, int(admin_id))
 
+# Safe admin-bootstrap command
+@app.cli.command("create-admin")
+@click.option(
+    "--username",
+    envvar="ADMIN_USERNAME",
+    required=True
+)
+@click.option(
+    "--password",
+    envvar="ADMIN_PASSWORD",
+    required=True
+)
+def create_admin_command(
+    username,
+    password
+):
+    admin = db.session.execute(
+        db.select(Admin).filter_by(
+            username=username
+        )
+    ).scalar_one_or_none()
+
+    password_hash = (
+        generate_password_hash(
+            password
+        )
+    )
+
+    if admin is None:
+        admin = Admin(
+            username=username,
+            password_hash=password_hash
+        )
+
+        db.session.add(admin)
+
+        message = "Admin account created."
+
+    else:
+        admin.password_hash = password_hash
+        message = "Admin account updated."
+
+    db.session.commit()
+    click.echo(message)
 
 # Jinja template filters
 @app.template_filter("portugal_datetime")
@@ -1791,4 +1863,4 @@ def admin_order_action(order_code):
 
 # Start the development server
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run()
