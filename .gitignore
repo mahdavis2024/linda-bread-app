@@ -5,3 +5,6 @@ instance/
 *.db
 .venv/
 .env
+*.sqlite
+*.sqlite3
+

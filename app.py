@@ -616,7 +616,7 @@ def reserve():
         if error:
             return render_template(
                 "reserve.html",
-                title="Reserve Bread",
+                title="Reserve Baklava",
                 error=error,
                 customer_name=customer_name,
                 phone=phone,
@@ -672,7 +672,7 @@ def reserve():
     # Request method is GET: render the empty reservation form
     return render_template(
         "reserve.html",
-        title="Reserve Bread",
+        title="Reserve Baklava",
         available_days=available_days,
         submission_token=submission_token,
         existing_order=existing_order,
@@ -1544,7 +1544,7 @@ def admin_order_action(order_code):
             flash(
                 f"Warning: order {order.order_code} "
                 f"exceeds remaining capacity by "
-                f"{shortage} breads. Payment was "
+                f"{shortage} dishes. Payment was "
                 "still marked as reported."
             )
 
@@ -1729,7 +1729,7 @@ def admin_order_action(order_code):
             flash(
                 f"Warning: approving order "
                 f"{order.order_code} exceeds total "
-                f"production capacity by {shortage} breads."
+                f"production capacity by {shortage} dishes."
             )
 
         day_capacity.capacity_used += order.quantity
