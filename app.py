@@ -40,6 +40,7 @@ from PIL import Image, UnidentifiedImageError
 from validation import validate_order_fields
 
 
+
 # Application configuration
 load_dotenv()
 
@@ -969,10 +970,6 @@ def edit_order(order_code):
         order.amount_cents = amount_cents
 
         db.session.commit()
-
-        flash(
-            f"Order {order.order_code} updated successfully."
-        )
 
         return redirect(
             url_for(
