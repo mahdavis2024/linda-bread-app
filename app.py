@@ -829,7 +829,10 @@ def reserve():
     )
 
 
-@app.route("/payment/<order_code>", methods=["GET", "POST"])
+@app.route(
+    "/payment/<order_code>",
+    methods=["GET", "POST"]
+)
 def payment(order_code):
     order = db.session.execute(
         db.select(Order).filter_by(
@@ -838,77 +841,93 @@ def payment(order_code):
     ).scalar_one_or_none()
 
     if order is None:
-        return "Order not found.", 404
+        return _("Order not found."), 404
 
     settings = get_business_settings()
 
     if not settings.mbway_number:
-        return "Payment settings are not configured.", 503
+        return _(
+            "Payment settings are not configured."
+        ), 503
 
     amount_text = (
         f"{order.amount_cents // 100}."
         f"{order.amount_cents % 100:02d}"
     )
 
-    order_lines = build_order_summary(order)    
+    order_lines = build_order_summary(
+        order
+    )
 
     if request.method == "POST":
         screenshot = request.files.get(
             "payment_screenshot"
         )
 
-        if screenshot is None or not screenshot.filename:
-            amount_text = (
-                f"{order.amount_cents // 100}."
-                f"{order.amount_cents % 100:02d}"
-            )
-
+        if (
+            screenshot is None
+            or not screenshot.filename
+        ):
             return render_template(
                 "payment.html",
-                title="Complete Payment",
+                title=_("Complete Payment"),
                 order=order,
                 settings=settings,
                 amount=amount_text,
                 order_lines=order_lines,
-                error="Please select a payment screenshot."
+                error=_(
+                    "Please select a payment screenshot."
+                )
             )
 
         try:
-            image = Image.open(screenshot.stream)
+            image = Image.open(
+                screenshot.stream
+            )
+
             image.verify()
 
             screenshot.stream.seek(0)
 
-            image = Image.open(screenshot.stream)
-            image.load()
-
-        except (UnidentifiedImageError, OSError):
-            amount_text = (
-                f"{order.amount_cents // 100}."
-                f"{order.amount_cents % 100:02d}"
+            image = Image.open(
+                screenshot.stream
             )
 
+            image.load()
+
+        except (
+            UnidentifiedImageError,
+            OSError
+        ):
             return render_template(
                 "payment.html",
-                title="Complete Payment",
+                title=_("Complete Payment"),
                 order=order,
                 settings=settings,
                 amount=amount_text,
                 order_lines=order_lines,
-                error="The selected file is not a valid image."
+                error=_(
+                    "The selected file is not "
+                    "a valid image."
+                )
             )
 
-        image.thumbnail((1600, 1600))
+        image.thumbnail(
+            (1600, 1600)
+        )
 
         if image.mode != "RGB":
-            image = image.convert("RGB")
+            image = image.convert(
+                "RGB"
+            )
 
         screenshot_filename = (
             f"{order.order_code}.webp"
         )
 
         screenshot_path = (
-            UPLOAD_FOLDER / screenshot_filename
+            UPLOAD_FOLDER
+            / screenshot_filename
         )
 
         image.save(
@@ -917,8 +936,13 @@ def payment(order_code):
             quality=85
         )
 
-        order.screenshot_path = screenshot_filename
-        order.status = "PENDING_VERIFICATION"
+        order.screenshot_path = (
+            screenshot_filename
+        )
+
+        order.status = (
+            "PENDING_VERIFICATION"
+        )
 
         db.session.commit()
 
@@ -931,11 +955,11 @@ def payment(order_code):
 
     return render_template(
         "payment.html",
-        title="Complete Payment",
+        title=_("Complete Payment"),
         order=order,
         settings=settings,
         amount=amount_text,
-        order_lines=order_lines,
+        order_lines=order_lines
     )
 
 

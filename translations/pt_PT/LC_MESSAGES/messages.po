@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 19:58+0000\n"
+"POT-Creation-Date: 2026-12-06 20:16+0000\n"
 "PO-Revision-Date: 2026-12-06 17:35+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pt_PT\n"
@@ -63,7 +63,27 @@ msgstr "Baklava de pistácio"
 msgid "Reserve Baklava"
 msgstr "Reservar baklava"
 
-#: app.py:1009 templates/edit_order.html:5
+#: app.py:844
+msgid "Order not found."
+msgstr "Encomenda não encontrada."
+
+#: app.py:850
+msgid "Payment settings are not configured."
+msgstr "As definições de pagamento não estão configuradas."
+
+#: app.py:873 app.py:904 app.py:958
+msgid "Complete Payment"
+msgstr "Concluir pagamento"
+
+#: app.py:879
+msgid "Please select a payment screenshot."
+msgstr "Selecione uma captura de ecrã do pagamento."
+
+#: app.py:910
+msgid "The selected file is not a valid image."
+msgstr "O ficheiro selecionado não é uma imagem válida."
+
+#: app.py:1033 templates/edit_order.html:5
 msgid "Edit Order"
 msgstr "Editar encomenda"
 
@@ -158,7 +178,8 @@ msgstr "Feito à mão em Braga, Portugal"
 msgid "Questions and order support:"
 msgstr "Questões e apoio à encomenda:"
 
-#: templates/edit_order.html:17 templates/reserve.html:16
+#: templates/edit_order.html:17 templates/payment.html:44
+#: templates/reserve.html:16
 msgid "Order code:"
 msgstr "Código da encomenda:"
 
@@ -174,7 +195,8 @@ msgstr "Nome:"
 msgid "Phone number:"
 msgstr "Número de telefone:"
 
-#: templates/edit_order.html:70 templates/reserve.html:110
+#: templates/edit_order.html:70 templates/payment.html:52
+#: templates/reserve.html:110
 msgid "Production date:"
 msgstr "Data de produção:"
 
@@ -311,6 +333,158 @@ msgstr "Pratos de baklava preparados para servir"
 #: templates/index.html:77
 msgid "Baklava served with tea"
 msgstr "Baklava servida com chá"
+
+#: templates/payment.html:8
+msgid "Complete Your Payment"
+msgstr "Conclua o seu pagamento"
+
+#: templates/payment.html:21
+#, python-format
+msgid "Thank you, %(name)s!"
+msgstr "Obrigado, %(name)s!"
+
+#: templates/payment.html:30
+msgid "Your reservation has been created and is awaiting payment."
+msgstr "A sua reserva foi criada e está a aguardar pagamento."
+
+#: templates/payment.html:39
+msgid "Order Details"
+msgstr "Detalhes da encomenda"
+
+#: templates/payment.html:65
+msgid "Shopping Basket"
+msgstr "Cesto de compras"
+
+#: templates/payment.html:72
+msgid "Product"
+msgstr "Produto"
+
+#: templates/payment.html:76
+msgid "Quantity"
+msgstr "Quantidade"
+
+#: templates/payment.html:80
+msgid "Price"
+msgstr "Preço"
+
+#: templates/payment.html:111
+msgid "Total dishes"
+msgstr "Total de embalagens"
+
+#: templates/payment.html:126
+msgid "Total price"
+msgstr "Preço total"
+
+#: templates/payment.html:144 templates/reserve.html:40
+msgid "Edit This Order"
+msgstr "Editar esta encomenda"
+
+#: templates/payment.html:151
+msgid "MB WAY Payment"
+msgstr "Pagamento por MB WAY"
+
+#: templates/payment.html:156
+#, python-format
+msgid "Please send €%(amount)s to:"
+msgstr "Envie €%(amount)s para:"
+
+#: templates/payment.html:170
+msgid "MB WAY number copied."
+msgstr "Número MB WAY copiado."
+
+#: templates/payment.html:174
+msgid "MB WAY number"
+msgstr "Número MB WAY"
+
+#: templates/payment.html:182 templates/payment.html:214
+msgid "Tap to copy"
+msgstr "Toque para copiar"
+
+#: templates/payment.html:188
+msgid "Include this order code in the payment description:"
+msgstr "Inclua este código da encomenda na descrição do pagamento:"
+
+#: templates/payment.html:202
+msgid "Order code copied."
+msgstr "Código da encomenda copiado."
+
+#: templates/payment.html:206
+msgid "Order code"
+msgstr "Código da encomenda"
+
+#: templates/payment.html:225
+msgid "Instructions"
+msgstr "Instruções"
+
+#: templates/payment.html:230
+msgid "Open MB WAY."
+msgstr "Abra o MB WAY."
+
+#: templates/payment.html:235
+#, python-format
+msgid "Send €%(amount)s to %(number)s."
+msgstr "Envie €%(amount)s para %(number)s."
+
+#: templates/payment.html:245
+#, python-format
+msgid "Include %(code)s in the payment description."
+msgstr "Inclua %(code)s na descrição do pagamento."
+
+#: templates/payment.html:255
+msgid "Take a screenshot of the completed payment."
+msgstr "Faça uma captura de ecrã do pagamento concluído."
+
+#: templates/payment.html:264
+msgid "Return here to upload the screenshot."
+msgstr "Volte a esta página para carregar a captura de ecrã."
+
+#: templates/payment.html:274 templates/reserve.html:21
+msgid "Current status:"
+msgstr "Estado atual:"
+
+#: templates/payment.html:278
+msgid "Awaiting payment"
+msgstr "A aguardar pagamento"
+
+#: templates/payment.html:285
+msgid "Payment awaiting verification"
+msgstr "Pagamento a aguardar verificação"
+
+#: templates/payment.html:291
+msgid "Approved"
+msgstr "Aprovada"
+
+#: templates/payment.html:294
+msgid "Not approved"
+msgstr "Não aprovada"
+
+#: templates/payment.html:303
+msgid "Upload Payment Screenshot"
+msgstr "Carregar captura de ecrã do pagamento"
+
+#: templates/payment.html:331
+msgid "Payment screenshot:"
+msgstr "Captura de ecrã do pagamento:"
+
+#: templates/payment.html:344
+msgid "Maximum file size: 16 MB."
+msgstr "Tamanho máximo do ficheiro: 16 MB."
+
+#: templates/payment.html:349
+msgid ""
+"If you have a problem uploading the screenshot, contact us through "
+"WhatsApp."
+msgstr ""
+"Se tiver algum problema ao carregar a captura de ecrã, contacte-nos "
+"através do WhatsApp."
+
+#: templates/payment.html:358
+msgid "Submit Payment Proof"
+msgstr "Enviar comprovativo de pagamento"
+
+#: templates/payment.html:375
+msgid "Copy failed. Please select and copy the value manually."
+msgstr "Não foi possível copiar. Selecione e copie o valor manualmente."
 
 #: templates/reserve.html:9
 msgid "Reservation Already Created"

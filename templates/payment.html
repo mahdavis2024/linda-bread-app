@@ -3,8 +3,10 @@
 {% block content %}
 
 <div class="customer-page">
-    <h1>Complete Your Payment</h1>
 
+    <h1>
+        {{ _("Complete Your Payment") }}
+    </h1>
 
     {% with messages = get_flashed_messages() %}
         {% if messages %}
@@ -15,40 +17,67 @@
     {% endwith %}
 
     <p>
-        Thank you {{ order.customer_name }}! 
-    </p>
-    <p>
-        Your reservation has been created and is awaiting payment.
+        {{
+            _(
+                "Thank you, %(name)s!",
+                name=order.customer_name
+            )
+        }}
     </p>
 
-    <h2>Order Details</h2>
+    <p>
+        {{
+            _(
+                "Your reservation has been created "
+                "and is awaiting payment."
+            )
+        }}
+    </p>
+
+
+    <h2>
+        {{ _("Order Details") }}
+    </h2>
 
     <p>
-        <strong>Order code:</strong>
+        <strong>
+            {{ _("Order code:") }}
+        </strong>
+
         {{ order.order_code }}
     </p>
 
     <p>
-        <strong>Production date:</strong>
-        {{ order.delivery_date.strftime("%d-%m-%Y") }}
+        <strong>
+            {{ _("Production date:") }}
+        </strong>
+
+        {{
+            order.delivery_date.strftime(
+                "%d-%m-%Y"
+            )
+        }}
     </p>
 
+
     <section class="basket">
-        <h2>Shopping Basket</h2>
+        <h2>
+            {{ _("Shopping Basket") }}
+        </h2>
 
         <table class="customer-order-summary">
             <thead>
                 <tr>
                     <th scope="col">
-                        Product
+                        {{ _("Product") }}
                     </th>
 
                     <th scope="col">
-                        Quantity
+                        {{ _("Quantity") }}
                     </th>
 
                     <th scope="col">
-                        Price
+                        {{ _("Price") }}
                     </th>
                 </tr>
             </thead>
@@ -65,7 +94,12 @@
                         </td>
 
                         <td>
-                            €{{"%.2f" | format(line.amount_cents/ 100)}}
+                            €{{
+                                "%.2f" | format(
+                                    line.amount_cents
+                                    / 100
+                                )
+                            }}
                         </td>
                     </tr>
                 {% endfor %}
@@ -74,7 +108,7 @@
             <tfoot>
                 <tr>
                     <th scope="row">
-                        Total dishes
+                        {{ _("Total dishes") }}
                     </th>
 
                     <td>
@@ -89,7 +123,7 @@
                         scope="row"
                         colspan="2"
                     >
-                        Total price
+                        {{ _("Total price") }}
                     </th>
 
                     <td>
@@ -100,75 +134,190 @@
         </table>
     </section>
 
+
     {% if order.status == "AWAITING_PAYMENT" %}
-    <p>
-        <a href="{{ url_for(
-            'edit_order',
-            order_code=order.order_code
-        ) }}">
-            Edit This Order
-        </a>
-    </p>
+        <p>
+            <a href="{{ url_for(
+                'edit_order',
+                order_code=order.order_code
+            ) }}">
+                {{ _("Edit This Order") }}
+            </a>
+        </p>
     {% endif %}
 
-    <h2>MB WAY Payment</h2>
+
+    <h2>
+        {{ _("MB WAY Payment") }}
+    </h2>
 
     <p>
-        Please send <strong>€{{ amount }}</strong> to:
+        {{
+            _(
+                "Please send €%(amount)s to:",
+                amount=amount
+            )
+        }}
     </p>
 
     <button
         type="button"
         class="copy-field"
-        data-copy-value="{{ settings.mbway_number }}"
-        data-copy-message="MB WAY number copied."
+        data-copy-value="{{
+            settings.mbway_number
+        }}"
+        data-copy-message="{{
+            _('MB WAY number copied.')
+        }}"
     >
-        <span>MB WAY number</span>
-        <strong>{{ settings.mbway_number }}</strong>
-        <span>Tap to copy</span>
+        <span>
+            {{ _("MB WAY number") }}
+        </span>
+
+        <strong>
+            {{ settings.mbway_number }}
+        </strong>
+
+        <span>
+            {{ _("Tap to copy") }}
+        </span>
     </button>
 
     <p>
-        Include this order code in the payment description:
+        {{
+            _(
+                "Include this order code in "
+                "the payment description:"
+            )
+        }}
     </p>
 
     <button
         type="button"
         class="copy-field"
-        data-copy-value="{{ order.order_code }}"
-        data-copy-message="Order code copied."
+        data-copy-value="{{
+            order.order_code
+        }}"
+        data-copy-message="{{
+            _('Order code copied.')
+        }}"
     >
-        <span>Order code</span>
-        <strong>{{ order.order_code }}</strong>
-        <span>Tap to copy</span>
+        <span>
+            {{ _("Order code") }}
+        </span>
+
+        <strong>
+            {{ order.order_code }}
+        </strong>
+
+        <span>
+            {{ _("Tap to copy") }}
+        </span>
     </button>
 
-    <p id="copy-message" aria-live="polite"></p>
+    <p
+        id="copy-message"
+        aria-live="polite"
+    ></p>
 
-    <h2>Instructions</h2>
+
+    <h2>
+        {{ _("Instructions") }}
+    </h2>
 
     <ol>
-        <li>Open MB WAY.</li>
-        <li>Send €{{ amount }} to {{ settings.mbway_number }}.</li>
-        <li>Include {{ order.order_code }} in the payment description.</li>
-        <li>Take a screenshot of the completed payment.</li>
-        <li>Return here to upload the screenshot.</li>
+        <li>
+            {{ _("Open MB WAY.") }}
+        </li>
+
+        <li>
+            {{
+                _(
+                    "Send €%(amount)s to %(number)s.",
+                    amount=amount,
+                    number=settings.mbway_number
+                )
+            }}
+        </li>
+
+        <li>
+            {{
+                _(
+                    "Include %(code)s in the "
+                    "payment description.",
+                    code=order.order_code
+                )
+            }}
+        </li>
+
+        <li>
+            {{
+                _(
+                    "Take a screenshot of the "
+                    "completed payment."
+                )
+            }}
+        </li>
+
+        <li>
+            {{
+                _(
+                    "Return here to upload "
+                    "the screenshot."
+                )
+            }}
+        </li>
     </ol>
 
     <p>
-        <strong>Current status:</strong>
-        {{ order.status }}
+        <strong>
+            {{ _("Current status:") }}
+        </strong>
+
+        {% if order.status == "AWAITING_PAYMENT" %}
+            {{ _("Awaiting payment") }}
+
+        {% elif
+            order.status
+            == "PENDING_VERIFICATION"
+        %}
+            {{
+                _(
+                    "Payment awaiting verification"
+                )
+            }}
+
+        {% elif order.status == "APPROVED" %}
+            {{ _("Approved") }}
+
+        {% elif order.status == "REJECTED" %}
+            {{ _("Not approved") }}
+
+        {% else %}
+            {{ order.status }}
+        {% endif %}
     </p>
 
-    <h2>Upload Payment Screenshot</h2>
+
+    <h2>
+        {{ _("Upload Payment Screenshot") }}
+    </h2>
 
     {% if error %}
-    <p>{{ error }}</p>
+        <p
+            class="form-error-message"
+            role="alert"
+        >
+            {{ error }}
+        </p>
     {% endif %}
 
     <form
         method="POST"
-        action="{{ url_for('payment', order_code=order.order_code) }}"
+        action="{{ url_for(
+            'payment',
+            order_code=order.order_code
+        ) }}"
         enctype="multipart/form-data"
     >
         <input
@@ -179,7 +328,7 @@
 
         <p>
             <label for="payment_screenshot">
-                Payment screenshot:
+                {{ _("Payment screenshot:") }}
             </label>
 
             <input
@@ -192,48 +341,71 @@
         </p>
 
         <p>
-            Maximum file size: 5 MB.
+            {{ _("Maximum file size: 16 MB.") }}
         </p>
 
         <p>
-            If you have a problem uploading the screenshot,
-            contact us through WhatsApp.
+            {{
+                _(
+                    "If you have a problem uploading "
+                    "the screenshot, contact us "
+                    "through WhatsApp."
+                )
+            }}
         </p>
 
         <button type="submit">
-            Submit Payment Proof
+            {{ _("Submit Payment Proof") }}
         </button>
     </form>
 
 
     <script>
-        const copyFields = document.querySelectorAll(
-            "[data-copy-value]"
-        );
+        const copyFields =
+            document.querySelectorAll(
+                "[data-copy-value]"
+            );
 
-        const copyMessage = document.getElementById(
-            "copy-message"
-        );
+        const copyMessage =
+            document.getElementById(
+                "copy-message"
+            );
+
+        const copyFailedMessage = {{
+            _(
+                "Copy failed. Please select and "
+                "copy the value manually."
+            ) | tojson
+        }};
 
         copyFields.forEach((field) => {
-            field.addEventListener("click", async () => {
-                const textToCopy = field.dataset.copyValue;
-                const successMessage =
-                    field.dataset.copyMessage;
+            field.addEventListener(
+                "click",
+                async () => {
+                    const textToCopy =
+                        field.dataset.copyValue;
 
-                try {
-                    await navigator.clipboard.writeText(
-                        textToCopy
-                    );
+                    const successMessage =
+                        field.dataset.copyMessage;
 
-                    copyMessage.textContent =
-                        successMessage;
-                } catch (error) {
-                    copyMessage.textContent =
-                        "Copy failed. Please select and copy the value manually.";
+                    try {
+                        await navigator.clipboard
+                            .writeText(
+                                textToCopy
+                            );
+
+                        copyMessage.textContent =
+                            successMessage;
+
+                    } catch (error) {
+                        copyMessage.textContent =
+                            copyFailedMessage;
+                    }
                 }
-            });
+            );
         });
     </script>
+
 </div>
+
 {% endblock %}

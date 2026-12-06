@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 19:58+0000\n"
+"POT-Creation-Date: 2026-12-06 20:16+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -61,7 +61,27 @@ msgstr ""
 msgid "Reserve Baklava"
 msgstr ""
 
-#: app.py:1009 templates/edit_order.html:5
+#: app.py:844
+msgid "Order not found."
+msgstr ""
+
+#: app.py:850
+msgid "Payment settings are not configured."
+msgstr ""
+
+#: app.py:873 app.py:904 app.py:958
+msgid "Complete Payment"
+msgstr ""
+
+#: app.py:879
+msgid "Please select a payment screenshot."
+msgstr ""
+
+#: app.py:910
+msgid "The selected file is not a valid image."
+msgstr ""
+
+#: app.py:1033 templates/edit_order.html:5
 msgid "Edit Order"
 msgstr ""
 
@@ -154,7 +174,8 @@ msgstr ""
 msgid "Questions and order support:"
 msgstr ""
 
-#: templates/edit_order.html:17 templates/reserve.html:16
+#: templates/edit_order.html:17 templates/payment.html:44
+#: templates/reserve.html:16
 msgid "Order code:"
 msgstr ""
 
@@ -170,7 +191,8 @@ msgstr ""
 msgid "Phone number:"
 msgstr ""
 
-#: templates/edit_order.html:70 templates/reserve.html:110
+#: templates/edit_order.html:70 templates/payment.html:52
+#: templates/reserve.html:110
 msgid "Production date:"
 msgstr ""
 
@@ -302,6 +324,156 @@ msgstr ""
 msgid "Baklava served with tea"
 msgstr ""
 
+#: templates/payment.html:8
+msgid "Complete Your Payment"
+msgstr ""
+
+#: templates/payment.html:21
+#, python-format
+msgid "Thank you, %(name)s!"
+msgstr ""
+
+#: templates/payment.html:30
+msgid "Your reservation has been created and is awaiting payment."
+msgstr ""
+
+#: templates/payment.html:39
+msgid "Order Details"
+msgstr ""
+
+#: templates/payment.html:65
+msgid "Shopping Basket"
+msgstr ""
+
+#: templates/payment.html:72
+msgid "Product"
+msgstr ""
+
+#: templates/payment.html:76
+msgid "Quantity"
+msgstr ""
+
+#: templates/payment.html:80
+msgid "Price"
+msgstr ""
+
+#: templates/payment.html:111
+msgid "Total dishes"
+msgstr ""
+
+#: templates/payment.html:126
+msgid "Total price"
+msgstr ""
+
+#: templates/payment.html:144 templates/reserve.html:40
+msgid "Edit This Order"
+msgstr ""
+
+#: templates/payment.html:151
+msgid "MB WAY Payment"
+msgstr ""
+
+#: templates/payment.html:156
+#, python-format
+msgid "Please send €%(amount)s to:"
+msgstr ""
+
+#: templates/payment.html:170
+msgid "MB WAY number copied."
+msgstr ""
+
+#: templates/payment.html:174
+msgid "MB WAY number"
+msgstr ""
+
+#: templates/payment.html:182 templates/payment.html:214
+msgid "Tap to copy"
+msgstr ""
+
+#: templates/payment.html:188
+msgid "Include this order code in the payment description:"
+msgstr ""
+
+#: templates/payment.html:202
+msgid "Order code copied."
+msgstr ""
+
+#: templates/payment.html:206
+msgid "Order code"
+msgstr ""
+
+#: templates/payment.html:225
+msgid "Instructions"
+msgstr ""
+
+#: templates/payment.html:230
+msgid "Open MB WAY."
+msgstr ""
+
+#: templates/payment.html:235
+#, python-format
+msgid "Send €%(amount)s to %(number)s."
+msgstr ""
+
+#: templates/payment.html:245
+#, python-format
+msgid "Include %(code)s in the payment description."
+msgstr ""
+
+#: templates/payment.html:255
+msgid "Take a screenshot of the completed payment."
+msgstr ""
+
+#: templates/payment.html:264
+msgid "Return here to upload the screenshot."
+msgstr ""
+
+#: templates/payment.html:274 templates/reserve.html:21
+msgid "Current status:"
+msgstr ""
+
+#: templates/payment.html:278
+msgid "Awaiting payment"
+msgstr ""
+
+#: templates/payment.html:285
+msgid "Payment awaiting verification"
+msgstr ""
+
+#: templates/payment.html:291
+msgid "Approved"
+msgstr ""
+
+#: templates/payment.html:294
+msgid "Not approved"
+msgstr ""
+
+#: templates/payment.html:303
+msgid "Upload Payment Screenshot"
+msgstr ""
+
+#: templates/payment.html:331
+msgid "Payment screenshot:"
+msgstr ""
+
+#: templates/payment.html:344
+msgid "Maximum file size: 16 MB."
+msgstr ""
+
+#: templates/payment.html:349
+msgid ""
+"If you have a problem uploading the screenshot, contact us through "
+"WhatsApp."
+msgstr ""
+
+#: templates/payment.html:358
+msgid "Submit Payment Proof"
+msgstr ""
+
+#: templates/payment.html:375
+msgid "Copy failed. Please select and copy the value manually."
+msgstr ""
+
 #: templates/reserve.html:9
 msgid "Reservation Already Created"
 msgstr ""
@@ -310,16 +482,8 @@ msgstr ""
 msgid "This reservation has already been created."
 msgstr ""
 
-#: templates/reserve.html:21
-msgid "Current status:"
-msgstr ""
-
 #: templates/reserve.html:31
 msgid "Continue to Payment"
-msgstr ""
-
-#: templates/reserve.html:40
-msgid "Edit This Order"
 msgstr ""
 
 #: templates/reserve.html:50
