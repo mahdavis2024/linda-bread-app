@@ -1,5 +1,6 @@
 import re
 from datetime import date
+from flask_babel import gettext as _
 
 
 def validate_order_fields(
@@ -28,19 +29,19 @@ def validate_order_fields(
         or not mixed_quantity
         or not pistachio_quantity
     ):
-        return None, "Please complete all fields."
+        return None, _("Please complete all fields.")
 
     if len(customer_name) < 2:
         return (
             None,
-            "Please enter a name with at least 2 characters."
+            _("Please enter a name with at least 2 characters.")
         )
 
     if not re.fullmatch(
         r"[0-9+()\-\s]+",
         phone
     ):
-        return None, "Please enter a valid phone number."
+        return None, _("Please enter a valid phone number.")
 
     phone_digits = re.sub(
         r"\D",
@@ -51,8 +52,7 @@ def validate_order_fields(
     if len(phone_digits) < 7 or len(phone_digits) > 15:
         return (
             None,
-            "The phone number must contain between "
-            "7 and 15 digits."
+            _("The phone number must contain between 7 and 15 digits.")
         )
 
     try:
@@ -60,7 +60,7 @@ def validate_order_fields(
             delivery_date
         )
     except ValueError:
-        return None, "Please select a valid production date."
+        return None, _("Please select a valid production date.")
 
     if (
         delivery_date_value < minimum_date
@@ -68,8 +68,7 @@ def validate_order_fields(
     ):
         return (
             None,
-            "Please select a production date within "
-            "the available booking period."
+            _("Please select a production date within the available booking period.")
         )
 
     selected_day = next(
@@ -84,7 +83,7 @@ def validate_order_fields(
     if selected_day is None:
         return (
             None,
-            "Please select an available production date."
+            _("Please select an available production date.")
         )
 
     try:
@@ -97,7 +96,7 @@ def validate_order_fields(
     except ValueError:
         return (
             None,
-            "Baklava quantities must be whole numbers."
+            _("Baklava quantities must be whole numbers.")
         )
 
     product_quantities = {
@@ -113,7 +112,7 @@ def validate_order_fields(
     ):
         return (
             None,
-            "Baklava quantities cannot be negative."
+            _("Baklava quantities cannot be negative.")
         )
 
     quantity_number = sum(
@@ -123,27 +122,31 @@ def validate_order_fields(
     if quantity_number < 1:
         return (
             None,
-            "Please select at least one baklava dish."
+            _("Please select at least one baklava dish.")
         )
 
     if not selected_day["is_active"]:
         return (
             None,
-            "The selected production date is not active."
+            _("The selected production date is not active.")
         )
 
     if selected_day["sold_out"]:
         return (
             None,
-            "The selected production date is sold out."
+            _("The selected production date is sold out.")
         )
 
     if quantity_number > selected_day["remaining_capacity"]:
         return (
             None,
-            "Only "
-            f"{selected_day['remaining_capacity']} "
-            "baklava dishes are available for the selected date."
+            _(
+                "Only %(remaining)s baklava dishes "
+                "are available for the selected date.",
+                remaining=selected_day[
+                    "remaining_capacity"
+                ]
+            )
         )
 
     validated_data = {

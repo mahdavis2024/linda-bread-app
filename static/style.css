@@ -680,6 +680,38 @@ select {
     cursor: pointer;
 }
 
+/* Customer form errors */
+
+.form-error-message {
+    width: 100%;
+    max-width: 24rem;
+    margin: 0.75rem 0 1rem;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid #b42318;
+    border-left-width: 4px;
+    border-radius: 0.45rem;
+    background-color: #fff1f0;
+    color: #8f1d14;
+    font-weight: 650;
+}
+
+.customer-page form.was-validated
+input:invalid,
+.customer-page form.was-validated
+select:invalid {
+    border-color: #b42318;
+    background-color: #fff8f7;
+    box-shadow:
+        0 0 0 2px rgba(180, 35, 24, 0.12);
+}
+
+.customer-page form.was-validated
+input:invalid:focus,
+.customer-page form.was-validated
+select:invalid:focus {
+    outline-color: #b42318;
+}
+
 /* Product size note */
 
 .product-size-note {

@@ -31,7 +31,11 @@ from flask_login import (
     logout_user
 )
 from flask_wtf.csrf import CSRFProtect
-from flask_babel import Babel
+from flask_babel import (
+    Babel,
+    gettext as _,
+    lazy_gettext as _l
+)
 from werkzeug.security import (
     check_password_hash,
     generate_password_hash
@@ -50,6 +54,16 @@ app = Flask(__name__)
 
 
 SUPPORTED_LOCALES = {"en", "pt_PT"}
+
+WEEKDAY_SHORT_NAMES = {
+    0: _l("Mon"),
+    1: _l("Tue"),
+    2: _l("Wed"),
+    3: _l("Thu"),
+    4: _l("Fri"),
+    5: _l("Sat"),
+    6: _l("Sun")
+}
 
 app.config["BABEL_DEFAULT_LOCALE"] = "en"
 app.config["BABEL_DEFAULT_TIMEZONE"] = (
@@ -124,19 +138,19 @@ login_manager.login_view = "admin_login"
 # Application constants
 BAKLAVA_CATALOGUE = {
     "WALNUT": {
-        "name": "Walnut Baklava",
+        "name": _l("Walnut Baklava"),
         "weight": "190 g",
         "single_price_cents": 600,
         "three_price_cents": 1500
     },
     "MIXED": {
-        "name": "Mixed Baklava",
+        "name": _l("Mixed Baklava"),
         "weight": "190 g",
         "single_price_cents": 800,
         "three_price_cents": 2100
     },
     "PISTACHIO": {
-        "name": "Pistachio Baklava",
+        "name": _l("Pistachio Baklava"),
         "weight": "190 g",
         "single_price_cents": 1100,
         "three_price_cents": 3000
@@ -594,6 +608,11 @@ def get_available_booking_days(
             "date_value": day.production_date.isoformat(),
             "weekday": day.production_date.strftime("%A"),
             "weekday_short": day.production_date.strftime("%a"),
+            "weekday_short_localized": str(
+                WEEKDAY_SHORT_NAMES[
+                    day.production_date.weekday()
+                ]
+            ),
             "date_display": day.production_date.strftime("%d-%m-%Y"),
             "is_active": day.is_active,
             "is_available": (
@@ -743,7 +762,7 @@ def reserve():
         if error:
             return render_template(
                 "reserve.html",
-                title="Reserve Baklava",
+                title=_l("Reserve Baklava"),
                 error=error,
                 customer_name=customer_name,
                 phone=phone,
@@ -799,7 +818,7 @@ def reserve():
     # Request method is GET: render the empty reservation form
     return render_template(
         "reserve.html",
-        title="Reserve Baklava",
+        title=_l("Reserve Baklava"),
         available_days=available_days,
         submission_token=submission_token,
         existing_order=existing_order,
@@ -987,7 +1006,7 @@ def edit_order(order_code):
         if error:
             return render_template(
                 "edit_order.html",
-                title="Edit Order",
+                title=_l("Edit Order"),
                 order=order,
                 available_days=available_days,
                 customer_name=customer_name,

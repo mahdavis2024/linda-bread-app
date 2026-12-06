@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 17:34+0000\n"
+"POT-Creation-Date: 2026-12-06 19:58+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,6 +16,107 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
+
+#: app.py:59
+msgid "Mon"
+msgstr ""
+
+#: app.py:60
+msgid "Tue"
+msgstr ""
+
+#: app.py:61
+msgid "Wed"
+msgstr ""
+
+#: app.py:62
+msgid "Thu"
+msgstr ""
+
+#: app.py:63
+msgid "Fri"
+msgstr ""
+
+#: app.py:64
+msgid "Sat"
+msgstr ""
+
+#: app.py:65
+msgid "Sun"
+msgstr ""
+
+#: app.py:141
+msgid "Walnut Baklava"
+msgstr ""
+
+#: app.py:147
+msgid "Mixed Baklava"
+msgstr ""
+
+#: app.py:153
+msgid "Pistachio Baklava"
+msgstr ""
+
+#: app.py:765 app.py:821 templates/reserve.html:5
+msgid "Reserve Baklava"
+msgstr ""
+
+#: app.py:1009 templates/edit_order.html:5
+msgid "Edit Order"
+msgstr ""
+
+#: validation.py:32
+msgid "Please complete all fields."
+msgstr ""
+
+#: validation.py:37
+msgid "Please enter a name with at least 2 characters."
+msgstr ""
+
+#: validation.py:44
+msgid "Please enter a valid phone number."
+msgstr ""
+
+#: validation.py:55
+msgid "The phone number must contain between 7 and 15 digits."
+msgstr ""
+
+#: validation.py:63
+msgid "Please select a valid production date."
+msgstr ""
+
+#: validation.py:71
+msgid "Please select a production date within the available booking period."
+msgstr ""
+
+#: validation.py:86
+msgid "Please select an available production date."
+msgstr ""
+
+#: validation.py:99
+msgid "Baklava quantities must be whole numbers."
+msgstr ""
+
+#: validation.py:115
+msgid "Baklava quantities cannot be negative."
+msgstr ""
+
+#: templates/edit_order.html:302 templates/reserve.html:344 validation.py:125
+msgid "Please select at least one baklava dish."
+msgstr ""
+
+#: validation.py:131
+msgid "The selected production date is not active."
+msgstr ""
+
+#: validation.py:137
+msgid "The selected production date is sold out."
+msgstr ""
+
+#: validation.py:144
+#, python-format
+msgid "Only %(remaining)s baklava dishes are available for the selected date."
+msgstr ""
 
 #: templates/base.html:22
 msgid "Home"
@@ -51,6 +152,112 @@ msgstr ""
 
 #: templates/base.html:131
 msgid "Questions and order support:"
+msgstr ""
+
+#: templates/edit_order.html:17 templates/reserve.html:16
+msgid "Order code:"
+msgstr ""
+
+#: templates/edit_order.html:22
+msgid "Changes are allowed only before payment is reported."
+msgstr ""
+
+#: templates/edit_order.html:40 templates/reserve.html:86
+msgid "Name:"
+msgstr ""
+
+#: templates/edit_order.html:56 templates/reserve.html:99
+msgid "Phone number:"
+msgstr ""
+
+#: templates/edit_order.html:70 templates/reserve.html:110
+msgid "Production date:"
+msgstr ""
+
+#: templates/edit_order.html:99 templates/reserve.html:136
+msgid "Sold out"
+msgstr ""
+
+#: templates/edit_order.html:102 templates/reserve.html:139
+#, python-format
+msgid "%(count)s dishes available"
+msgstr ""
+
+#: templates/edit_order.html:119 templates/reserve.html:156
+msgid "Approximate dimensions of one baklava dish"
+msgstr ""
+
+#: templates/edit_order.html:124 templates/reserve.html:161
+msgid ""
+"Each dish is approximately 11 cm in diameter and contains 190 ± 10 g of "
+"baklava."
+msgstr ""
+
+#: templates/edit_order.html:136 templates/reserve.html:173
+msgid "Walnut filling"
+msgstr ""
+
+#: templates/edit_order.html:143 templates/reserve.html:180
+msgid "Mixed filling"
+msgstr ""
+
+#: templates/edit_order.html:150 templates/reserve.html:187
+msgid "Pistachio filling"
+msgstr ""
+
+#: templates/edit_order.html:159 templates/reserve.html:196
+msgid "Choose your baklava"
+msgstr ""
+
+#: templates/edit_order.html:183 templates/reserve.html:220
+msgid "each"
+msgstr ""
+
+#: templates/edit_order.html:193 templates/reserve.html:230
+msgid "for 3 dishes"
+msgstr ""
+
+#: templates/edit_order.html:199 templates/reserve.html:236
+msgid "Quantity:"
+msgstr ""
+
+#: templates/edit_order.html:224 templates/reserve.html:261
+msgid "Price:"
+msgstr ""
+
+#: templates/edit_order.html:241 templates/edit_order.html:273
+#: templates/reserve.html:279 templates/reserve.html:315
+msgid "Select a production date to see the available capacity."
+msgstr ""
+
+#: templates/edit_order.html:245 templates/reserve.html:287
+msgid "Total dishes:"
+msgstr ""
+
+#: templates/edit_order.html:252 templates/reserve.html:294
+msgid "Total price:"
+msgstr ""
+
+#: templates/edit_order.html:265
+msgid "Save Changes"
+msgstr ""
+
+#: templates/edit_order.html:280 templates/reserve.html:322
+msgid "__COUNT__ dishes are available for this date."
+msgstr ""
+
+#: templates/edit_order.html:287 templates/reserve.html:329
+msgid ""
+"Please reduce the basket to __COUNT__ dishes or fewer. Currently "
+"selected: __SELECTED__."
+msgstr ""
+
+#: templates/edit_order.html:295 templates/reserve.html:337
+msgid "Please reduce the basket to __COUNT__ dishes or fewer."
+msgstr ""
+
+#: templates/edit_order.html:577
+msgid "Return to Payment"
 msgstr ""
 
 #: templates/index.html:6
@@ -93,5 +300,45 @@ msgstr ""
 
 #: templates/index.html:77
 msgid "Baklava served with tea"
+msgstr ""
+
+#: templates/reserve.html:9
+msgid "Reservation Already Created"
+msgstr ""
+
+#: templates/reserve.html:12
+msgid "This reservation has already been created."
+msgstr ""
+
+#: templates/reserve.html:21
+msgid "Current status:"
+msgstr ""
+
+#: templates/reserve.html:31
+msgid "Continue to Payment"
+msgstr ""
+
+#: templates/reserve.html:40
+msgid "Edit This Order"
+msgstr ""
+
+#: templates/reserve.html:50
+msgid "View Existing Order"
+msgstr ""
+
+#: templates/reserve.html:57
+msgid "Create Another Order"
+msgstr ""
+
+#: templates/reserve.html:117
+msgid "Select a production date"
+msgstr ""
+
+#: templates/reserve.html:134
+msgid "Not available"
+msgstr ""
+
+#: templates/reserve.html:306
+msgid "Continue"
 msgstr ""
 

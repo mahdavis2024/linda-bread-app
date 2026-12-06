@@ -2,23 +2,23 @@
 
 {% block content %}
 <div class="customer-page">
-    <h1>Reserve Baklava</h1>
+    <h1>{{ _("Reserve Baklava") }}</h1>
 
     {% if existing_order %}
 
-    <h2>Reservation Already Created</h2>
+    <h2>{{ _("Reservation Already Created") }}</h2>
 
     <p>
-        This reservation has already been created.
+        {{ _("This reservation has already been created.") }}
     </p>
 
     <p>
-        <strong>Order code:</strong>
+        <strong>{{ _("Order code:") }}</strong>
         {{ existing_order.order_code }}
     </p>
 
     <p>
-        <strong>Current status:</strong>
+        <strong>{{ _("Current status:") }}</strong>
         {{ existing_order.status }}
     </p>
 
@@ -28,7 +28,7 @@
             'payment',
             order_code=existing_order.order_code
         ) }}">
-            Continue to Payment
+            {{ _("Continue to Payment") }}
         </a>
     </p>
 
@@ -37,7 +37,7 @@
             'edit_order',
             order_code=existing_order.order_code
         ) }}">
-            Edit This Order
+            {{ _("Edit This Order") }}
         </a>
     </p>
 
@@ -47,21 +47,26 @@
             'confirmation',
             order_code=existing_order.order_code
         ) }}">
-            View Existing Order
+            {{ _("View Existing Order") }}
         </a>
     </p>
     {% endif %}
 
     <p>
         <a href="{{ url_for('reserve') }}">
-            Create Another Order
+            {{ _("Create Another Order") }}
         </a>
     </p>
 
     {% else %}
 
     {% if error %}
-    <p>{{ error }}</p>
+        <p
+            class="form-error-message"
+            role="alert"
+        >
+            {{ error }}
+        </p>
     {% endif %}
 
     <form method="POST" action="{{ url_for('reserve') }}">
@@ -78,7 +83,7 @@
         >
 
         <p>
-            <label for="customer_name">Name:</label>
+            <label for="customer_name">{{ _("Name:") }}</label>
             <input 
                 type="text" 
                 id="customer_name" 
@@ -91,7 +96,7 @@
         </p>
 
         <p>
-            <label for="phone">Phone number:</label>
+            <label for="phone">{{ _("Phone number:") }}</label>
             <input 
                 type="tel" 
                 id="phone" 
@@ -102,14 +107,14 @@
         </p>
 
         <p>
-            <label for="delivery_date">Production date:</label>
+            <label for="delivery_date">{{ _("Production date:") }}</label>
             <select
                 id="delivery_date"
                 name="delivery_date"
                 required
             >
                 <option value="">
-                    Select a production date
+                    {{ _("Select a production date") }}
                 </option>
 
                 {% for day in available_days %}
@@ -123,15 +128,19 @@
                             disabled
                         {% endif %}
                     >
-                        {{ day.weekday_short }}
+                        {{ day.weekday_short_localized }}
                         — {{ day.date_display }} —
                         {% if not day.is_active %}
-                            Not available
+                            {{ _("Not available") }}
                         {% elif day.sold_out %}
-                            Sold out
+                            {{ _("Sold out") }}
                         {% else %}
-                            {{ day.remaining_capacity }}
-                            dishes available
+                            {{
+                                _(
+                                    "%(count)s dishes available",
+                                    count=day.remaining_capacity
+                                )
+                            }}
                         {% endif %}
                     </option>
                 {% endfor %}
@@ -144,35 +153,38 @@
                     'static',
                     filename='images/baklava-measure.webp'
                 ) }}"
-                alt="Approximate dimensions of one baklava dish"
+                alt="{{ _('Approximate dimensions of one baklava dish') }}"
             >
 
             <p>
-                Each dish is approximately
-                <strong>11 cm in diameter</strong>
-                and contains
-                <strong>190 ± 10 g of baklava</strong>.
+                {{
+                    _(
+                        "Each dish is approximately "
+                        "11 cm in diameter and contains "
+                        "190 ± 10 g of baklava."
+                    )
+                }}
             </p>
         </aside>
 
         {% set basket_products = [
             (
                 "WALNUT",
-                "Walnut filling",
+                _("Walnut filling"),
                 "walnut_quantity",
                 walnut_quantity | default("0"),
                 "walnut-subtotal"
             ),
             (
                 "MIXED",
-                "Mixed filling",
+                _("Mixed filling"),
                 "mixed_quantity",
                 mixed_quantity | default("0"),
                 "mixed-subtotal"
             ),
             (
                 "PISTACHIO",
-                "Pistachio filling",
+                _("Pistachio filling"),
                 "pistachio_quantity",
                 pistachio_quantity | default("0"),
                 "pistachio-subtotal"
@@ -181,7 +193,7 @@
 
         <fieldset class="baklava-basket">
             <legend>
-                Choose your baklava
+                {{ _("Choose your baklava") }}
             </legend>
 
             {% for
@@ -205,7 +217,7 @@
                                         "single_price_cents"
                                     ] / 100
                                 )
-                            }} each
+                            }} {{ _("each") }}
                         </span>
 
                         <span>
@@ -215,13 +227,13 @@
                                         "three_price_cents"
                                     ] / 100
                                 )
-                            }} for 3 dishes
+                            }} {{ _("for 3 dishes") }}
                         </span>
                     </div>
 
                     <div class="baklava-product-order">
                         <label for="{{ field_name }}">
-                            Quantity:
+                            {{ _("Quantity:") }}
                         </label>
 
                         <input
@@ -246,7 +258,7 @@
                         >
 
                         <span class="baklava-price-label">
-                            Price:
+                            {{ _("Price:") }}
                         </span>
 
                         <strong id="{{ subtotal_id }}">
@@ -263,19 +275,23 @@
             aria-live="polite"
         >
             <p id="capacity-help">
-                Select a production date to see the available
-                capacity.
+                {{
+                    _(
+                        "Select a production date to see "
+                        "the available capacity."
+                    )
+                }}
             </p>
 
             <p>
-                <strong>Total dishes:</strong>
+                <strong>{{ _("Total dishes:") }}</strong>
                 <span id="basket-total-quantity">
                     0
                 </span>
             </p>
 
             <p>
-                <strong>Total price:</strong>
+                <strong>{{ _("Total price:") }}</strong>
                 <span id="basket-total-price">
                     €0.00
                 </span>
@@ -287,12 +303,50 @@
             ></p>
         </div>
 
-        <button type="submit">Continue</button>
+        <button type="submit">{{ _("Continue") }}</button>
     </form>
 
 
 
     <script>
+
+        const basketMessages = {
+            selectDate: {{
+                _(
+                    "Select a production date to see "
+                    "the available capacity."
+                ) | tojson
+            }},
+
+            availability: {{
+                _(
+                    "__COUNT__ dishes are available "
+                    "for this date."
+                ) | tojson
+            }},
+
+            reduceBasket: {{
+                _(
+                    "Please reduce the basket to __COUNT__ "
+                    "dishes or fewer. Currently selected: "
+                    "__SELECTED__."
+                ) | tojson
+            }},
+
+            reduceBasketShort: {{
+                _(
+                    "Please reduce the basket to __COUNT__ "
+                    "dishes or fewer."
+                ) | tojson
+            }},
+
+            selectOne: {{
+                _(
+                    "Please select at least one "
+                    "baklava dish."
+                ) | tojson
+            }}
+        };
 
         window.addEventListener("pageshow", (event) => {
             if (event.persisted) {
@@ -461,16 +515,17 @@
 
             if (remainingCapacity === null) {
                 capacityHelp.textContent =
-                    "Select a production date to see "
-                    + "the available capacity.";
+                    basketMessages.selectDate;
 
                 basketError.textContent = "";
                 return;
             }
 
             capacityHelp.textContent =
-                `${remainingCapacity} dishes are `
-                + "available for this date.";
+                basketMessages.availability.replace(
+                    "__COUNT__",
+                    String(remainingCapacity)
+                );
 
             productInputs.forEach((input) => {
                 input.max = String(
@@ -483,10 +538,15 @@
                 > remainingCapacity
             ) {
                 basketError.textContent =
-                    `Please reduce the basket to `
-                    + `${remainingCapacity} dishes `
-                    + `or fewer. Currently selected: `
-                    + `${totalQuantity}.`;
+                    basketMessages.reduceBasket
+                        .replace(
+                            "__COUNT__",
+                            String(remainingCapacity)
+                        )
+                        .replace(
+                            "__SELECTED__",
+                            String(totalQuantity)
+                        );
             } else {
                 basketError.textContent = "";
             }
@@ -508,6 +568,9 @@
         reservationForm.addEventListener(
             "submit",
             (event) => {
+                reservationForm.classList.add(
+                    "was-validated"
+                );
                 const totalQuantity =
                     productInputs.reduce(
                         (total, input) => (
@@ -524,8 +587,7 @@
                     event.preventDefault();
 
                     basketError.textContent =
-                        "Please select at least one "
-                        + "baklava dish.";
+                        basketMessages.selectOne;
 
                     return;
                 }
@@ -538,9 +600,10 @@
                     event.preventDefault();
 
                     basketError.textContent =
-                        `Please reduce the basket to `
-                        + `${remainingCapacity} dishes `
-                        + `or fewer.`;
+                        basketMessages.reduceBasketShort.replace(
+                            "__COUNT__",
+                            String(remainingCapacity)
+                        );
                 }
             }
         );
