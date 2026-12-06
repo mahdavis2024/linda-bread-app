@@ -138,6 +138,23 @@
             </select>
         </p>
 
+        <aside class="product-size-note">
+            <img
+                src="{{ url_for(
+                    'static',
+                    filename='images/baklava-measure.webp'
+                ) }}"
+                alt="Approximate dimensions of one baklava dish"
+            >
+
+            <p>
+                Each dish is approximately
+                <strong>11 cm in diameter</strong>
+                and contains
+                <strong>190 ± 10 g of baklava</strong>.
+            </p>
+        </aside>
+
         {% set basket_products = [
             (
                 "WALNUT",
