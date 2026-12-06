@@ -2,10 +2,12 @@
 
 {% block content %}
 <div class="customer-page">
-    <h1>Welcome to Linda Baklava</h1>
+    <h1>
+    {{ _("Welcome to Linda Baklava") }}
+    </h1>
 
     <p>
-        Fresh homemade Turkish baklava in Braga.
+        {{ _("Fresh homemade Turkish baklava in Braga.") }}
     </p>
 
     <section class="home-hero">
@@ -14,25 +16,30 @@
                 'static',
                 filename='images/baklava-hero.webp'
             ) }}"
-            alt="Turkish baklava with pistachio and syrup"
+            alt="{{ _('Turkish baklava with pistachio and syrup') }}"
         >
 
         <div class="home-hero-text">
             <h3>
-                Handmade in small batches
+                {{ _("Handmade in small batches") }}
             </h3>
 
             <p>
-                Choose walnut, mixed, or pistachio
-                baklava and reserve an available
-                production date online.
+                {{
+                    _(
+                        "Choose walnut, mixed, or pistachio baklava "
+                        "and reserve an available production date online."
+                    )
+                }}
             </p>
 
             <a
                 class="primary-link"
                 href="{{ url_for('reserve') }}"
             >
-                <strong>Reserve Delicious Baklava</strong>
+                <strong>
+                    {{ _("Reserve Delicious Baklava") }}
+                </strong>
             </a>
         </div>
     </section>
@@ -43,7 +50,7 @@
                 'static',
                 filename='images/baklava-round.webp'
             ) }}"
-            alt="Round dish of Turkish baklava"
+            alt="{{ _('Round dish of Turkish baklava') }}"
         >
 
         <img
@@ -51,7 +58,7 @@
                 'static',
                 filename='images/baklava-mixed.webp'
             ) }}"
-            alt="Dish with mixed Turkish baklava"
+            alt="{{ _('Dish with mixed Turkish baklava') }}"
         >
 
         <img
@@ -59,7 +66,7 @@
                 'static',
                 filename='images/baklava-table.webp'
             ) }}"
-            alt="Baklava dishes arranged for serving"
+            alt="{{ _('Baklava dishes arranged for serving') }}"
         >
 
         <img
@@ -67,7 +74,7 @@
                 'static',
                 filename='images/baklava-tea.webp'
             ) }}"
-            alt="Baklava served with tea"
+            alt="{{ _('Baklava served with tea') }}"
         >
     </section>
 

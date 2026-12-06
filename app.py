@@ -49,7 +49,7 @@ load_dotenv()
 app = Flask(__name__)
 
 
-SUPPORTED_LOCALES = {"en", "pt"}
+SUPPORTED_LOCALES = {"en", "pt_PT"}
 
 app.config["BABEL_DEFAULT_LOCALE"] = "en"
 app.config["BABEL_DEFAULT_TIMEZONE"] = (

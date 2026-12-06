@@ -1,0 +1,100 @@
+# Portuguese (Portugal) translations for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-06 17:34+0000\n"
+"PO-Revision-Date: 2026-12-06 17:35+0000\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: pt_PT\n"
+"Language-Team: pt_PT <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0"
+" ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: templates/base.html:22
+msgid "Home"
+msgstr "Início"
+
+#: templates/base.html:28
+msgid "Reserve"
+msgstr "Reservar"
+
+#: templates/base.html:34
+msgid "Check Order Status"
+msgstr "Consultar encomenda"
+
+#: templates/base.html:40
+msgid "About"
+msgstr "Sobre nós"
+
+#: templates/base.html:46
+msgid "FAQ"
+msgstr "Perguntas frequentes"
+
+#: templates/base.html:82
+msgid "Switch to Portuguese"
+msgstr "Mudar para português"
+
+#: templates/base.html:84
+msgid "Switch to English"
+msgstr "Mudar para inglês"
+
+#: templates/base.html:126
+msgid "Handmade in Braga, Portugal"
+msgstr "Feito à mão em Braga, Portugal"
+
+#: templates/base.html:131
+msgid "Questions and order support:"
+msgstr "Questões e apoio à encomenda:"
+
+#: templates/index.html:6
+msgid "Welcome to Linda Baklava"
+msgstr "Bem-vindo à Linda Baklava"
+
+#: templates/index.html:10
+msgid "Fresh homemade Turkish baklava in Braga."
+msgstr "Baklava turca caseira e fresca em Braga."
+
+#: templates/index.html:19
+msgid "Turkish baklava with pistachio and syrup"
+msgstr "Baklava turca com pistácio e calda"
+
+#: templates/index.html:24
+msgid "Handmade in small batches"
+msgstr "Produção artesanal em pequenos lotes"
+
+#: templates/index.html:29
+msgid ""
+"Choose walnut, mixed, or pistachio baklava and reserve an available "
+"production date online."
+msgstr ""
+"Escolha baklava de noz, mista ou de pistácio e reserve online uma data "
+"de produção disponível."
+
+#: templates/index.html:41
+msgid "Reserve Delicious Baklava"
+msgstr "Reservar uma deliciosa baklava"
+
+#: templates/index.html:53
+msgid "Round dish of Turkish baklava"
+msgstr "Prato redondo de baklava turca"
+
+#: templates/index.html:61
+msgid "Dish with mixed Turkish baklava"
+msgstr "Prato com baklava turca mista"
+
+#: templates/index.html:69
+msgid "Baklava dishes arranged for serving"
+msgstr "Pratos de baklava preparados para servir"
+
+#: templates/index.html:77
+msgid "Baklava served with tea"
+msgstr "Baklava servida com chá"

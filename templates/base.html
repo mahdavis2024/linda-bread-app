@@ -19,31 +19,31 @@
 
 <nav class="customer-navigation">
     <a href="{{ url_for('home') }}">
-        Home 
+        {{ _("Home") }}
     </a>
 
     <span aria-hidden="true">|</span>
 
     <a href="{{ url_for('reserve') }}">
-        Reserve 
+        {{ _("Reserve") }}
     </a>
 
     <span aria-hidden="true">|</span>
 
     <a href="{{ url_for('order_status') }}">
-        Check Order Status 
+        {{ _("Check Order Status") }}
     </a>
 
     <span aria-hidden="true">|</span>
 
     <a href="{{ url_for('about') }}">
-        About
+        {{ _("About") }}
     </a>
 
     <span aria-hidden="true">|</span>
 
     <a href="{{ url_for('faq') }}">
-        FAQ
+        {{ _("FAQ") }}
     </a>
 
     {% if not request.path.startswith("/admin") %}
@@ -55,7 +55,7 @@
             action="{{ url_for(
                 'change_language',
                 locale_code=(
-                    'pt'
+                    'pt_PT'
                     if session.get(
                         'locale',
                         'en'
@@ -76,7 +76,14 @@
                 value="{{ request.full_path }}"
             >
 
-            <button type="submit">
+            <button
+                type="submit"
+                aria-label="{{
+                    _('Switch to Portuguese')
+                    if session.get('locale', 'en') == 'en'
+                    else _('Switch to English')
+                }}"
+            >
                 {% if session.get(
                     "locale",
                     "en"
@@ -114,21 +121,21 @@
 
 <footer class="site-footer">
     <p>
-        Linda Baklava by <strong>Linda Bread</strong>
+        "Linda Baklava by <strong>Linda Bread</strong>"
         <span aria-hidden="true">·</span>
-        Handmade in Braga, Portugal
+        {{ _("Handmade in Braga, Portugal") }}
     </p>
 
     {% if public_whatsapp_number %}
     <p>
-        Questions and order support:
+        {{ _("Questions and order support:") }}
 
         <a
             href="https://wa.me/{{ public_whatsapp_digits }}"
             target="_blank"
             rel="noopener noreferrer"
         >
-            WhatsApp {{ public_whatsapp_number }}
+            "WhatsApp" {{ public_whatsapp_number }}
         </a>
     </p>
     {% endif %}
