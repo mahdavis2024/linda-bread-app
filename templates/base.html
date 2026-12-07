@@ -1,5 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="{{
+    'pt-PT'
+    if session.get('locale', 'en') == 'pt_PT'
+    else 'en'
+}}">
 <head>
     <title>{{ title }}</title>
     <meta

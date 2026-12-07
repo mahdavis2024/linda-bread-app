@@ -990,7 +990,6 @@ select:invalid:focus {
     border: 1px solid var(--gold);
     border-radius: 0.7rem;
     object-fit: cover;
-    aspect-ratio: 4 / 3;
 }
 
 .about-section {
@@ -1047,7 +1046,14 @@ select:invalid:focus {
     font-weight: 700;
 }
 
-
+.about-introduction p,
+.about-section p,
+.about-story p,
+.about-entrepreneurship p {
+    text-align: start;
+    text-wrap: pretty;
+    hyphens: auto;
+}
 
 
 /* FAQ page */

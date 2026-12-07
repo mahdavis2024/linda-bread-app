@@ -6,17 +6,29 @@
 
     <header class="about-introduction">
         <div>
-            <h1>About Linda Baklava</h1>
+            <h1>
+                {{ _("About Linda Baklava") }}
+            </h1>
 
             <p class="about-lead">
-                Linda Baklava celebrates the rich traditions
-                of world gastronomy through small-batch
-                handmade pastries crafted in Braga, Portugal.
+                {{
+                    _(
+                        "Linda Baklava celebrates the rich "
+                        "traditions of world gastronomy "
+                        "through small-batch handmade "
+                        "pastries crafted in Braga, Portugal."
+                    )
+                }}
             </p>
 
             <p>
-                Our specialty is Turkish baklava, one of the
-                world's most celebrated desserts.
+                {{
+                    _(
+                        "Our specialty is Turkish baklava, "
+                        "one of the world's most celebrated "
+                        "desserts."
+                    )
+                }}
             </p>
         </div>
 
@@ -25,7 +37,12 @@
                 'static',
                 filename='images/baklava-mixed.webp'
             ) }}"
-            alt="A round dish containing mixed Turkish baklava"
+            alt="{{
+                _(
+                    'A round dish containing mixed '
+                    'Turkish baklava'
+                )
+            }}"
         >
     </header>
 
@@ -36,53 +53,89 @@
                 'static',
                 filename='images/baklava-tea.webp'
             ) }}"
-            alt="Small dishes of baklava being prepared by hand"
+            alt="{{
+                _(
+                    'Baklava served in gold dishes '
+                    'with tea'
+                )
+            }}"
         >
 
         <div>
-            <h2>A Tradition of Hospitality</h2>
+            <h2>
+                {{ _("A Tradition of Hospitality") }}
+            </h2>
 
             <p>
-                With origins that stretch back centuries,
-                baklava has become a symbol of hospitality,
-                celebration, craftsmanship, and luxury
-                throughout the Eastern Mediterranean and
-                Middle East.
+                {{
+                    _(
+                        "With origins that stretch back "
+                        "centuries, baklava has become a "
+                        "symbol of hospitality, celebration, "
+                        "craftsmanship, and luxury throughout "
+                        "the Eastern Mediterranean and "
+                        "Middle East."
+                    )
+                }}
             </p>
 
             <p>
-                Its delicate layers of filo pastry, premium
-                nuts, aromatic spices, and fragrant syrup
-                create a unique combination of texture and
-                flavour that has captivated generations.
+                {{
+                    _(
+                        "Its delicate layers of filo pastry, "
+                        "premium nuts, aromatic spices, and "
+                        "fragrant syrup create a unique "
+                        "combination of texture and flavour "
+                        "that has captivated generations."
+                    )
+                }}
             </p>
         </div>
     </section>
 
 
-    <section class="about-section about-section-reversed">
+    <section
+        class="about-section about-section-reversed"
+    >
         <img
             src="{{ url_for(
                 'static',
                 filename='images/baklava-process.webp'
             ) }}"
-            alt="Baklava served in gold dishes with tea"
+            alt="{{
+                _(
+                    'Small dishes of baklava being '
+                    'prepared by hand'
+                )
+            }}"
         >
 
         <div>
-            <h2>Handcrafted Excellence</h2>
+            <h2>
+                {{ _("Handcrafted Excellence") }}
+            </h2>
 
             <p>
-                Every batch is prepared by hand using
-                carefully selected high-quality ingredients,
-                including pistachios, walnuts, butter,
-                Persian saffron, cardamom, and rose water.
+                {{
+                    _(
+                        "Every batch is prepared by hand "
+                        "using carefully selected "
+                        "high-quality ingredients, including "
+                        "pistachios, walnuts, butter, "
+                        "Persian saffron, cardamom, and "
+                        "rose water."
+                    )
+                }}
             </p>
 
             <p>
-                Production is intentionally kept small to
-                preserve quality, freshness, and attention
-                to detail.
+                {{
+                    _(
+                        "Production is intentionally kept "
+                        "small to preserve quality, "
+                        "freshness, and attention to detail."
+                    )
+                }}
             </p>
         </div>
     </section>
@@ -94,62 +147,106 @@
                 'static',
                 filename='images/baklava-story.webp'
             ) }}"
-            alt="Small dishes of baklava being prepared by hand"
+            alt="{{
+                _(
+                    'A selection of Turkish baklava '
+                    'arranged for serving'
+                )
+            }}"
         >
+
         <div>
-            <h2>Our Story</h2>
+            <h2>
+                {{ _("Our Story") }}
+            </h2>
 
             <p>
-                Linda Baklava was founded by a passionate
-                entrepreneur with a love for international
-                cuisine and a desire to share the rich
-                traditions of world gastronomy with the
-                local community.
+                {{
+                    _(
+                        "Linda Baklava was founded by a "
+                        "passionate entrepreneur with a "
+                        "love for international cuisine "
+                        "and a desire to share the rich "
+                        "traditions of world gastronomy "
+                        "with the local community."
+                    )
+                }}
             </p>
 
             <p>
-                We believe that discovering traditional
-                specialties from different cultures is one of
-                the most enjoyable ways to explore the world.
-                Through every dish of baklava, we hope to share
-                a small piece of that experience.
+                {{
+                    _(
+                        "We believe that discovering "
+                        "traditional specialties from "
+                        "different cultures is one of the "
+                        "most enjoyable ways to explore "
+                        "the world. Through every dish of "
+                        "baklava, we hope to share a small "
+                        "piece of that experience."
+                    )
+                }}
             </p>
         </div>
     </section>
 
 
     <section class="about-entrepreneurship">
-        <h2>Supporting Independent Entrepreneurship</h2>
+        <h2>
+            {{
+                _(
+                    "Supporting Independent "
+                    "Entrepreneurship"
+                )
+            }}
+        </h2>
 
         <p>
-            By supporting Linda Baklava, you are supporting
-            independent entrepreneurship, handcrafted
-            production, and the preservation of traditional
-            culinary heritage.
+            {{
+                _(
+                    "By supporting Linda Baklava, you are "
+                    "supporting independent "
+                    "entrepreneurship, handcrafted "
+                    "production, and the preservation of "
+                    "traditional culinary heritage."
+                )
+            }}
         </p>
 
         <p>
-            Each order helps a small local business bring
-            authentic international flavours to the local
-            community.
+            {{
+                _(
+                    "Each order helps a small local "
+                    "business bring authentic international "
+                    "flavours to the local community."
+                )
+            }}
         </p>
 
         <p>
-            Whether you are discovering baklava for the first
-            time or reconnecting with a familiar favourite,
-            we invite you to enjoy one of the world's most
-            beloved pastries.
+            {{
+                _(
+                    "Whether you are discovering baklava "
+                    "for the first time or reconnecting "
+                    "with a familiar favourite, we invite "
+                    "you to enjoy one of the world's most "
+                    "beloved pastries."
+                )
+            }}
         </p>
 
         <p class="about-closing">
-            Handmade with love in Braga, Portugal.
+            {{
+                _(
+                    "Handmade with love in Braga, Portugal."
+                )
+            }}
         </p>
 
         <a
             class="primary-link"
             href="{{ url_for('reserve') }}"
         >
-            Reserve Baklava
+            {{ _("Reserve Baklava") }}
         </a>
     </section>
 

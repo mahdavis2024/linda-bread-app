@@ -1167,7 +1167,7 @@ def order_status():
 def about():
     return render_template(
         "about.html",
-        title="About Linda Bread"
+        title=_("About Linda Balklava")
     )
 
 
@@ -1175,7 +1175,7 @@ def about():
 def faq():
     return render_template(
         "faq.html",
-        title="Frequently Asked Questions"
+        title=_("Frequently Asked Questions")
     )
 
 
