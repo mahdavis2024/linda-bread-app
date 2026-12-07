@@ -129,6 +129,29 @@
         }}
     </p>
 
+    {% if public_whatsapp_number %}
+        <p class="confirmation-contact">
+            {{
+                _(
+                    "For collection arrangements or "
+                    "special requests, please contact "
+                    "us on WhatsApp."
+                )
+            }}
+
+            <a
+                href="https://wa.me/{{
+                    public_whatsapp_digits
+                }}"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                WhatsApp
+                {{ public_whatsapp_number }}
+            </a>
+        </p>
+    {% endif %}
+
     <p>
         <a href="{{ url_for('home') }}">
             {{ _("Return to Home") }}

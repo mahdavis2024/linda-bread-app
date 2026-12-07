@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-07 12:37+0000\n"
+"POT-Creation-Date: 2026-12-07 15:07+0000\n"
 "PO-Revision-Date: 2026-12-06 17:35+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pt_PT\n"
@@ -193,9 +193,9 @@ msgid ""
 "to share distinctive baking traditions and flavours from around the "
 "world."
 msgstr ""
-"A Linda Baklava faz parte da Linda Bread, um projeto culinário mais amplo "
-"criado para partilhar tradições e sabores distintos de pastelaria de todo "
-"o mundo."
+"A Linda Baklava faz parte da Linda Bread, um projeto culinário mais amplo"
+" criado para partilhar tradições e sabores distintos de pastelaria de "
+"todo o mundo."
 
 #: templates/about.html:25
 msgid ""
@@ -450,7 +450,15 @@ msgstr ""
 "Utilizaremos este número de telefone se precisarmos de entrar em contacto"
 " consigo: %(phone)s"
 
-#: templates/confirmation.html:134
+#: templates/confirmation.html:135
+msgid ""
+"For collection arrangements or special requests, please contact us on "
+"WhatsApp."
+msgstr ""
+"Para combinar a recolha ou fazer pedidos especiais, contacte-nos através "
+"do WhatsApp."
+
+#: templates/confirmation.html:157
 msgid "Return to Home"
 msgstr "Voltar ao início"
 
