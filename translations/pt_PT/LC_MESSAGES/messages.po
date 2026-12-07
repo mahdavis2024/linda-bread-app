@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-07 10:49+0000\n"
+"POT-Creation-Date: 2026-12-07 11:22+0000\n"
 "PO-Revision-Date: 2026-12-06 17:35+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pt_PT\n"
@@ -47,7 +47,7 @@ msgstr "Sáb"
 msgid "Sun"
 msgstr "Dom"
 
-#: app.py:141
+#: app.py:141 templates/faq.html:59 templates/faq.html:92
 msgid "Walnut Baklava"
 msgstr "Baklava de noz"
 
@@ -55,11 +55,12 @@ msgstr "Baklava de noz"
 msgid "Mixed Baklava"
 msgstr "Baklava mista"
 
-#: app.py:153
+#: app.py:153 templates/faq.html:70 templates/faq.html:114
 msgid "Pistachio Baklava"
 msgstr "Baklava de pistácio"
 
-#: app.py:765 app.py:821 templates/about.html:249 templates/reserve.html:5
+#: app.py:765 app.py:821 templates/about.html:249 templates/faq.html:591
+#: templates/reserve.html:5
 msgid "Reserve Baklava"
 msgstr "Reservar baklava"
 
@@ -106,10 +107,10 @@ msgid "Order Status"
 msgstr "Estado da encomenda"
 
 #: app.py:1170
-msgid "About Linda Baklava"
+msgid "About Linda Balklava"
 msgstr "Sobre a Linda Baklava"
 
-#: app.py:1178
+#: app.py:1178 templates/faq.html:10
 msgid "Frequently Asked Questions"
 msgstr "Perguntas frequentes"
 
@@ -177,8 +178,8 @@ msgid ""
 "Linda Baklava celebrates the rich traditions of world gastronomy through "
 "small-batch handmade pastries crafted in Braga, Portugal."
 msgstr ""
-"A Linda Baklava celebra as ricas tradições da gastronomia mundial através "
-"de doçaria artesanal, produzida em pequenos lotes em Braga, Portugal."
+"A Linda Baklava celebra as ricas tradições da gastronomia mundial através"
+" de doçaria artesanal, produzida em pequenos lotes em Braga, Portugal."
 
 #: templates/about.html:26
 msgid ""
@@ -206,8 +207,8 @@ msgid ""
 "hospitality, celebration, craftsmanship, and luxury throughout the "
 "Eastern Mediterranean and Middle East."
 msgstr ""
-"Com origens que remontam a vários séculos, a baklava tornou-se um símbolo "
-"de hospitalidade, celebração, mestria artesanal e requinte em todo o "
+"Com origens que remontam a vários séculos, a baklava tornou-se um símbolo"
+" de hospitalidade, celebração, mestria artesanal e requinte em todo o "
 "Mediterrâneo Oriental e Médio Oriente."
 
 #: templates/about.html:84
@@ -216,9 +217,9 @@ msgid ""
 "fragrant syrup create a unique combination of texture and flavour that "
 "has captivated generations."
 msgstr ""
-"As suas delicadas camadas de massa filo, frutos secos de elevada qualidade, "
-"especiarias aromáticas e calda perfumada criam uma combinação única de "
-"texturas e sabores que tem encantado gerações."
+"As suas delicadas camadas de massa filo, frutos secos de elevada "
+"qualidade, especiarias aromáticas e calda perfumada criam uma combinação "
+"única de texturas e sabores que tem encantado gerações."
 
 #: templates/about.html:106
 msgid "Small dishes of baklava being prepared by hand"
@@ -235,8 +236,8 @@ msgid ""
 "cardamom, and rose water."
 msgstr ""
 "Cada lote é preparado à mão com ingredientes de elevada qualidade, "
-"cuidadosamente selecionados, incluindo pistácios, nozes, manteiga, açafrão "
-"persa, cardamomo e água de rosas."
+"cuidadosamente selecionados, incluindo pistácios, nozes, manteiga, "
+"açafrão persa, cardamomo e água de rosas."
 
 #: templates/about.html:133
 msgid ""
@@ -260,9 +261,9 @@ msgid ""
 "international cuisine and a desire to share the rich traditions of world "
 "gastronomy with the local community."
 msgstr ""
-"A Linda Baklava foi fundada por uma empreendedora apaixonada pela cozinha "
-"internacional e com o desejo de partilhar as ricas tradições da gastronomia "
-"mundial com a comunidade local."
+"A Linda Baklava foi fundada por uma empreendedora apaixonada pela cozinha"
+" internacional e com o desejo de partilhar as ricas tradições da "
+"gastronomia mundial com a comunidade local."
 
 #: templates/about.html:178
 msgid ""
@@ -271,8 +272,9 @@ msgid ""
 "every dish of baklava, we hope to share a small piece of that experience."
 msgstr ""
 "Acreditamos que descobrir especialidades tradicionais de diferentes "
-"culturas é uma das formas mais agradáveis de explorar o mundo. Através "
-"de cada embalagem de baklava, esperamos partilhar um pouco dessa experiência."
+"culturas é uma das formas mais agradáveis de explorar o mundo. Através de"
+" cada embalagem de baklava, esperamos partilhar um pouco dessa "
+"experiência."
 
 #: templates/about.html:196
 msgid "Supporting Independent Entrepreneurship"
@@ -284,8 +286,9 @@ msgid ""
 "entrepreneurship, handcrafted production, and the preservation of "
 "traditional culinary heritage."
 msgstr ""
-"Ao apoiar a Linda Baklava, está a apoiar o empreendedorismo independente, "
-"a produção artesanal e a preservação do património culinário tradicional."
+"Ao apoiar a Linda Baklava, está a apoiar o empreendedorismo independente,"
+" a produção artesanal e a preservação do património culinário "
+"tradicional."
 
 #: templates/about.html:217
 msgid ""
@@ -309,39 +312,39 @@ msgstr ""
 msgid "Handmade with love in Braga, Portugal."
 msgstr "Feito à mão com carinho em Braga, Portugal."
 
-#: templates/base.html:22
+#: templates/base.html:26
 msgid "Home"
 msgstr "Início"
 
-#: templates/base.html:28
+#: templates/base.html:32
 msgid "Reserve"
 msgstr "Reservar"
 
-#: templates/base.html:34 templates/order_status.html:8
+#: templates/base.html:38 templates/order_status.html:8
 msgid "Check Order Status"
 msgstr "Consultar encomenda"
 
-#: templates/base.html:40
+#: templates/base.html:44
 msgid "About"
 msgstr "Sobre nós"
 
-#: templates/base.html:46
+#: templates/base.html:50
 msgid "FAQ"
 msgstr "Perguntas frequentes"
 
-#: templates/base.html:82
+#: templates/base.html:86
 msgid "Switch to Portuguese"
 msgstr "Mudar para português"
 
-#: templates/base.html:84
+#: templates/base.html:88
 msgid "Switch to English"
 msgstr "Mudar para inglês"
 
-#: templates/base.html:126
+#: templates/base.html:130
 msgid "Handmade in Braga, Portugal"
 msgstr "Feito à mão em Braga, Portugal"
 
-#: templates/base.html:131
+#: templates/base.html:135
 msgid "Questions and order support:"
 msgstr "Questões e apoio à encomenda:"
 
@@ -524,6 +527,312 @@ msgstr "Reduza o cesto para __COUNT__ embalagens ou menos."
 #: templates/edit_order.html:577
 msgid "Return to Payment"
 msgstr "Voltar ao pagamento"
+
+#: templates/faq.html:15
+msgid ""
+"Find information about our baklava, ingredients, allergens, ordering, "
+"payment, and storage."
+msgstr ""
+"Encontre informações sobre a nossa baklava, ingredientes, alergénios, "
+"encomendas, pagamentos e conservação."
+
+#: templates/faq.html:30
+msgid "Approximate dimensions of a Linda Baklava dish"
+msgstr "Dimensões aproximadas de uma embalagem da Linda Baklava"
+
+#: templates/faq.html:41
+msgid "Products and Prices"
+msgstr "Produtos e preços"
+
+#: templates/faq.html:46
+msgid "What products are available?"
+msgstr "Que produtos estão disponíveis?"
+
+#: templates/faq.html:51
+msgid "Three varieties are currently available:"
+msgstr "Estão atualmente disponíveis três variedades:"
+
+#: templates/faq.html:63
+msgid "Mixed Walnut and Pistachio Baklava"
+msgstr "Baklava mista de noz e pistácio"
+
+#: templates/faq.html:84
+msgid "Walnut baklava in a round gold dish"
+msgstr "Baklava de noz numa embalagem redonda dourada"
+
+#: templates/faq.html:106
+msgid "Pistachio baklava in a round gold dish"
+msgstr "Baklava de pistácio numa embalagem redonda dourada"
+
+#: templates/faq.html:123
+msgid "What size is each dish?"
+msgstr "Qual é o tamanho de cada embalagem?"
+
+#: templates/faq.html:128
+msgid "Each dish contains approximately 190 ± 10 g of baklava."
+msgstr "Cada embalagem contém aproximadamente 190 ± 10 g de baklava."
+
+#: templates/faq.html:137
+msgid ""
+"Because each batch is prepared by hand, the exact weight and arrangement "
+"may vary slightly."
+msgstr ""
+"Como cada lote é preparado à mão, o peso exato e a disposição da baklava "
+"podem variar ligeiramente."
+
+#: templates/faq.html:149
+msgid "What are the prices?"
+msgstr "Quais são os preços?"
+
+#: templates/faq.html:155
+msgid "Walnut Baklava:"
+msgstr "Baklava de noz:"
+
+#: templates/faq.html:159
+msgid "€6 each or €15 for 3 dishes"
+msgstr "€6 cada ou €15 por 3 embalagens"
+
+#: templates/faq.html:167
+msgid "Mixed Baklava:"
+msgstr "Baklava mista:"
+
+#: templates/faq.html:171
+msgid "€8 each or €21 for 3 dishes"
+msgstr "€8 cada ou €21 por 3 embalagens"
+
+#: templates/faq.html:179
+msgid "Pistachio Baklava:"
+msgstr "Baklava de pistácio:"
+
+#: templates/faq.html:183
+msgid "€11 each or €30 for 3 dishes"
+msgstr "€11 cada ou €30 por 3 embalagens"
+
+#: templates/faq.html:192
+msgid "The three-dish price is applied separately to each variety."
+msgstr "O preço para três embalagens é aplicado separadamente a cada variedade."
+
+#: templates/faq.html:204
+msgid "Ingredients and Allergens"
+msgstr "Ingredientes e alergénios"
+
+#: templates/faq.html:209
+msgid "What ingredients are used?"
+msgstr "Que ingredientes são utilizados?"
+
+#: templates/faq.html:214
+msgid ""
+"Ingredients include filo pastry, butter, walnuts, pistachios, sugar "
+"syrup, cardamom, rose water, and saffron."
+msgstr ""
+"Os ingredientes incluem massa filo, manteiga, nozes, pistácios, calda de "
+"açúcar, cardamomo, água de rosas e açafrão."
+
+#: templates/faq.html:225
+msgid ""
+"Ingredients differ by product. Walnut Baklava contains walnut filling, "
+"Pistachio Baklava contains pistachio filling, and Mixed Baklava contains "
+"both."
+msgstr ""
+"Os ingredientes variam consoante o produto. A Baklava de noz contém recheio "
+"de noz, a Baklava de pistácio contém recheio de pistácio e a Baklava mista "
+"contém ambos."
+
+#: templates/faq.html:240
+msgid "Does the baklava contain nuts?"
+msgstr "A baklava contém frutos de casca rija?"
+
+#: templates/faq.html:248
+msgid "Yes. All current products contain walnuts, pistachios, or both."
+msgstr "Sim. Todos os produtos atuais contêm nozes, pistácios ou ambos."
+
+#: templates/faq.html:260
+msgid "Does the baklava contain dairy?"
+msgstr "A baklava contém produtos lácteos?"
+
+#: templates/faq.html:268
+msgid "Yes. Butter is used in the preparation of all current baklava products."
+msgstr "Sim. É utilizada manteiga na preparação de todos os produtos atuais."
+
+#: templates/faq.html:281
+msgid "Does the baklava contain gluten?"
+msgstr "A baklava contém glúten?"
+
+#: templates/faq.html:289
+msgid "Yes. The filo pastry contains wheat and gluten."
+msgstr "Sim. A massa filo contém trigo e glúten."
+
+#: templates/faq.html:301
+msgid "Is the baklava vegetarian or vegan?"
+msgstr "A baklava é vegetariana ou vegana?"
+
+#: templates/faq.html:310
+msgid ""
+"The current recipes are suitable for lacto-vegetarians. They are not "
+"vegan because butter is used."
+msgstr ""
+"As receitas atuais são adequadas para lactovegetarianos. Não são veganas "
+"porque é utilizada manteiga."
+
+#: templates/faq.html:323
+msgid "Ordering and Payment"
+msgstr "Encomendas e pagamentos"
+
+#: templates/faq.html:328
+msgid "How do I place an order?"
+msgstr "Como faço uma encomenda?"
+
+#: templates/faq.html:333
+msgid ""
+"Open the Reserve page, enter your contact details, select a production "
+"date, and choose any combination of Walnut, Mixed, and Pistachio Baklava."
+msgstr ""
+"Abra a página Reservar, introduza os seus dados de contacto, selecione uma "
+"data de produção e escolha qualquer combinação de Baklava de noz, mista e "
+"de pistácio."
+
+#: templates/faq.html:344
+msgid ""
+"The page displays the product subtotals, total number of dishes, and "
+"total price before the reservation is submitted."
+msgstr ""
+"A página apresenta os subtotais dos produtos, o número total de embalagens "
+"e o preço total antes de a reserva ser submetida."
+
+#: templates/faq.html:358
+msgid "Why is there a reservation system?"
+msgstr "Porque existe um sistema de reservas?"
+
+#: templates/faq.html:366
+msgid ""
+"Baklava is prepared in small batches. Reservations help manage daily "
+"production, maintain freshness, and reduce food waste."
+msgstr ""
+"A baklava é preparada em pequenos lotes. As reservas ajudam a gerir a "
+"produção diária, a manter a frescura e a reduzir o desperdício alimentar."
+
+#: templates/faq.html:380
+msgid "What does production date mean?"
+msgstr "O que significa data de produção?"
+
+#: templates/faq.html:388
+msgid ""
+"The production date is the date selected for preparing your order. Only "
+"active dates with remaining capacity can accept reservations."
+msgstr ""
+"A data de produção é a data selecionada para preparar a sua encomenda. "
+"Apenas as datas ativas com capacidade disponível aceitam reservas."
+
+#: templates/faq.html:401
+msgid "How do I pay?"
+msgstr "Como faço o pagamento?"
+
+#: templates/faq.html:406
+msgid ""
+"After creating a reservation, the Payment page displays the amount and "
+"current MB WAY payment information."
+msgstr ""
+"Depois de criar uma reserva, a página de pagamento apresenta o montante e "
+"os dados atuais para pagamento por MB WAY."
+
+#: templates/faq.html:420
+msgid "Why do I upload a payment screenshot?"
+msgstr "Porque devo carregar uma captura de ecrã do pagamento?"
+
+#: templates/faq.html:429
+msgid ""
+"The screenshot helps match the payment to the correct reservation and "
+"allows the payment to be verified."
+msgstr ""
+"A captura de ecrã ajuda a associar o pagamento à reserva correta e permite "
+"que o pagamento seja verificado."
+
+#: templates/faq.html:442
+msgid "Can I edit my order?"
+msgstr "Posso editar a minha encomenda?"
+
+#: templates/faq.html:447
+msgid ""
+"An order can be edited while it is awaiting payment. After payment is "
+"reported, the order can no longer be edited through the customer page."
+msgstr ""
+"Uma encomenda pode ser editada enquanto estiver a aguardar pagamento. "
+"Depois de o pagamento ser comunicado, a encomenda deixa de poder ser "
+"editada através da página do cliente."
+
+#: templates/faq.html:460
+msgid "How can I check my order?"
+msgstr "Como posso consultar a minha encomenda?"
+
+#: templates/faq.html:465
+msgid ""
+"Open Check Order Status and enter the seven-character order code received"
+" when the reservation was created."
+msgstr ""
+"Abra Consultar encomenda e introduza o código de sete caracteres recebido "
+"quando a reserva foi criada."
+
+#: templates/faq.html:479
+msgid "What does payment awaiting verification mean?"
+msgstr "O que significa pagamento a aguardar verificação?"
+
+#: templates/faq.html:488
+msgid ""
+"The payment has been reported and is waiting to be checked. The order "
+"status will change after verification."
+msgstr ""
+"O pagamento foi comunicado e está a aguardar verificação. O estado da "
+"encomenda será alterado após a verificação."
+
+#: templates/faq.html:501
+msgid "Do you accept custom orders?"
+msgstr "Aceitam encomendas personalizadas?"
+
+#: templates/faq.html:506
+msgid ""
+"Custom orders may be possible depending on production capacity and "
+"ingredient availability. Contact Linda Baklava through WhatsApp to ask "
+"before ordering."
+msgstr ""
+"Podem ser possíveis encomendas personalizadas, dependendo da capacidade de "
+"produção e da disponibilidade dos ingredientes. Contacte a Linda Baklava "
+"através do WhatsApp antes de fazer a encomenda."
+
+#: templates/faq.html:521
+msgid "Storage and Preparation"
+msgstr "Conservação e preparação"
+
+#: templates/faq.html:526
+msgid "Where is the baklava made?"
+msgstr "Onde é preparada a baklava?"
+
+#: templates/faq.html:531
+msgid "All current products are prepared in Braga, Portugal."
+msgstr "Todos os produtos atuais são preparados em Braga, Portugal."
+
+#: templates/faq.html:543
+msgid "Is the baklava made in large industrial batches?"
+msgstr "A baklava é produzida em grandes lotes industriais?"
+
+#: templates/faq.html:552
+msgid ""
+"No. The baklava is handmade in small batches according to current "
+"reservations and production capacity."
+msgstr ""
+"Não. A baklava é preparada artesanalmente em pequenos lotes, de acordo com "
+"as reservas atuais e a capacidade de produção."
+
+#: templates/faq.html:566
+msgid "How should I store the baklava?"
+msgstr "Como devo conservar a baklava?"
+
+#: templates/faq.html:574
+msgid ""
+"Keep the dish closed in a cool, dry place. For the best texture and "
+"flavour, enjoy the baklava within a few days."
+msgstr ""
+"Mantenha a embalagem fechada num local fresco e seco. Para desfrutar da "
+"melhor textura e sabor, consuma a baklava no prazo de alguns dias."
 
 #: templates/index.html:6
 msgid "Welcome to Linda Baklava"

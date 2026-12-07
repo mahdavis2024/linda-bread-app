@@ -6,12 +6,18 @@
 
     <header class="faq-introduction">
         <div>
-            <h1>Frequently Asked Questions</h1>
+            <h1>
+                {{ _("Frequently Asked Questions") }}
+            </h1>
 
             <p>
-                Find information about our baklava,
-                ingredients, allergens, ordering, payment,
-                and storage.
+                {{
+                    _(
+                        "Find information about our baklava, "
+                        "ingredients, allergens, ordering, "
+                        "payment, and storage."
+                    )
+                }}
             </p>
         </div>
 
@@ -20,27 +26,48 @@
                 'static',
                 filename='images/baklava-measure.webp'
             ) }}"
-            alt="Approximate dimensions of a Linda Baklava dish"
+            alt="{{
+                _(
+                    'Approximate dimensions of a '
+                    'Linda Baklava dish'
+                )
+            }}"
         >
     </header>
 
 
     <section class="faq-section">
-        <h2>Products and Prices</h2>
+        <h2>
+            {{ _("Products and Prices") }}
+        </h2>
 
         <details open>
             <summary>
-                What products are available?
+                {{ _("What products are available?") }}
             </summary>
 
             <p>
-                Three varieties are currently available:
+                {{
+                    _(
+                        "Three varieties are currently "
+                        "available:"
+                    )
+                }}
             </p>
 
             <ul>
-                <li>Walnut Baklava</li>
-                <li>Mixed Walnut and Pistachio Baklava</li>
-                <li>Pistachio Baklava</li>
+                <li>{{ _("Walnut Baklava") }}</li>
+
+                <li>
+                    {{
+                        _(
+                            "Mixed Walnut and "
+                            "Pistachio Baklava"
+                        )
+                    }}
+                </li>
+
+                <li>{{ _("Pistachio Baklava") }}</li>
             </ul>
 
             <div class="faq-product-images">
@@ -48,13 +75,21 @@
                     <img
                         src="{{ url_for(
                             'static',
-                            filename='images/baklava-walnut.webp'
+                            filename=(
+                                'images/'
+                                'baklava-walnut.webp'
+                            )
                         ) }}"
-                        alt="Walnut baklava in a round gold dish"
+                        alt="{{
+                            _(
+                                'Walnut baklava in a '
+                                'round gold dish'
+                            )
+                        }}"
                     >
 
                     <figcaption>
-                        Walnut Baklava
+                        {{ _("Walnut Baklava") }}
                     </figcaption>
                 </figure>
 
@@ -62,13 +97,21 @@
                     <img
                         src="{{ url_for(
                             'static',
-                            filename='images/baklava-pistachio.webp'
+                            filename=(
+                                'images/'
+                                'baklava-pistachio.webp'
+                            )
                         ) }}"
-                        alt="Pistachio baklava in a round gold dish"
+                        alt="{{
+                            _(
+                                'Pistachio baklava in a '
+                                'round gold dish'
+                            )
+                        }}"
                     >
 
                     <figcaption>
-                        Pistachio Baklava
+                        {{ _("Pistachio Baklava") }}
                     </figcaption>
                 </figure>
             </div>
@@ -77,292 +120,464 @@
 
         <details>
             <summary>
-                What size is each dish?
+                {{ _("What size is each dish?") }}
             </summary>
 
             <p>
-                Each dish contains approximately
-                190 ± 10 g of baklava.
+                {{
+                    _(
+                        "Each dish contains approximately "
+                        "190 ± 10 g of baklava."
+                    )
+                }}
             </p>
 
             <p>
-                Because each batch is prepared by hand,
-                the exact weight and arrangement may vary
-                slightly.
+                {{
+                    _(
+                        "Because each batch is prepared by "
+                        "hand, the exact weight and "
+                        "arrangement may vary slightly."
+                    )
+                }}
             </p>
         </details>
 
 
         <details>
             <summary>
-                What are the prices?
+                {{ _("What are the prices?") }}
             </summary>
 
             <ul>
                 <li>
-                    <strong>Walnut Baklava:</strong>
-                    €6 each or €15 for 3 dishes
+                    <strong>
+                        {{ _("Walnut Baklava:") }}
+                    </strong>
+
+                    {{
+                        _(
+                            "€6 each or €15 for 3 dishes"
+                        )
+                    }}
                 </li>
 
                 <li>
-                    <strong>Mixed Baklava:</strong>
-                    €8 each or €21 for 3 dishes
+                    <strong>
+                        {{ _("Mixed Baklava:") }}
+                    </strong>
+
+                    {{
+                        _(
+                            "€8 each or €21 for 3 dishes"
+                        )
+                    }}
                 </li>
 
                 <li>
-                    <strong>Pistachio Baklava:</strong>
-                    €11 each or €30 for 3 dishes
+                    <strong>
+                        {{ _("Pistachio Baklava:") }}
+                    </strong>
+
+                    {{
+                        _(
+                            "€11 each or €30 for 3 dishes"
+                        )
+                    }}
                 </li>
             </ul>
 
             <p>
-                The three-dish price is applied separately
-                to each variety.
+                {{
+                    _(
+                        "The three-dish price is applied "
+                        "separately to each variety."
+                    )
+                }}
             </p>
         </details>
     </section>
 
 
     <section class="faq-section">
-        <h2>Ingredients and Allergens</h2>
+        <h2>
+            {{ _("Ingredients and Allergens") }}
+        </h2>
 
         <details>
             <summary>
-                What ingredients are used?
+                {{ _("What ingredients are used?") }}
             </summary>
 
             <p>
-                Ingredients include filo pastry, butter,
-                walnuts, pistachios, sugar syrup, cardamom,
-                rose water, and saffron.
+                {{
+                    _(
+                        "Ingredients include filo pastry, "
+                        "butter, walnuts, pistachios, sugar "
+                        "syrup, cardamom, rose water, "
+                        "and saffron."
+                    )
+                }}
             </p>
 
             <p>
-                Ingredients differ by product. Walnut
-                Baklava contains walnut filling, Pistachio
-                Baklava contains pistachio filling, and
-                Mixed Baklava contains both.
+                {{
+                    _(
+                        "Ingredients differ by product. "
+                        "Walnut Baklava contains walnut "
+                        "filling, Pistachio Baklava contains "
+                        "pistachio filling, and Mixed "
+                        "Baklava contains both."
+                    )
+                }}
             </p>
         </details>
 
 
         <details>
             <summary>
-                Does the baklava contain nuts?
+                {{
+                    _(
+                        "Does the baklava contain nuts?"
+                    )
+                }}
             </summary>
 
             <p>
-                Yes. All current products contain walnuts,
-                pistachios, or both.
+                {{
+                    _(
+                        "Yes. All current products contain "
+                        "walnuts, pistachios, or both."
+                    )
+                }}
             </p>
         </details>
 
 
         <details>
             <summary>
-                Does the baklava contain dairy?
+                {{
+                    _(
+                        "Does the baklava contain dairy?"
+                    )
+                }}
             </summary>
 
             <p>
-                Yes. Butter is used in the preparation of
-                all current baklava products.
+                {{
+                    _(
+                        "Yes. Butter is used in the "
+                        "preparation of all current "
+                        "baklava products."
+                    )
+                }}
             </p>
         </details>
 
 
         <details>
             <summary>
-                Does the baklava contain gluten?
+                {{
+                    _(
+                        "Does the baklava contain gluten?"
+                    )
+                }}
             </summary>
 
             <p>
-                Yes. The filo pastry contains wheat and
-                gluten.
+                {{
+                    _(
+                        "Yes. The filo pastry contains "
+                        "wheat and gluten."
+                    )
+                }}
             </p>
         </details>
 
 
         <details>
             <summary>
-                Is the baklava vegetarian or vegan?
+                {{
+                    _(
+                        "Is the baklava vegetarian "
+                        "or vegan?"
+                    )
+                }}
             </summary>
 
             <p>
-                The current recipes are suitable for
-                lacto-vegetarians. They are not vegan
-                because butter is used.
-            </p>
-        </details>
-    </section>
-
-
-    <section class="faq-section">
-        <h2>Ordering and Payment</h2>
-
-        <details>
-            <summary>
-                How do I place an order?
-            </summary>
-
-            <p>
-                Open the Reserve page, enter your contact
-                details, select a production date, and
-                choose any combination of Walnut, Mixed,
-                and Pistachio Baklava.
-            </p>
-
-            <p>
-                The page displays the product subtotals,
-                total number of dishes, and total price
-                before the reservation is submitted.
-            </p>
-        </details>
-
-
-        <details>
-            <summary>
-                Why is there a reservation system?
-            </summary>
-
-            <p>
-                Baklava is prepared in small batches.
-                Reservations help manage daily production,
-                maintain freshness, and reduce food waste.
-            </p>
-        </details>
-
-
-        <details>
-            <summary>
-                What does production date mean?
-            </summary>
-
-            <p>
-                The production date is the date selected for
-                preparing your order. Only active dates with
-                remaining capacity can accept reservations.
-            </p>
-        </details>
-
-
-        <details>
-            <summary>
-                How do I pay?
-            </summary>
-
-            <p>
-                After creating a reservation, the Payment
-                page displays the amount and current MB WAY
-                payment information.
-            </p>
-        </details>
-
-
-        <details>
-            <summary>
-                Why do I upload a payment screenshot?
-            </summary>
-
-            <p>
-                The screenshot helps match the payment to
-                the correct reservation and allows the
-                payment to be verified.
-            </p>
-        </details>
-
-
-        <details>
-            <summary>
-                Can I edit my order?
-            </summary>
-
-            <p>
-                An order can be edited while it is awaiting
-                payment. After payment is reported, the
-                order can no longer be edited through the
-                customer page.
-            </p>
-        </details>
-
-
-        <details>
-            <summary>
-                How can I check my order?
-            </summary>
-
-            <p>
-                Open Check Order Status and enter the
-                seven-character order code received when
-                the reservation was created.
-            </p>
-        </details>
-
-
-        <details>
-            <summary>
-                What does payment awaiting verification mean?
-            </summary>
-
-            <p>
-                The payment has been reported and is waiting
-                to be checked. The order status will change
-                after verification.
-            </p>
-        </details>
-
-
-        <details>
-            <summary>
-                Do you accept custom orders?
-            </summary>
-
-            <p>
-                Custom orders may be possible depending on
-                production capacity and ingredient
-                availability. Contact Linda Baklava through
-                WhatsApp to ask before ordering.
+                {{
+                    _(
+                        "The current recipes are suitable "
+                        "for lacto-vegetarians. They are "
+                        "not vegan because butter is used."
+                    )
+                }}
             </p>
         </details>
     </section>
 
 
     <section class="faq-section">
-        <h2>Storage and Preparation</h2>
+        <h2>
+            {{ _("Ordering and Payment") }}
+        </h2>
 
         <details>
             <summary>
-                Where is the baklava made?
+                {{ _("How do I place an order?") }}
             </summary>
 
             <p>
-                All current products are prepared in Braga,
-                Portugal.
+                {{
+                    _(
+                        "Open the Reserve page, enter your "
+                        "contact details, select a production "
+                        "date, and choose any combination of "
+                        "Walnut, Mixed, and Pistachio Baklava."
+                    )
+                }}
+            </p>
+
+            <p>
+                {{
+                    _(
+                        "The page displays the product "
+                        "subtotals, total number of dishes, "
+                        "and total price before the "
+                        "reservation is submitted."
+                    )
+                }}
             </p>
         </details>
 
 
         <details>
             <summary>
-                Is the baklava made in large industrial batches?
+                {{
+                    _(
+                        "Why is there a reservation system?"
+                    )
+                }}
             </summary>
 
             <p>
-                No. The baklava is handmade in small batches
-                according to current reservations and
-                production capacity.
+                {{
+                    _(
+                        "Baklava is prepared in small "
+                        "batches. Reservations help manage "
+                        "daily production, maintain "
+                        "freshness, and reduce food waste."
+                    )
+                }}
             </p>
         </details>
 
 
         <details>
             <summary>
-                How should I store the baklava?
+                {{
+                    _(
+                        "What does production date mean?"
+                    )
+                }}
             </summary>
 
             <p>
-                Keep the dish closed in a cool, dry place.
-                For the best texture and flavour, enjoy the
-                baklava within a few days.
+                {{
+                    _(
+                        "The production date is the date "
+                        "selected for preparing your order. "
+                        "Only active dates with remaining "
+                        "capacity can accept reservations."
+                    )
+                }}
+            </p>
+        </details>
+
+
+        <details>
+            <summary>
+                {{ _("How do I pay?") }}
+            </summary>
+
+            <p>
+                {{
+                    _(
+                        "After creating a reservation, the "
+                        "Payment page displays the amount "
+                        "and current MB WAY payment "
+                        "information."
+                    )
+                }}
+            </p>
+        </details>
+
+
+        <details>
+            <summary>
+                {{
+                    _(
+                        "Why do I upload a payment "
+                        "screenshot?"
+                    )
+                }}
+            </summary>
+
+            <p>
+                {{
+                    _(
+                        "The screenshot helps match the "
+                        "payment to the correct reservation "
+                        "and allows the payment to "
+                        "be verified."
+                    )
+                }}
+            </p>
+        </details>
+
+
+        <details>
+            <summary>
+                {{ _("Can I edit my order?") }}
+            </summary>
+
+            <p>
+                {{
+                    _(
+                        "An order can be edited while it is "
+                        "awaiting payment. After payment is "
+                        "reported, the order can no longer "
+                        "be edited through the customer page."
+                    )
+                }}
+            </p>
+        </details>
+
+
+        <details>
+            <summary>
+                {{ _("How can I check my order?") }}
+            </summary>
+
+            <p>
+                {{
+                    _(
+                        "Open Check Order Status and enter "
+                        "the seven-character order code "
+                        "received when the reservation "
+                        "was created."
+                    )
+                }}
+            </p>
+        </details>
+
+
+        <details>
+            <summary>
+                {{
+                    _(
+                        "What does payment awaiting "
+                        "verification mean?"
+                    )
+                }}
+            </summary>
+
+            <p>
+                {{
+                    _(
+                        "The payment has been reported and "
+                        "is waiting to be checked. The order "
+                        "status will change after "
+                        "verification."
+                    )
+                }}
+            </p>
+        </details>
+
+
+        <details>
+            <summary>
+                {{ _("Do you accept custom orders?") }}
+            </summary>
+
+            <p>
+                {{
+                    _(
+                        "Custom orders may be possible "
+                        "depending on production capacity "
+                        "and ingredient availability. "
+                        "Contact Linda Baklava through "
+                        "WhatsApp to ask before ordering."
+                    )
+                }}
+            </p>
+        </details>
+    </section>
+
+
+    <section class="faq-section">
+        <h2>
+            {{ _("Storage and Preparation") }}
+        </h2>
+
+        <details>
+            <summary>
+                {{ _("Where is the baklava made?") }}
+            </summary>
+
+            <p>
+                {{
+                    _(
+                        "All current products are prepared "
+                        "in Braga, Portugal."
+                    )
+                }}
+            </p>
+        </details>
+
+
+        <details>
+            <summary>
+                {{
+                    _(
+                        "Is the baklava made in large "
+                        "industrial batches?"
+                    )
+                }}
+            </summary>
+
+            <p>
+                {{
+                    _(
+                        "No. The baklava is handmade in "
+                        "small batches according to current "
+                        "reservations and production "
+                        "capacity."
+                    )
+                }}
+            </p>
+        </details>
+
+
+        <details>
+            <summary>
+                {{
+                    _(
+                        "How should I store the baklava?"
+                    )
+                }}
+            </summary>
+
+            <p>
+                {{
+                    _(
+                        "Keep the dish closed in a cool, dry "
+                        "place. For the best texture and "
+                        "flavour, enjoy the baklava within "
+                        "a few days."
+                    )
+                }}
             </p>
         </details>
     </section>
@@ -373,7 +588,7 @@
             class="primary-link"
             href="{{ url_for('reserve') }}"
         >
-            Reserve Baklava
+            {{ _("Reserve Baklava") }}
         </a>
     </p>
 
