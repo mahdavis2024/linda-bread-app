@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-07 09:18+0000\n"
+"POT-Creation-Date: 2026-12-07 10:25+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -89,6 +89,18 @@ msgstr ""
 msgid "Reservation Received"
 msgstr ""
 
+#: app.py:1133
+msgid "Please enter your order code."
+msgstr ""
+
+#: app.py:1145
+msgid "No order was found with that code. Please check the code and try again."
+msgstr ""
+
+#: app.py:1158
+msgid "Order Status"
+msgstr ""
+
 #: validation.py:32
 msgid "Please complete all fields."
 msgstr ""
@@ -150,7 +162,7 @@ msgstr ""
 msgid "Reserve"
 msgstr ""
 
-#: templates/base.html:34
+#: templates/base.html:34 templates/order_status.html:8
 msgid "Check Order Status"
 msgstr ""
 
@@ -198,46 +210,52 @@ msgid "Reservation Details"
 msgstr ""
 
 #: templates/confirmation.html:38 templates/edit_order.html:17
-#: templates/payment.html:44 templates/reserve.html:16
+#: templates/order_status.html:31 templates/payment.html:44
+#: templates/reserve.html:16
 msgid "Order code:"
 msgstr ""
 
 #: templates/confirmation.html:46 templates/edit_order.html:70
-#: templates/payment.html:52 templates/reserve.html:110
+#: templates/order_status.html:104 templates/payment.html:52
+#: templates/reserve.html:110
 msgid "Production date:"
 msgstr ""
 
-#: templates/confirmation.html:58
+#: templates/confirmation.html:58 templates/order_status.html:116
 msgid "Basket:"
 msgstr ""
 
 #: templates/confirmation.html:73 templates/edit_order.html:245
-#: templates/reserve.html:287
+#: templates/order_status.html:131 templates/reserve.html:287
 msgid "Total dishes:"
 msgstr ""
 
-#: templates/confirmation.html:81
+#: templates/confirmation.html:81 templates/order_status.html:139
 msgid "Total amount:"
 msgstr ""
 
-#: templates/confirmation.html:95 templates/payment.html:274
-#: templates/reserve.html:21
+#: templates/confirmation.html:95 templates/order_status.html:72
+#: templates/payment.html:274 templates/reserve.html:21
 msgid "Current status:"
 msgstr ""
 
-#: templates/confirmation.html:99 templates/payment.html:278
+#: templates/confirmation.html:99 templates/order_status.html:79
+#: templates/payment.html:278
 msgid "Awaiting payment"
 msgstr ""
 
-#: templates/confirmation.html:106 templates/payment.html:285
+#: templates/confirmation.html:106 templates/order_status.html:86
+#: templates/payment.html:285
 msgid "Payment awaiting verification"
 msgstr ""
 
-#: templates/confirmation.html:112 templates/payment.html:291
+#: templates/confirmation.html:112 templates/order_status.html:92
+#: templates/payment.html:291
 msgid "Approved"
 msgstr ""
 
-#: templates/confirmation.html:115 templates/payment.html:294
+#: templates/confirmation.html:115 templates/order_status.html:95
+#: templates/payment.html:294
 msgid "Not approved"
 msgstr ""
 
@@ -386,6 +404,78 @@ msgstr ""
 msgid "Baklava served with tea"
 msgstr ""
 
+#: templates/order_status.html:13
+msgid "Enter the order code you received when placing your reservation."
+msgstr ""
+
+#: templates/order_status.html:46
+msgid "Check Status"
+msgstr ""
+
+#: templates/order_status.html:63
+#, python-format
+msgid "Order %(code)s"
+msgstr ""
+
+#: templates/order_status.html:159 templates/reserve.html:31
+msgid "Continue to Payment"
+msgstr ""
+
+#: templates/order_status.html:168 templates/payment.html:144
+#: templates/reserve.html:40
+msgid "Edit This Order"
+msgstr ""
+
+#: templates/order_status.html:179
+msgid "Your payment screenshot was received and is awaiting verification."
+msgstr ""
+
+#: templates/order_status.html:190
+msgid ""
+"Your payment was reported without a screenshot and is awaiting "
+"verification."
+msgstr ""
+
+#: templates/order_status.html:202
+msgid "Your order has been approved."
+msgstr ""
+
+#: templates/order_status.html:211
+msgid "Your order was not approved."
+msgstr ""
+
+#: templates/order_status.html:220
+msgid "Payment not received"
+msgstr ""
+
+#: templates/order_status.html:222
+msgid "Invalid payment proof"
+msgstr ""
+
+#: templates/order_status.html:224
+msgid "Customer cancelled"
+msgstr ""
+
+#: templates/order_status.html:226
+msgid "Duplicate order"
+msgstr ""
+
+#: templates/order_status.html:228
+msgid "Production unavailable"
+msgstr ""
+
+#: templates/order_status.html:230
+msgid "Other"
+msgstr ""
+
+#: templates/order_status.html:235
+msgid "Reason:"
+msgstr ""
+
+#: templates/order_status.html:249
+msgid "Please contact us if you need more information."
+msgstr ""
+
 #: templates/payment.html:8
 msgid "Complete Your Payment"
 msgstr ""
@@ -425,10 +515,6 @@ msgstr ""
 
 #: templates/payment.html:126
 msgid "Total price"
-msgstr ""
-
-#: templates/payment.html:144 templates/reserve.html:40
-msgid "Edit This Order"
 msgstr ""
 
 #: templates/payment.html:151
@@ -522,10 +608,6 @@ msgstr ""
 
 #: templates/reserve.html:12
 msgid "This reservation has already been created."
-msgstr ""
-
-#: templates/reserve.html:31
-msgid "Continue to Payment"
 msgstr ""
 
 #: templates/reserve.html:50

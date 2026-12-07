@@ -4,11 +4,17 @@
 
 <div class="customer-page">
 
-    <h1>Check Order Status</h1>
+    <h1>
+        {{ _("Check Order Status") }}
+    </h1>
 
     <p>
-        Enter the order code you received when placing
-        your reservation.
+        {{
+            _(
+                "Enter the order code you received "
+                "when placing your reservation."
+            )
+        }}
     </p>
 
     <form
@@ -22,7 +28,7 @@
         >
 
         <label for="order_code">
-            Order code:
+            {{ _("Order code:") }}
         </label>
 
         <input
@@ -37,36 +43,67 @@
         >
 
         <button type="submit">
-            Check Status
+            {{ _("Check Status") }}
         </button>
     </form>
 
     {% if error %}
-        <p>{{ error }}</p>
+        <p
+            class="form-error-message"
+            role="alert"
+        >
+            {{ error }}
+        </p>
     {% endif %}
 
     {% if order %}
         <section>
-            <h2>Order {{ order.order_code }}</h2>
+            <h2>
+                {{
+                    _(
+                        "Order %(code)s",
+                        code=order.order_code
+                    )
+                }}
+            </h2>
 
             <p>
-                <strong>Current status:</strong>
+                <strong>
+                    {{ _("Current status:") }}
+                </strong>
 
-                {% if order.status == "AWAITING_PAYMENT" %}
-                    Awaiting payment
-                {% elif order.status == "PENDING_VERIFICATION" %}
-                    Payment awaiting verification
+                {% if
+                    order.status
+                    == "AWAITING_PAYMENT"
+                %}
+                    {{ _("Awaiting payment") }}
+
+                {% elif
+                    order.status
+                    == "PENDING_VERIFICATION"
+                %}
+                    {{
+                        _(
+                            "Payment awaiting verification"
+                        )
+                    }}
+
                 {% elif order.status == "APPROVED" %}
-                    Approved
+                    {{ _("Approved") }}
+
                 {% elif order.status == "REJECTED" %}
-                    Not approved
+                    {{ _("Not approved") }}
+
                 {% else %}
                     {{ order.status }}
                 {% endif %}
             </p>
 
             <p>
-                <strong>Production date:</strong>
+                <strong>
+                    {{ _("Production date:") }}
+                </strong>
+
                 {{
                     order.delivery_date.strftime(
                         "%d-%m-%Y"
@@ -75,10 +112,14 @@
             </p>
 
             <p>
-                <strong>Basket:</strong>
+                <strong>
+                    {{ _("Basket:") }}
+                </strong>
 
                 {% for line in order_lines %}
-                    {{ line.quantity }} {{ line.name }}
+                    {{ line.quantity }}
+                    {{ line.name }}
+
                     {% if not loop.last %}
                         ,
                     {% endif %}
@@ -86,12 +127,18 @@
             </p>
 
             <p>
-                <strong>Total dishes:</strong>
+                <strong>
+                    {{ _("Total dishes:") }}
+                </strong>
+
                 {{ order.quantity }}
             </p>
 
             <p>
-                <strong>Total amount:</strong>
+                <strong>
+                    {{ _("Total amount:") }}
+                </strong>
+
                 €{{
                     "%.2f" | format(
                         order.amount_cents / 100
@@ -99,13 +146,17 @@
                 }}
             </p>
 
-            {% if order.status == "AWAITING_PAYMENT" %}
+
+            {% if
+                order.status
+                == "AWAITING_PAYMENT"
+            %}
                 <p>
                     <a href="{{ url_for(
                         'payment',
                         order_code=order.order_code
                     ) }}">
-                        Continue to Payment
+                        {{ _("Continue to Payment") }}
                     </a>
                 </p>
 
@@ -114,38 +165,92 @@
                         'edit_order',
                         order_code=order.order_code
                     ) }}">
-                        Edit This Order
+                        {{ _("Edit This Order") }}
                     </a>
                 </p>
-            {% elif order.status == "PENDING_VERIFICATION" %}
+
+            {% elif
+                order.status
+                == "PENDING_VERIFICATION"
+            %}
                 {% if order.screenshot_path %}
                     <p>
-                        Your payment screenshot was received and is
-                        awaiting verification.
+                        {{
+                            _(
+                                "Your payment screenshot "
+                                "was received and is "
+                                "awaiting verification."
+                            )
+                        }}
                     </p>
+
                 {% else %}
                     <p>
-                        Your payment was reported without a screenshot
-                        and is awaiting verification.
+                        {{
+                            _(
+                                "Your payment was reported "
+                                "without a screenshot and "
+                                "is awaiting verification."
+                            )
+                        }}
                     </p>
                 {% endif %}
+
             {% elif order.status == "APPROVED" %}
                 <p>
-                    Your order has been approved.
+                    {{
+                        _(
+                            "Your order has been approved."
+                        )
+                    }}
                 </p>
+
             {% elif order.status == "REJECTED" %}
                 <p>
-                    Your order was not approved.
+                    {{
+                        _(
+                            "Your order was not approved."
+                        )
+                    }}
                 </p>
 
                 {% if order.rejection_reason %}
+                    {% set rejection_reasons = {
+                        "Payment not received":
+                            _("Payment not received"),
+                        "Invalid payment proof":
+                            _("Invalid payment proof"),
+                        "Customer cancelled":
+                            _("Customer cancelled"),
+                        "Duplicate order":
+                            _("Duplicate order"),
+                        "Production unavailable":
+                            _("Production unavailable"),
+                        "Other":
+                            _("Other")
+                    } %}
+
                     <p>
-                        <strong>Reason:</strong>
-                        {{ order.rejection_reason }}
+                        <strong>
+                            {{ _("Reason:") }}
+                        </strong>
+
+                        {{
+                            rejection_reasons.get(
+                                order.rejection_reason,
+                                order.rejection_reason
+                            )
+                        }}
                     </p>
+
                 {% else %}
                     <p>
-                        Please contact us if you need more information.
+                        {{
+                            _(
+                                "Please contact us if you "
+                                "need more information."
+                            )
+                        }}
                     </p>
                 {% endif %}
             {% endif %}
@@ -153,4 +258,5 @@
     {% endif %}
 
 </div>
+
 {% endblock %}

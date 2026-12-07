@@ -1129,7 +1129,9 @@ def order_status():
         ).strip().upper()
 
         if not searched_code:
-            error = "Please enter your order code."
+            error = _(
+                "Please enter your order code."
+            )
 
         else:
             order = db.session.execute(
@@ -1139,7 +1141,7 @@ def order_status():
             ).scalar_one_or_none()
 
             if order is None:
-                error = (
+                error = _(
                     "No order was found with that code. "
                     "Please check the code and try again."
                 )
@@ -1153,7 +1155,7 @@ def order_status():
 
     return render_template(
         "order_status.html",
-        title="Order Status",
+        title=_("Order Status"),
         order=order,
         order_lines=order_lines,
         error=error,
