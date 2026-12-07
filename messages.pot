@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-07 11:57+0000\n"
+"POT-Creation-Date: 2026-12-07 12:37+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -61,7 +61,7 @@ msgstr ""
 msgid "The screenshot is too large. Please upload an image smaller than 16 MB."
 msgstr ""
 
-#: app.py:767 app.py:823 templates/about.html:249 templates/faq.html:591
+#: app.py:767 app.py:823 templates/about.html:259 templates/faq.html:591
 #: templates/reserve.html:5
 msgid "Reserve Baklava"
 msgstr ""
@@ -181,110 +181,117 @@ msgstr ""
 
 #: templates/about.html:15
 msgid ""
+"Linda Baklava is part of Linda Bread, a broader culinary project created "
+"to share distinctive baking traditions and flavours from around the "
+"world."
+msgstr ""
+
+#: templates/about.html:25
+msgid ""
 "Linda Baklava celebrates the rich traditions of world gastronomy through "
 "small-batch handmade pastries crafted in Braga, Portugal."
 msgstr ""
 
-#: templates/about.html:26
+#: templates/about.html:36
 msgid ""
 "Our specialty is Turkish baklava, one of the world's most celebrated "
 "desserts."
 msgstr ""
 
-#: templates/about.html:41
+#: templates/about.html:51
 msgid "A round dish containing mixed Turkish baklava"
 msgstr ""
 
-#: templates/about.html:57
+#: templates/about.html:67
 msgid "Baklava served in gold dishes with tea"
 msgstr ""
 
-#: templates/about.html:66
+#: templates/about.html:76
 msgid "A Tradition of Hospitality"
 msgstr ""
 
-#: templates/about.html:71
+#: templates/about.html:81
 msgid ""
 "With origins that stretch back centuries, baklava has become a symbol of "
 "hospitality, celebration, craftsmanship, and luxury throughout the "
 "Eastern Mediterranean and Middle East."
 msgstr ""
 
-#: templates/about.html:84
+#: templates/about.html:94
 msgid ""
 "Its delicate layers of filo pastry, premium nuts, aromatic spices, and "
 "fragrant syrup create a unique combination of texture and flavour that "
 "has captivated generations."
 msgstr ""
 
-#: templates/about.html:106
+#: templates/about.html:116
 msgid "Small dishes of baklava being prepared by hand"
 msgstr ""
 
-#: templates/about.html:115
+#: templates/about.html:125
 msgid "Handcrafted Excellence"
 msgstr ""
 
-#: templates/about.html:120
+#: templates/about.html:130
 msgid ""
 "Every batch is prepared by hand using carefully selected high-quality "
 "ingredients, including pistachios, walnuts, butter, Persian saffron, "
 "cardamom, and rose water."
 msgstr ""
 
-#: templates/about.html:133
+#: templates/about.html:143
 msgid ""
 "Production is intentionally kept small to preserve quality, freshness, "
 "and attention to detail."
 msgstr ""
 
-#: templates/about.html:151
+#: templates/about.html:161
 msgid "A selection of Turkish baklava arranged for serving"
 msgstr ""
 
-#: templates/about.html:160
+#: templates/about.html:170
 msgid "Our Story"
 msgstr ""
 
-#: templates/about.html:165
+#: templates/about.html:175
 msgid ""
 "Linda Baklava was founded by a passionate entrepreneur with a love for "
 "international cuisine and a desire to share the rich traditions of world "
 "gastronomy with the local community."
 msgstr ""
 
-#: templates/about.html:178
+#: templates/about.html:188
 msgid ""
 "We believe that discovering traditional specialties from different "
 "cultures is one of the most enjoyable ways to explore the world. Through "
 "every dish of baklava, we hope to share a small piece of that experience."
 msgstr ""
 
-#: templates/about.html:196
+#: templates/about.html:206
 msgid "Supporting Independent Entrepreneurship"
 msgstr ""
 
-#: templates/about.html:205
+#: templates/about.html:215
 msgid ""
 "By supporting Linda Baklava, you are supporting independent "
 "entrepreneurship, handcrafted production, and the preservation of "
 "traditional culinary heritage."
 msgstr ""
 
-#: templates/about.html:217
+#: templates/about.html:227
 msgid ""
 "Each order helps a small local business bring authentic international "
 "flavours to the local community."
 msgstr ""
 
-#: templates/about.html:227
+#: templates/about.html:237
 msgid ""
 "Whether you are discovering baklava for the first time or reconnecting "
 "with a familiar favourite, we invite you to enjoy one of the world's most"
 " beloved pastries."
 msgstr ""
 
-#: templates/about.html:239
+#: templates/about.html:249
 msgid "Handmade with love in Braga, Portugal."
 msgstr ""
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-07 11:57+0000\n"
+"POT-Creation-Date: 2026-12-07 12:37+0000\n"
 "PO-Revision-Date: 2026-12-06 17:35+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pt_PT\n"
@@ -61,9 +61,11 @@ msgstr "Baklava de pistácio"
 
 #: app.py:641
 msgid "The screenshot is too large. Please upload an image smaller than 16 MB."
-msgstr "A captura de ecrã é demasiado grande. Por favor, carregue uma imagem com menos de 16 MB."
+msgstr ""
+"A captura de ecrã é demasiado grande. Por favor, carregue uma imagem com "
+"menos de 16 MB."
 
-#: app.py:767 app.py:823 templates/about.html:249 templates/faq.html:591
+#: app.py:767 app.py:823 templates/about.html:259 templates/faq.html:591
 #: templates/reserve.html:5
 msgid "Reserve Baklava"
 msgstr "Reservar baklava"
@@ -187,13 +189,23 @@ msgstr "Sobre a Linda Baklava"
 
 #: templates/about.html:15
 msgid ""
+"Linda Baklava is part of Linda Bread, a broader culinary project created "
+"to share distinctive baking traditions and flavours from around the "
+"world."
+msgstr ""
+"A Linda Baklava faz parte da Linda Bread, um projeto culinário mais amplo "
+"criado para partilhar tradições e sabores distintos de pastelaria de todo "
+"o mundo."
+
+#: templates/about.html:25
+msgid ""
 "Linda Baklava celebrates the rich traditions of world gastronomy through "
 "small-batch handmade pastries crafted in Braga, Portugal."
 msgstr ""
 "A Linda Baklava celebra as ricas tradições da gastronomia mundial através"
 " de doçaria artesanal, produzida em pequenos lotes em Braga, Portugal."
 
-#: templates/about.html:26
+#: templates/about.html:36
 msgid ""
 "Our specialty is Turkish baklava, one of the world's most celebrated "
 "desserts."
@@ -201,19 +213,19 @@ msgstr ""
 "A nossa especialidade é a baklava turca, uma das sobremesas mais "
 "apreciadas do mundo."
 
-#: templates/about.html:41
+#: templates/about.html:51
 msgid "A round dish containing mixed Turkish baklava"
 msgstr "Um prato redondo com uma seleção de baklava turca"
 
-#: templates/about.html:57
+#: templates/about.html:67
 msgid "Baklava served in gold dishes with tea"
 msgstr "Baklava servida em pratos dourados com chá"
 
-#: templates/about.html:66
+#: templates/about.html:76
 msgid "A Tradition of Hospitality"
 msgstr "Uma tradição de hospitalidade"
 
-#: templates/about.html:71
+#: templates/about.html:81
 msgid ""
 "With origins that stretch back centuries, baklava has become a symbol of "
 "hospitality, celebration, craftsmanship, and luxury throughout the "
@@ -223,7 +235,7 @@ msgstr ""
 " de hospitalidade, celebração, mestria artesanal e requinte em todo o "
 "Mediterrâneo Oriental e Médio Oriente."
 
-#: templates/about.html:84
+#: templates/about.html:94
 msgid ""
 "Its delicate layers of filo pastry, premium nuts, aromatic spices, and "
 "fragrant syrup create a unique combination of texture and flavour that "
@@ -233,15 +245,15 @@ msgstr ""
 "qualidade, especiarias aromáticas e calda perfumada criam uma combinação "
 "única de texturas e sabores que tem encantado gerações."
 
-#: templates/about.html:106
+#: templates/about.html:116
 msgid "Small dishes of baklava being prepared by hand"
 msgstr "Pequenos pratos de baklava a serem preparados à mão"
 
-#: templates/about.html:115
+#: templates/about.html:125
 msgid "Handcrafted Excellence"
 msgstr "Excelência artesanal"
 
-#: templates/about.html:120
+#: templates/about.html:130
 msgid ""
 "Every batch is prepared by hand using carefully selected high-quality "
 "ingredients, including pistachios, walnuts, butter, Persian saffron, "
@@ -251,7 +263,7 @@ msgstr ""
 "cuidadosamente selecionados, incluindo pistácios, nozes, manteiga, "
 "açafrão persa, cardamomo e água de rosas."
 
-#: templates/about.html:133
+#: templates/about.html:143
 msgid ""
 "Production is intentionally kept small to preserve quality, freshness, "
 "and attention to detail."
@@ -259,15 +271,15 @@ msgstr ""
 "A produção é intencionalmente limitada para preservar a qualidade, a "
 "frescura e a atenção aos detalhes."
 
-#: templates/about.html:151
+#: templates/about.html:161
 msgid "A selection of Turkish baklava arranged for serving"
 msgstr "Uma seleção de baklava turca preparada para servir"
 
-#: templates/about.html:160
+#: templates/about.html:170
 msgid "Our Story"
 msgstr "A nossa história"
 
-#: templates/about.html:165
+#: templates/about.html:175
 msgid ""
 "Linda Baklava was founded by a passionate entrepreneur with a love for "
 "international cuisine and a desire to share the rich traditions of world "
@@ -277,7 +289,7 @@ msgstr ""
 " internacional e com o desejo de partilhar as ricas tradições da "
 "gastronomia mundial com a comunidade local."
 
-#: templates/about.html:178
+#: templates/about.html:188
 msgid ""
 "We believe that discovering traditional specialties from different "
 "cultures is one of the most enjoyable ways to explore the world. Through "
@@ -288,11 +300,11 @@ msgstr ""
 " cada embalagem de baklava, esperamos partilhar um pouco dessa "
 "experiência."
 
-#: templates/about.html:196
+#: templates/about.html:206
 msgid "Supporting Independent Entrepreneurship"
 msgstr "Apoiar o empreendedorismo independente"
 
-#: templates/about.html:205
+#: templates/about.html:215
 msgid ""
 "By supporting Linda Baklava, you are supporting independent "
 "entrepreneurship, handcrafted production, and the preservation of "
@@ -302,7 +314,7 @@ msgstr ""
 " a produção artesanal e a preservação do património culinário "
 "tradicional."
 
-#: templates/about.html:217
+#: templates/about.html:227
 msgid ""
 "Each order helps a small local business bring authentic international "
 "flavours to the local community."
@@ -310,7 +322,7 @@ msgstr ""
 "Cada encomenda ajuda um pequeno negócio local a trazer sabores "
 "internacionais autênticos à comunidade."
 
-#: templates/about.html:227
+#: templates/about.html:237
 msgid ""
 "Whether you are discovering baklava for the first time or reconnecting "
 "with a familiar favourite, we invite you to enjoy one of the world's most"
@@ -320,7 +332,7 @@ msgstr ""
 "sabor familiar, convidamo-lo a desfrutar de um dos doces mais apreciados "
 "do mundo."
 
-#: templates/about.html:239
+#: templates/about.html:249
 msgid "Handmade with love in Braga, Portugal."
 msgstr "Feito à mão com carinho em Braga, Portugal."
 
