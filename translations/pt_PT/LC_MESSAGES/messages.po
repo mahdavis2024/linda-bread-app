@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-07 11:22+0000\n"
+"POT-Creation-Date: 2026-12-07 11:57+0000\n"
 "PO-Revision-Date: 2026-12-06 17:35+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pt_PT\n"
@@ -59,60 +59,72 @@ msgstr "Baklava mista"
 msgid "Pistachio Baklava"
 msgstr "Baklava de pistácio"
 
-#: app.py:765 app.py:821 templates/about.html:249 templates/faq.html:591
+#: app.py:641
+msgid "The screenshot is too large. Please upload an image smaller than 16 MB."
+msgstr "A captura de ecrã é demasiado grande. Por favor, carregue uma imagem com menos de 16 MB."
+
+#: app.py:767 app.py:823 templates/about.html:249 templates/faq.html:591
 #: templates/reserve.html:5
 msgid "Reserve Baklava"
 msgstr "Reservar baklava"
 
-#: app.py:844 app.py:1102
+#: app.py:846 app.py:977 app.py:1104 app.py:1636 app.py:1660
 msgid "Order not found."
 msgstr "Encomenda não encontrada."
 
-#: app.py:850
+#: app.py:852
 msgid "Payment settings are not configured."
 msgstr "As definições de pagamento não estão configuradas."
 
-#: app.py:873 app.py:904 app.py:958
+#: app.py:875 app.py:906 app.py:960
 msgid "Complete Payment"
 msgstr "Concluir pagamento"
 
-#: app.py:879
+#: app.py:881
 msgid "Please select a payment screenshot."
 msgstr "Selecione uma captura de ecrã do pagamento."
 
-#: app.py:910
+#: app.py:912
 msgid "The selected file is not a valid image."
 msgstr "O ficheiro selecionado não é uma imagem válida."
 
-#: app.py:1033 templates/edit_order.html:5
+#: app.py:981
+msgid "This order can no longer be edited."
+msgstr "Esta encomenda já não pode ser editada."
+
+#: app.py:1035 app.py:1082 templates/edit_order.html:5
 msgid "Edit Order"
 msgstr "Editar encomenda"
 
-#: app.py:1110
+#: app.py:1112
 msgid "Reservation Received"
 msgstr "Reserva recebida"
 
-#: app.py:1133
+#: app.py:1135
 msgid "Please enter your order code."
 msgstr "Introduza o código da sua encomenda."
 
-#: app.py:1145
+#: app.py:1147
 msgid "No order was found with that code. Please check the code and try again."
 msgstr ""
 "Não foi encontrada nenhuma encomenda com esse código. Verifique o código "
 "e tente novamente."
 
-#: app.py:1158
+#: app.py:1160
 msgid "Order Status"
 msgstr "Estado da encomenda"
 
-#: app.py:1170
+#: app.py:1172
 msgid "About Linda Balklava"
 msgstr "Sobre a Linda Baklava"
 
-#: app.py:1178 templates/faq.html:10
+#: app.py:1180 templates/faq.html:10
 msgid "Frequently Asked Questions"
 msgstr "Perguntas frequentes"
+
+#: app.py:1639
+msgid "Payment screenshot not found."
+msgstr "Captura de ecrã do pagamento não encontrada."
 
 #: validation.py:32
 msgid "Please complete all fields."
@@ -634,9 +646,9 @@ msgid ""
 "Pistachio Baklava contains pistachio filling, and Mixed Baklava contains "
 "both."
 msgstr ""
-"Os ingredientes variam consoante o produto. A Baklava de noz contém recheio "
-"de noz, a Baklava de pistácio contém recheio de pistácio e a Baklava mista "
-"contém ambos."
+"Os ingredientes variam consoante o produto. A Baklava de noz contém "
+"recheio de noz, a Baklava de pistácio contém recheio de pistácio e a "
+"Baklava mista contém ambos."
 
 #: templates/faq.html:240
 msgid "Does the baklava contain nuts?"
@@ -687,17 +699,17 @@ msgid ""
 "Open the Reserve page, enter your contact details, select a production "
 "date, and choose any combination of Walnut, Mixed, and Pistachio Baklava."
 msgstr ""
-"Abra a página Reservar, introduza os seus dados de contacto, selecione uma "
-"data de produção e escolha qualquer combinação de Baklava de noz, mista e "
-"de pistácio."
+"Abra a página Reservar, introduza os seus dados de contacto, selecione "
+"uma data de produção e escolha qualquer combinação de Baklava de noz, "
+"mista e de pistácio."
 
 #: templates/faq.html:344
 msgid ""
 "The page displays the product subtotals, total number of dishes, and "
 "total price before the reservation is submitted."
 msgstr ""
-"A página apresenta os subtotais dos produtos, o número total de embalagens "
-"e o preço total antes de a reserva ser submetida."
+"A página apresenta os subtotais dos produtos, o número total de "
+"embalagens e o preço total antes de a reserva ser submetida."
 
 #: templates/faq.html:358
 msgid "Why is there a reservation system?"
@@ -732,8 +744,8 @@ msgid ""
 "After creating a reservation, the Payment page displays the amount and "
 "current MB WAY payment information."
 msgstr ""
-"Depois de criar uma reserva, a página de pagamento apresenta o montante e "
-"os dados atuais para pagamento por MB WAY."
+"Depois de criar uma reserva, a página de pagamento apresenta o montante e"
+" os dados atuais para pagamento por MB WAY."
 
 #: templates/faq.html:420
 msgid "Why do I upload a payment screenshot?"
@@ -744,8 +756,8 @@ msgid ""
 "The screenshot helps match the payment to the correct reservation and "
 "allows the payment to be verified."
 msgstr ""
-"A captura de ecrã ajuda a associar o pagamento à reserva correta e permite "
-"que o pagamento seja verificado."
+"A captura de ecrã ajuda a associar o pagamento à reserva correta e "
+"permite que o pagamento seja verificado."
 
 #: templates/faq.html:442
 msgid "Can I edit my order?"
@@ -769,8 +781,8 @@ msgid ""
 "Open Check Order Status and enter the seven-character order code received"
 " when the reservation was created."
 msgstr ""
-"Abra Consultar encomenda e introduza o código de sete caracteres recebido "
-"quando a reserva foi criada."
+"Abra Consultar encomenda e introduza o código de sete caracteres recebido"
+" quando a reserva foi criada."
 
 #: templates/faq.html:479
 msgid "What does payment awaiting verification mean?"
@@ -794,9 +806,9 @@ msgid ""
 "ingredient availability. Contact Linda Baklava through WhatsApp to ask "
 "before ordering."
 msgstr ""
-"Podem ser possíveis encomendas personalizadas, dependendo da capacidade de "
-"produção e da disponibilidade dos ingredientes. Contacte a Linda Baklava "
-"através do WhatsApp antes de fazer a encomenda."
+"Podem ser possíveis encomendas personalizadas, dependendo da capacidade "
+"de produção e da disponibilidade dos ingredientes. Contacte a Linda "
+"Baklava através do WhatsApp antes de fazer a encomenda."
 
 #: templates/faq.html:521
 msgid "Storage and Preparation"
@@ -819,8 +831,8 @@ msgid ""
 "No. The baklava is handmade in small batches according to current "
 "reservations and production capacity."
 msgstr ""
-"Não. A baklava é preparada artesanalmente em pequenos lotes, de acordo com "
-"as reservas atuais e a capacidade de produção."
+"Não. A baklava é preparada artesanalmente em pequenos lotes, de acordo "
+"com as reservas atuais e a capacidade de produção."
 
 #: templates/faq.html:566
 msgid "How should I store the baklava?"

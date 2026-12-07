@@ -637,8 +637,10 @@ def get_available_booking_days(
 @app.errorhandler(RequestEntityTooLarge)
 def handle_file_too_large(error):
     return (
-        "The screenshot is too large. "
-        "Please upload an image smaller than 16 MB.",
+        _(
+            "The screenshot is too large. "
+            "Please upload an image smaller than 16 MB."
+          ),
         413
     )
 
@@ -972,11 +974,11 @@ def edit_order(order_code):
     ).scalar_one_or_none()
 
     if order is None:
-        return "Order not found.", 404
+        return _("Order not found."), 404
 
     if order.status != "AWAITING_PAYMENT":
         flash(
-            "This order can no longer be edited."
+                _("This order can no longer be edited.")
         )
 
         return redirect(
@@ -1030,7 +1032,7 @@ def edit_order(order_code):
         if error:
             return render_template(
                 "edit_order.html",
-                title=_l("Edit Order"),
+                title=_("Edit Order"),
                 order=order,
                 available_days=available_days,
                 customer_name=customer_name,
@@ -1077,7 +1079,7 @@ def edit_order(order_code):
 
     return render_template(
         "edit_order.html",
-        title="Edit Order",
+        title=_("Edit Order"),
         order=order,
         available_days=available_days,
         customer_name=customer_name,
@@ -1631,10 +1633,10 @@ def admin_payment_proof(order_code):
     ).scalar_one_or_none()
 
     if order is None:
-        return "Order not found.", 404
+        return _("Order not found."), 404
 
     if not order.screenshot_path:
-        return "Payment screenshot not found.", 404
+        return _("Payment screenshot not found."), 404
 
     return send_from_directory(
         UPLOAD_FOLDER,
@@ -1655,7 +1657,7 @@ def admin_order_action(order_code):
     ).scalar_one_or_none()
 
     if order is None:
-        return "Order not found.", 404
+        return _("Order not found."), 404
 
     action = request.form.get(
         "action",

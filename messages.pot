@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-07 11:22+0000\n"
+"POT-Creation-Date: 2026-12-07 11:57+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -57,57 +57,69 @@ msgstr ""
 msgid "Pistachio Baklava"
 msgstr ""
 
-#: app.py:765 app.py:821 templates/about.html:249 templates/faq.html:591
+#: app.py:641
+msgid "The screenshot is too large. Please upload an image smaller than 16 MB."
+msgstr ""
+
+#: app.py:767 app.py:823 templates/about.html:249 templates/faq.html:591
 #: templates/reserve.html:5
 msgid "Reserve Baklava"
 msgstr ""
 
-#: app.py:844 app.py:1102
+#: app.py:846 app.py:977 app.py:1104 app.py:1636 app.py:1660
 msgid "Order not found."
 msgstr ""
 
-#: app.py:850
+#: app.py:852
 msgid "Payment settings are not configured."
 msgstr ""
 
-#: app.py:873 app.py:904 app.py:958
+#: app.py:875 app.py:906 app.py:960
 msgid "Complete Payment"
 msgstr ""
 
-#: app.py:879
+#: app.py:881
 msgid "Please select a payment screenshot."
 msgstr ""
 
-#: app.py:910
+#: app.py:912
 msgid "The selected file is not a valid image."
 msgstr ""
 
-#: app.py:1033 templates/edit_order.html:5
+#: app.py:981
+msgid "This order can no longer be edited."
+msgstr ""
+
+#: app.py:1035 app.py:1082 templates/edit_order.html:5
 msgid "Edit Order"
 msgstr ""
 
-#: app.py:1110
+#: app.py:1112
 msgid "Reservation Received"
 msgstr ""
 
-#: app.py:1133
+#: app.py:1135
 msgid "Please enter your order code."
 msgstr ""
 
-#: app.py:1145
+#: app.py:1147
 msgid "No order was found with that code. Please check the code and try again."
 msgstr ""
 
-#: app.py:1158
+#: app.py:1160
 msgid "Order Status"
 msgstr ""
 
-#: app.py:1170
+#: app.py:1172
 msgid "About Linda Balklava"
 msgstr ""
 
-#: app.py:1178 templates/faq.html:10
+#: app.py:1180 templates/faq.html:10
 msgid "Frequently Asked Questions"
+msgstr ""
+
+#: app.py:1639
+msgid "Payment screenshot not found."
 msgstr ""
 
 #: validation.py:32
