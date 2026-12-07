@@ -3,25 +3,49 @@
 {% block content %}
 
 <div class="customer-page">
-    <h1>Payment Proof Received</h1>
 
-    <p>Thank you, {{ order.customer_name }}.</p>
+    <h1>
+        {{ _("Payment Proof Received") }}
+    </h1>
 
     <p>
-        Your payment screenshot has been received.
-        Your order is now pending verification.
+        {{
+            _(
+                "Thank you, %(name)s.",
+                name=order.customer_name
+            )
+        }}
     </p>
 
+    <p>
+        {{
+            _(
+                "Your payment screenshot has been "
+                "received. Your order is now pending "
+                "verification."
+            )
+        }}
+    </p>
+
+
     <section class="confirmation-details">
-        <h2>Reservation Details</h2>
+        <h2>
+            {{ _("Reservation Details") }}
+        </h2>
 
         <p>
-            <strong>Order code:</strong>
+            <strong>
+                {{ _("Order code:") }}
+            </strong>
+
             {{ order.order_code }}
         </p>
 
         <p>
-            <strong>Production date:</strong>
+            <strong>
+                {{ _("Production date:") }}
+            </strong>
+
             {{
                 order.delivery_date.strftime(
                     "%d-%m-%Y"
@@ -30,10 +54,14 @@
         </p>
 
         <p>
-            <strong>Basket:</strong>
+            <strong>
+                {{ _("Basket:") }}
+            </strong>
 
             {% for line in order_lines %}
-                {{ line.quantity }} {{ line.name }}
+                {{ line.quantity }}
+                {{ line.name }}
+
                 {% if not loop.last %}
                     ,
                 {% endif %}
@@ -41,12 +69,18 @@
         </p>
 
         <p>
-            <strong>Total dishes:</strong>
+            <strong>
+                {{ _("Total dishes:") }}
+            </strong>
+
             {{ order.quantity }}
         </p>
 
         <p>
-            <strong>Total amount:</strong>
+            <strong>
+                {{ _("Total amount:") }}
+            </strong>
+
             €{{
                 "%.2f" | format(
                     order.amount_cents / 100
@@ -55,30 +89,52 @@
         </p>
     </section>
 
+
     <p>
-        <strong>Current status:</strong>
+        <strong>
+            {{ _("Current status:") }}
+        </strong>
 
         {% if order.status == "AWAITING_PAYMENT" %}
-            Awaiting payment
-        {% elif order.status == "PENDING_VERIFICATION" %}
-            Payment awaiting verification
+            {{ _("Awaiting payment") }}
+
+        {% elif
+            order.status
+            == "PENDING_VERIFICATION"
+        %}
+            {{
+                _(
+                    "Payment awaiting verification"
+                )
+            }}
+
         {% elif order.status == "APPROVED" %}
-            Approved
+            {{ _("Approved") }}
+
         {% elif order.status == "REJECTED" %}
-            Not approved
+            {{ _("Not approved") }}
+
         {% else %}
             {{ order.status }}
         {% endif %}
     </p>
 
     <p>
-        We will use this phone number if we need to contact you:
-        {{ order.phone }}
+        {{
+            _(
+                "We will use this phone number if "
+                "we need to contact you: %(phone)s",
+                phone=order.phone
+            )
+        }}
     </p>
 
     <p>
-        <a href="{{ url_for('home') }}">Return to Home</a>
+        <a href="{{ url_for('home') }}">
+            {{ _("Return to Home") }}
+        </a>
     </p>
+
 </div>
 
 {% endblock %}

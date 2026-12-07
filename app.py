@@ -1093,17 +1093,21 @@ def edit_order(order_code):
 @app.route("/confirmation/<order_code>")
 def confirmation(order_code):
     order = db.session.execute(
-        db.select(Order).filter_by(order_code=order_code)
+        db.select(Order).filter_by(
+            order_code=order_code
+        )
     ).scalar_one_or_none()
 
     if order is None:
-        return "Order not found.", 404
+        return _("Order not found."), 404
 
-    order_lines = build_order_summary(order)    
+    order_lines = build_order_summary(
+        order
+    )
 
     return render_template(
         "confirmation.html",
-        title="Reservation Received",
+        title=_("Reservation Received"),
         order=order,
         order_lines=order_lines
     )

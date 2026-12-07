@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 20:16+0000\n"
+"POT-Creation-Date: 2026-12-07 09:18+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -61,7 +61,7 @@ msgstr ""
 msgid "Reserve Baklava"
 msgstr ""
 
-#: app.py:844
+#: app.py:844 app.py:1102
 msgid "Order not found."
 msgstr ""
 
@@ -83,6 +83,10 @@ msgstr ""
 
 #: app.py:1033 templates/edit_order.html:5
 msgid "Edit Order"
+msgstr ""
+
+#: app.py:1110
+msgid "Reservation Received"
 msgstr ""
 
 #: validation.py:32
@@ -174,9 +178,76 @@ msgstr ""
 msgid "Questions and order support:"
 msgstr ""
 
-#: templates/edit_order.html:17 templates/payment.html:44
-#: templates/reserve.html:16
+#: templates/confirmation.html:8
+msgid "Payment Proof Received"
+msgstr ""
+
+#: templates/confirmation.html:13
+#, python-format
+msgid "Thank you, %(name)s."
+msgstr ""
+
+#: templates/confirmation.html:22
+msgid ""
+"Your payment screenshot has been received. Your order is now pending "
+"verification."
+msgstr ""
+
+#: templates/confirmation.html:33
+msgid "Reservation Details"
+msgstr ""
+
+#: templates/confirmation.html:38 templates/edit_order.html:17
+#: templates/payment.html:44 templates/reserve.html:16
 msgid "Order code:"
+msgstr ""
+
+#: templates/confirmation.html:46 templates/edit_order.html:70
+#: templates/payment.html:52 templates/reserve.html:110
+msgid "Production date:"
+msgstr ""
+
+#: templates/confirmation.html:58
+msgid "Basket:"
+msgstr ""
+
+#: templates/confirmation.html:73 templates/edit_order.html:245
+#: templates/reserve.html:287
+msgid "Total dishes:"
+msgstr ""
+
+#: templates/confirmation.html:81
+msgid "Total amount:"
+msgstr ""
+
+#: templates/confirmation.html:95 templates/payment.html:274
+#: templates/reserve.html:21
+msgid "Current status:"
+msgstr ""
+
+#: templates/confirmation.html:99 templates/payment.html:278
+msgid "Awaiting payment"
+msgstr ""
+
+#: templates/confirmation.html:106 templates/payment.html:285
+msgid "Payment awaiting verification"
+msgstr ""
+
+#: templates/confirmation.html:112 templates/payment.html:291
+msgid "Approved"
+msgstr ""
+
+#: templates/confirmation.html:115 templates/payment.html:294
+msgid "Not approved"
+msgstr ""
+
+#: templates/confirmation.html:124
+#, python-format
+msgid "We will use this phone number if we need to contact you: %(phone)s"
+msgstr ""
+
+#: templates/confirmation.html:134
+msgid "Return to Home"
 msgstr ""
 
 #: templates/edit_order.html:22
@@ -189,11 +260,6 @@ msgstr ""
 
 #: templates/edit_order.html:56 templates/reserve.html:99
 msgid "Phone number:"
-msgstr ""
-
-#: templates/edit_order.html:70 templates/payment.html:52
-#: templates/reserve.html:110
-msgid "Production date:"
 msgstr ""
 
 #: templates/edit_order.html:99 templates/reserve.html:136
@@ -250,10 +316,6 @@ msgstr ""
 #: templates/edit_order.html:241 templates/edit_order.html:273
 #: templates/reserve.html:279 templates/reserve.html:315
 msgid "Select a production date to see the available capacity."
-msgstr ""
-
-#: templates/edit_order.html:245 templates/reserve.html:287
-msgid "Total dishes:"
 msgstr ""
 
 #: templates/edit_order.html:252 templates/reserve.html:294
@@ -426,26 +488,6 @@ msgstr ""
 
 #: templates/payment.html:264
 msgid "Return here to upload the screenshot."
-msgstr ""
-
-#: templates/payment.html:274 templates/reserve.html:21
-msgid "Current status:"
-msgstr ""
-
-#: templates/payment.html:278
-msgid "Awaiting payment"
-msgstr ""
-
-#: templates/payment.html:285
-msgid "Payment awaiting verification"
-msgstr ""
-
-#: templates/payment.html:291
-msgid "Approved"
-msgstr ""
-
-#: templates/payment.html:294
-msgid "Not approved"
 msgstr ""
 
 #: templates/payment.html:303

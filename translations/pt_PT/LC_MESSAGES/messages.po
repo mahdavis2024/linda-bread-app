@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 20:16+0000\n"
+"POT-Creation-Date: 2026-12-07 09:18+0000\n"
 "PO-Revision-Date: 2026-12-06 17:35+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pt_PT\n"
@@ -63,7 +63,7 @@ msgstr "Baklava de pistácio"
 msgid "Reserve Baklava"
 msgstr "Reservar baklava"
 
-#: app.py:844
+#: app.py:844 app.py:1102
 msgid "Order not found."
 msgstr "Encomenda não encontrada."
 
@@ -86,6 +86,10 @@ msgstr "O ficheiro selecionado não é uma imagem válida."
 #: app.py:1033 templates/edit_order.html:5
 msgid "Edit Order"
 msgstr "Editar encomenda"
+
+#: app.py:1110
+msgid "Reservation Received"
+msgstr "Reserva recebida"
 
 #: validation.py:32
 msgid "Please complete all fields."
@@ -178,10 +182,79 @@ msgstr "Feito à mão em Braga, Portugal"
 msgid "Questions and order support:"
 msgstr "Questões e apoio à encomenda:"
 
-#: templates/edit_order.html:17 templates/payment.html:44
-#: templates/reserve.html:16
+#: templates/confirmation.html:8
+msgid "Payment Proof Received"
+msgstr "Comprovativo de pagamento recebido"
+
+#: templates/confirmation.html:13
+#, python-format
+msgid "Thank you, %(name)s."
+msgstr "Obrigado, %(name)s."
+
+#: templates/confirmation.html:22
+msgid ""
+"Your payment screenshot has been received. Your order is now pending "
+"verification."
+msgstr ""
+"A captura de ecrã do seu pagamento foi recebida. A sua encomenda está agora "
+"a aguardar verificação."
+
+#: templates/confirmation.html:33
+msgid "Reservation Details"
+msgstr "Detalhes da reserva"
+
+#: templates/confirmation.html:38 templates/edit_order.html:17
+#: templates/payment.html:44 templates/reserve.html:16
 msgid "Order code:"
 msgstr "Código da encomenda:"
+
+#: templates/confirmation.html:46 templates/edit_order.html:70
+#: templates/payment.html:52 templates/reserve.html:110
+msgid "Production date:"
+msgstr "Data de produção:"
+
+#: templates/confirmation.html:58
+msgid "Basket:"
+msgstr "Cesto:"
+
+#: templates/confirmation.html:73 templates/edit_order.html:245
+#: templates/reserve.html:287
+msgid "Total dishes:"
+msgstr "Total de embalagens:"
+
+#: templates/confirmation.html:81
+msgid "Total amount:"
+msgstr "Montante total:"
+
+#: templates/confirmation.html:95 templates/payment.html:274
+#: templates/reserve.html:21
+msgid "Current status:"
+msgstr "Estado atual:"
+
+#: templates/confirmation.html:99 templates/payment.html:278
+msgid "Awaiting payment"
+msgstr "A aguardar pagamento"
+
+#: templates/confirmation.html:106 templates/payment.html:285
+msgid "Payment awaiting verification"
+msgstr "Pagamento a aguardar verificação"
+
+#: templates/confirmation.html:112 templates/payment.html:291
+msgid "Approved"
+msgstr "Aprovada"
+
+#: templates/confirmation.html:115 templates/payment.html:294
+msgid "Not approved"
+msgstr "Não aprovada"
+
+#: templates/confirmation.html:124
+#, python-format
+msgid "We will use this phone number if we need to contact you: %(phone)s"
+msgstr "Utilizaremos este número de telefone se precisarmos de entrar em contacto consigo: %(phone)s"
+
+#: templates/confirmation.html:134
+msgid "Return to Home"
+msgstr "Voltar ao início"
 
 #: templates/edit_order.html:22
 msgid "Changes are allowed only before payment is reported."
@@ -194,11 +267,6 @@ msgstr "Nome:"
 #: templates/edit_order.html:56 templates/reserve.html:99
 msgid "Phone number:"
 msgstr "Número de telefone:"
-
-#: templates/edit_order.html:70 templates/payment.html:52
-#: templates/reserve.html:110
-msgid "Production date:"
-msgstr "Data de produção:"
 
 #: templates/edit_order.html:99 templates/reserve.html:136
 msgid "Sold out"
@@ -257,10 +325,6 @@ msgstr "Preço:"
 #: templates/reserve.html:279 templates/reserve.html:315
 msgid "Select a production date to see the available capacity."
 msgstr "Selecione uma data de produção para consultar a capacidade disponível."
-
-#: templates/edit_order.html:245 templates/reserve.html:287
-msgid "Total dishes:"
-msgstr "Total de embalagens:"
 
 #: templates/edit_order.html:252 templates/reserve.html:294
 msgid "Total price:"
@@ -438,26 +502,6 @@ msgstr "Faça uma captura de ecrã do pagamento concluído."
 msgid "Return here to upload the screenshot."
 msgstr "Volte a esta página para carregar a captura de ecrã."
 
-#: templates/payment.html:274 templates/reserve.html:21
-msgid "Current status:"
-msgstr "Estado atual:"
-
-#: templates/payment.html:278
-msgid "Awaiting payment"
-msgstr "A aguardar pagamento"
-
-#: templates/payment.html:285
-msgid "Payment awaiting verification"
-msgstr "Pagamento a aguardar verificação"
-
-#: templates/payment.html:291
-msgid "Approved"
-msgstr "Aprovada"
-
-#: templates/payment.html:294
-msgid "Not approved"
-msgstr "Não aprovada"
-
 #: templates/payment.html:303
 msgid "Upload Payment Screenshot"
 msgstr "Carregar captura de ecrã do pagamento"
@@ -494,17 +538,9 @@ msgstr "Reserva já criada"
 msgid "This reservation has already been created."
 msgstr "Esta reserva já foi criada."
 
-#: templates/reserve.html:21
-msgid "Current status:"
-msgstr "Estado atual:"
-
 #: templates/reserve.html:31
 msgid "Continue to Payment"
 msgstr "Continuar para o pagamento"
-
-#: templates/reserve.html:40
-msgid "Edit This Order"
-msgstr "Editar esta encomenda"
 
 #: templates/reserve.html:50
 msgid "View Existing Order"
