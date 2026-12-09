@@ -1,22 +1,220 @@
+{% set public_share_pages = [
+    "home",
+    "reserve",
+    "about",
+    "faq"
+] %}
+
+{% set private_customer_pages = [
+    "payment",
+    "confirmation",
+    "order_status",
+    "edit_order"
+] %}
+
+{% set current_endpoint =
+    request.endpoint | default("")
+%}
+
+{% set current_public_url =
+    public_site_url
+    ~ request.path
+%}
+
+{% set default_description = _(
+    "Handmade Turkish baklava in Braga, "
+    "available in walnut, mixed, and "
+    "pistachio varieties."
+) %}
+
+{% set social_image_url =
+    public_site_url
+    ~ url_for(
+        "static",
+        filename=(
+            "images/"
+            "linda-baklava-social.jpg"
+        )
+    )
+%}
+
 <!DOCTYPE html>
+
 <html lang="{{
     'pt-PT'
-    if session.get('locale', 'en') == 'pt_PT'
+    if session.get(
+        'locale',
+        'en'
+    ) == 'pt_PT'
     else 'en'
 }}">
+
 <head>
-    <title>{{ title }}</title>
+    <meta charset="utf-8">
+
     <meta
         name="viewport"
         content="width=device-width, initial-scale=1"
     >
-    <link 
-        rel="icon" 
-        href="{{ url_for('static', filename='favicon.ico') }}"
+
+    <title>{{ title }}</title>
+
+    <meta
+        name="description"
+        content="{{
+            meta_description
+            | default(default_description)
+        }}"
     >
-    <link 
-        rel="stylesheet" 
-        href="{{ url_for('static', filename='style.css') }}"
+
+    {% if current_endpoint in public_share_pages %}
+        <link
+            rel="canonical"
+            href="{{ current_public_url }}"
+        >
+
+        <meta
+            property="og:type"
+            content="website"
+        >
+
+        <meta
+            property="og:site_name"
+            content="Linda Bread"
+        >
+
+        <meta
+            property="og:title"
+            content="{{
+                social_title
+                | default(title)
+            }}"
+        >
+
+        <meta
+            property="og:description"
+            content="{{
+                meta_description
+                | default(default_description)
+            }}"
+        >
+
+        <meta
+            property="og:url"
+            content="{{ current_public_url }}"
+        >
+
+        <meta
+            property="og:image"
+            content="{{ social_image_url }}"
+        >
+
+        <meta
+            property="og:image:secure_url"
+            content="{{ social_image_url }}"
+        >
+
+        <meta
+            property="og:image:type"
+            content="image/jpeg"
+        >
+
+        <meta
+            property="og:image:width"
+            content="1200"
+        >
+
+        <meta
+            property="og:image:height"
+            content="630"
+        >
+
+        <meta
+            property="og:image:alt"
+            content="{{
+                _(
+                    'A selection of handmade '
+                    'Turkish baklava by '
+                    'Linda Baklava'
+                )
+            }}"
+        >
+
+        <meta
+            property="og:locale"
+            content="{{
+                'pt_PT'
+                if session.get(
+                    'locale',
+                    'en'
+                ) == 'pt_PT'
+                else 'en_US'
+            }}"
+        >
+
+        <meta
+            name="twitter:card"
+            content="summary_large_image"
+        >
+
+        <meta
+            name="twitter:title"
+            content="{{
+                social_title
+                | default(title)
+            }}"
+        >
+
+        <meta
+            name="twitter:description"
+            content="{{
+                meta_description
+                | default(default_description)
+            }}"
+        >
+
+        <meta
+            name="twitter:image"
+            content="{{ social_image_url }}"
+        >
+
+        <meta
+            name="twitter:image:alt"
+            content="{{
+                _(
+                    'A selection of handmade '
+                    'Turkish baklava by '
+                    'Linda Baklava'
+                )
+            }}"
+        >
+    {% endif %}
+
+    {% if
+        current_endpoint
+        in private_customer_pages
+        or request.path.startswith("/admin")
+    %}
+        <meta
+            name="robots"
+            content="noindex, nofollow"
+        >
+    {% endif %}
+
+    <link
+        rel="icon"
+        href="{{ url_for(
+            'static',
+            filename='favicon.ico'
+        ) }}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for(
+            'static',
+            filename='style.css'
+        ) }}"
     >
 </head>
 <body>
@@ -123,26 +321,32 @@
 {% endblock %}
 
 
-<footer class="site-footer">
-    <p>
-        "Linda Baklava by <strong>Linda Bread</strong>"
-        <span aria-hidden="true">·</span>
-        {{ _("Handmade in Braga, Portugal") }}
-    </p>
+    <footer class="site-footer">
+        <p>
+            Linda Baklava by
+            <strong>Linda Bread</strong>
 
-    {% if public_whatsapp_number %}
-    <p>
-        {{ _("Questions and order support:") }}
+            <span aria-hidden="true">·</span>
 
-        <a
-            href="https://wa.me/{{ public_whatsapp_digits }}"
-            target="_blank"
-            rel="noopener noreferrer"
-        >
-            "WhatsApp" {{ public_whatsapp_number }}
-        </a>
-    </p>
-    {% endif %}
-</footer>
+            {{ _("Handmade in Braga, Portugal") }}
+        </p>
+
+        {% if public_whatsapp_number %}
+            <p>
+                {{ _("Questions and order support:") }}
+
+                <a
+                    href="https://wa.me/{{
+                        public_whatsapp_digits
+                    }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    WhatsApp
+                    {{ public_whatsapp_number }}
+                </a>
+            </p>
+        {% endif %}
+    </footer>
 </body>
 </html>

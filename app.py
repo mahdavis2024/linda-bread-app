@@ -70,6 +70,10 @@ app.config["BABEL_DEFAULT_TIMEZONE"] = (
     "Europe/Lisbon"
 )
 
+app.config["PUBLIC_SITE_URL"] = (
+    "https://lindabread.shop"
+)
+
 app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
 
 app.config["MAX_CONTENT_LENGTH"] = 8 * 1024 * 1024
@@ -549,7 +553,8 @@ def inject_public_contact():
         ),
         "public_whatsapp_digits": (
             whatsapp_digits
-        )
+        ),
+        "public_site_url": app.config["PUBLIC_SITE_URL"]
     }
 
 
@@ -648,6 +653,15 @@ def handle_page_not_found(error):
         error_guidance=_(
             "Check the address or return to "
             "the home page."
+        ),
+        meta_description=_(
+            "Fresh handmade Turkish baklava "
+            "in Braga, with walnut, mixed, "
+            "and pistachio varieties."
+        ),
+        social_title=_(
+            "Linda Baklava | Handmade "
+            "Turkish Baklava in Braga"
         )
     ), 404
 
@@ -666,6 +680,15 @@ def handle_file_too_large(error):
         error_guidance=_(
             "Choose a smaller image and try "
             "uploading it again."
+        ),
+        meta_description=_(
+            "Fresh handmade Turkish baklava "
+            "in Braga, with walnut, mixed, "
+            "and pistachio varieties."
+        ),
+        social_title=_(
+            "Linda Baklava | Handmade "
+            "Turkish Baklava in Braga"
         )
     ), 413
 
@@ -690,6 +713,15 @@ def handle_internal_server_error(error):
         ),
         error_guidance=_(
             "Please wait a moment and try again."
+        ),
+        meta_description=_(
+            "Fresh handmade Turkish baklava "
+            "in Braga, with walnut, mixed, "
+            "and pistachio varieties."
+        ),
+        social_title=_(
+            "Linda Baklava | Handmade "
+            "Turkish Baklava in Braga"
         )
     ), 500
 
@@ -723,7 +755,16 @@ def change_language(locale_code):
 def home():
     return render_template(
         "index.html",
-        title="Linda Bread"
+        title="Linda Bread",
+        meta_description=_(
+            "Fresh handmade Turkish baklava "
+            "in Braga, with walnut, mixed, "
+            "and pistachio varieties."
+        ),
+        social_title=_(
+            "Linda Baklava | Handmade "
+            "Turkish Baklava in Braga"
+        )
     )
 
 
@@ -823,7 +864,16 @@ def reserve():
                 pistachio_quantity=pistachio_quantity,
                 catalogue=BAKLAVA_CATALOGUE,
                 available_days=available_days,
-                submission_token=submission_token
+                submission_token=submission_token,
+                meta_description=_(
+                    "Reserve handmade walnut, mixed, "
+                    "or pistachio baklava for an "
+                    "available production date in Braga."
+                ),
+                social_title=_(
+                    "Reserve Handmade Baklava "
+                    "| Linda Baklava"
+                ),
             )
 
         customer_name = validated_data["customer_name"]
@@ -877,6 +927,15 @@ def reserve():
         mixed_quantity="0",
         pistachio_quantity="0",
         catalogue=BAKLAVA_CATALOGUE,
+        meta_description=_(
+            "Reserve handmade walnut, mixed, "
+            "or pistachio baklava for an "
+            "available production date in Braga."
+        ),
+        social_title=_(
+            "Reserve Handmade Baklava "
+            "| Linda Baklava"
+        ),
     )
 
 
@@ -1210,7 +1269,16 @@ def order_status():
         order=order,
         order_lines=order_lines,
         error=error,
-        searched_code=searched_code
+        searched_code=searched_code,
+        meta_description=_(
+            "Fresh handmade Turkish baklava "
+            "in Braga, with walnut, mixed, "
+            "and pistachio varieties."
+        ),
+        social_title=_(
+            "Linda Baklava | Handmade "
+            "Turkish Baklava in Braga"
+        )
     )
 
 
@@ -1218,7 +1286,18 @@ def order_status():
 def about():
     return render_template(
         "about.html",
-        title=_("About Linda Balklava")
+        title=_("About Linda Baklava"),
+        meta_description=_(
+            "Discover Linda Baklava, part "
+            "of Linda Bread's project to "
+            "share distinctive baking "
+            "traditions and flavours from "
+            "around the world."
+        ),
+        social_title=_(
+            "About Linda Baklava "
+            "| Linda Bread"
+        )
     )
 
 
@@ -1226,7 +1305,19 @@ def about():
 def faq():
     return render_template(
         "faq.html",
-        title=_("Frequently Asked Questions")
+        title=_(
+            "Frequently Asked Questions"
+        ),
+        meta_description=_(
+            "Find information about Linda "
+            "Baklava products, prices, "
+            "ingredients, allergens, "
+            "ordering, payment, and storage."
+        ),
+        social_title=_(
+            "Linda Baklava Questions, "
+            "Products, and Ordering"
+        )
     )
 
 
