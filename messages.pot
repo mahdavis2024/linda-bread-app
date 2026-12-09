@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-07 15:07+0000\n"
+"POT-Creation-Date: 2026-12-09 10:57+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -57,68 +57,100 @@ msgstr ""
 msgid "Pistachio Baklava"
 msgstr ""
 
-#: app.py:641
-msgid "The screenshot is too large. Please upload an image smaller than 16 MB."
+#: app.py:641 app.py:643
+msgid "Page Not Found"
 msgstr ""
 
-#: app.py:767 app.py:823 templates/about.html:259 templates/faq.html:591
+#: app.py:645
+msgid "The page you requested could not be found."
+msgstr ""
+
+#: app.py:649
+msgid "Check the address or return to the home page."
+msgstr ""
+
+#: app.py:659 app.py:661
+msgid "File Too Large"
+msgstr ""
+
+#: app.py:663
+msgid "The payment screenshot is larger than the allowed 8 MB limit."
+msgstr ""
+
+#: app.py:667
+msgid "Choose a smaller image and try uploading it again."
+msgstr ""
+
+#: app.py:684 app.py:686
+msgid "Something Went Wrong"
+msgstr ""
+
+#: app.py:688
+msgid "We could not complete your request because of an unexpected error."
+msgstr ""
+
+#: app.py:692
+msgid "Please wait a moment and try again."
+msgstr ""
+
+#: app.py:816 app.py:872 templates/about.html:259 templates/faq.html:591
 #: templates/reserve.html:5
 msgid "Reserve Baklava"
 msgstr ""
 
-#: app.py:846 app.py:977 app.py:1104 app.py:1636 app.py:1660
+#: app.py:895 app.py:1026 app.py:1153 app.py:1685 app.py:1709
 msgid "Order not found."
 msgstr ""
 
-#: app.py:852
+#: app.py:901
 msgid "Payment settings are not configured."
 msgstr ""
 
-#: app.py:875 app.py:906 app.py:960
+#: app.py:924 app.py:955 app.py:1009
 msgid "Complete Payment"
 msgstr ""
 
-#: app.py:881
+#: app.py:930
 msgid "Please select a payment screenshot."
 msgstr ""
 
-#: app.py:912
+#: app.py:961
 msgid "The selected file is not a valid image."
 msgstr ""
 
-#: app.py:981
+#: app.py:1030
 msgid "This order can no longer be edited."
 msgstr ""
 
-#: app.py:1035 app.py:1082 templates/edit_order.html:5
+#: app.py:1084 app.py:1131 templates/edit_order.html:5
 msgid "Edit Order"
 msgstr ""
 
-#: app.py:1112
+#: app.py:1161
 msgid "Reservation Received"
 msgstr ""
 
-#: app.py:1135
+#: app.py:1184
 msgid "Please enter your order code."
 msgstr ""
 
-#: app.py:1147
+#: app.py:1196
 msgid "No order was found with that code. Please check the code and try again."
 msgstr ""
 
-#: app.py:1160
+#: app.py:1209
 msgid "Order Status"
 msgstr ""
 
-#: app.py:1172
+#: app.py:1221
 msgid "About Linda Balklava"
 msgstr ""
 
-#: app.py:1180 templates/faq.html:10
+#: app.py:1229 templates/faq.html:10
 msgid "Frequently Asked Questions"
 msgstr ""
 
-#: app.py:1639
+#: app.py:1688
 msgid "Payment screenshot not found."
 msgstr ""
 
@@ -303,7 +335,7 @@ msgstr ""
 msgid "Reserve"
 msgstr ""
 
-#: templates/base.html:38 templates/order_status.html:8
+#: templates/base.html:38 templates/error.html:35 templates/order_status.html:8
 msgid "Check Order Status"
 msgstr ""
 
@@ -411,7 +443,7 @@ msgid ""
 "WhatsApp."
 msgstr ""
 
-#: templates/confirmation.html:157
+#: templates/confirmation.html:157 templates/error.html:31
 msgid "Return to Home"
 msgstr ""
 
@@ -509,6 +541,10 @@ msgstr ""
 msgid "Return to Payment"
 msgstr ""
 
+#: templates/error.html:42
+msgid "If you need help, contact us through WhatsApp."
+msgstr ""
+
 #: templates/faq.html:15
 msgid ""
 "Find information about our baklava, ingredients, allergens, ordering, "
@@ -600,7 +636,7 @@ msgstr ""
 #: templates/faq.html:214
 msgid ""
 "Ingredients include filo pastry, butter, walnuts, pistachios, sugar "
-"syrup, cardamom, rose water, and saffron."
+"syrup, cardamom, rose water, and Persian saffron."
 msgstr ""
 
 #: templates/faq.html:225
@@ -1000,7 +1036,7 @@ msgid "Payment screenshot:"
 msgstr ""
 
 #: templates/payment.html:344
-msgid "Maximum file size: 16 MB."
+msgid "Maximum file size: 8 MB."
 msgstr ""
 
 #: templates/payment.html:349

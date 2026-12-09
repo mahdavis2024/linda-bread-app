@@ -618,6 +618,49 @@ select {
 }
 
 
+/* Customer error pages */
+
+.customer-error-page {
+    width: 100%;
+    max-width: 38rem;
+    margin: 1.5rem auto;
+    padding: 1.25rem;
+    border: 1px solid var(--gold);
+    border-radius: 0.7rem;
+    background-color:
+        rgba(255, 255, 255, 0.42);
+    text-align: center;
+}
+
+.customer-error-code {
+    margin: 0;
+    color: var(--gold-deep);
+    font-size: 0.9rem;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+}
+
+.customer-error-page h1 {
+    margin-top: 0.35rem;
+}
+
+.customer-error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 1.25rem;
+}
+
+.customer-error-contact {
+    margin-top: 1.25rem;
+    padding-top: 0.85rem;
+    border-top:
+        1px solid var(--marble-shadow);
+}
+
+
 /* Customer forms */
 
 .customer-page form {
@@ -918,7 +961,7 @@ select:invalid:focus {
 
 
 
-/* Home photography */
+/* Home page photography */
 
 .home-hero {
     display: grid;

@@ -72,7 +72,7 @@ app.config["BABEL_DEFAULT_TIMEZONE"] = (
 
 app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
 
-app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024
+app.config["MAX_CONTENT_LENGTH"] = 8 * 1024 * 1024
 
 
 # Persistent application data
@@ -634,15 +634,64 @@ def get_available_booking_days(
 
 # Error handlers
 
+@app.errorhandler(404)
+def handle_page_not_found(error):
+    return render_template(
+        "error.html",
+        title=_("Page Not Found"),
+        error_code="404",
+        error_heading=_("Page Not Found"),
+        error_message=_(
+            "The page you requested could not "
+            "be found."
+        ),
+        error_guidance=_(
+            "Check the address or return to "
+            "the home page."
+        )
+    ), 404
+
+
 @app.errorhandler(RequestEntityTooLarge)
 def handle_file_too_large(error):
-    return (
-        _(
-            "The screenshot is too large. "
-            "Please upload an image smaller than 16 MB."
-          ),
-        413
+    return render_template(
+        "error.html",
+        title=_("File Too Large"),
+        error_code="413",
+        error_heading=_("File Too Large"),
+        error_message=_(
+            "The payment screenshot is larger "
+            "than the allowed 8 MB limit."
+        ),
+        error_guidance=_(
+            "Choose a smaller image and try "
+            "uploading it again."
+        )
+    ), 413
+
+
+@app.errorhandler(500)
+def handle_internal_server_error(error):
+    db.session.rollback()
+
+    app.logger.exception(
+        "Unexpected server error",
+        exc_info=error
     )
+
+    return render_template(
+        "error.html",
+        title=_("Something Went Wrong"),
+        error_code="500",
+        error_heading=_("Something Went Wrong"),
+        error_message=_(
+            "We could not complete your request "
+            "because of an unexpected error."
+        ),
+        error_guidance=_(
+            "Please wait a moment and try again."
+        )
+    ), 500
 
 
 # Localization routes

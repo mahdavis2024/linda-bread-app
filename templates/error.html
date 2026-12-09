@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="customer-page">
+
+    <section class="customer-error-page">
+        <p class="customer-error-code">
+            {{ error_code }}
+        </p>
+
+        <h1>
+            {{ error_heading }}
+        </h1>
+
+        <p>
+            {{ error_message }}
+        </p>
+
+        {% if error_guidance %}
+            <p>
+                {{ error_guidance }}
+            </p>
+        {% endif %}
+
+        <div class="customer-error-actions">
+            <a
+                class="primary-link"
+                href="{{ url_for('home') }}"
+            >
+                {{ _("Return to Home") }}
+            </a>
+
+            <a href="{{ url_for('order_status') }}">
+                {{ _("Check Order Status") }}
+            </a>
+        </div>
+
+        {% if public_whatsapp_number %}
+            <p class="customer-error-contact">
+                {{
+                    _(
+                        "If you need help, contact us "
+                        "through WhatsApp."
+                    )
+                }}
+
+                <a
+                    href="https://wa.me/{{
+                        public_whatsapp_digits
+                    }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    WhatsApp
+                    {{ public_whatsapp_number }}
+                </a>
+            </p>
+        {% endif %}
+    </section>
+
+</div>
+
+{% endblock %}
