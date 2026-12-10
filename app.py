@@ -391,7 +391,7 @@ def format_portugal_datetime(value):
 
 def get_booking_window():
     today = date.today()
-    minimum_date = today + timedelta(days=1)
+    minimum_date = today + timedelta(days=2)
     maximum_date = today + timedelta(days=14)
 
     return minimum_date, maximum_date
@@ -2101,6 +2101,151 @@ def admin_order_action(order_code):
         )
     )
 
+
+@app.route("/admin/bake-plan")
+@login_required
+def admin_bake_plan():
+    today = date.today()
+    final_date = today + timedelta(days=14)
+
+    approved_orders = db.session.execute(
+        db.select(Order)
+        .where(
+            Order.status == "APPROVED",
+            Order.delivery_date >= today,
+            Order.delivery_date <= final_date
+        )
+        .order_by(
+            Order.delivery_date.asc(),
+            Order.id.asc()
+        )
+    ).scalars().all()
+
+    totals_by_date = {}
+
+    for order in approved_orders:
+        production_date = order.delivery_date
+
+        if production_date not in totals_by_date:
+            totals_by_date[production_date] = {
+                "order_count": 0,
+                "walnut_quantity": 0,
+                "mixed_quantity": 0,
+                "pistachio_quantity": 0,
+                "total_quantity": 0
+            }
+
+        day_totals = totals_by_date[
+            production_date
+        ]
+
+        day_totals["order_count"] += 1
+
+        day_totals["walnut_quantity"] += (
+            order.walnut_quantity or 0
+        )
+
+        day_totals["mixed_quantity"] += (
+            order.mixed_quantity or 0
+        )
+
+        day_totals["pistachio_quantity"] += (
+            order.pistachio_quantity or 0
+        )
+
+        day_totals["total_quantity"] += (
+            order.quantity or 0
+        )
+
+    bake_plan_days = []
+
+    current_date = today
+
+    while current_date <= final_date:
+        totals = totals_by_date.get(
+            current_date,
+            {
+                "order_count": 0,
+                "walnut_quantity": 0,
+                "mixed_quantity": 0,
+                "pistachio_quantity": 0,
+                "total_quantity": 0
+            }
+        )
+
+        bake_plan_days.append(
+            {
+                "production_date": current_date,
+                "weekday": current_date.strftime(
+                    "%A"
+                ),
+                "date_display": (
+                    current_date.strftime(
+                        "%d-%m-%Y"
+                    )
+                ),
+                "is_today": (
+                    current_date == today
+                ),
+                "order_count": totals[
+                    "order_count"
+                ],
+                "walnut_quantity": totals[
+                    "walnut_quantity"
+                ],
+                "mixed_quantity": totals[
+                    "mixed_quantity"
+                ],
+                "pistachio_quantity": totals[
+                    "pistachio_quantity"
+                ],
+                "total_quantity": totals[
+                    "total_quantity"
+                ]
+            }
+        )
+
+        current_date += timedelta(days=1)
+
+    today_plan = bake_plan_days[0]
+
+    today_orders = [
+        order
+        for order in approved_orders
+        if order.delivery_date == today
+    ]
+
+    period_totals = {
+        "order_count": sum(
+            day["order_count"]
+            for day in bake_plan_days
+        ),
+        "walnut_quantity": sum(
+            day["walnut_quantity"]
+            for day in bake_plan_days
+        ),
+        "mixed_quantity": sum(
+            day["mixed_quantity"]
+            for day in bake_plan_days
+        ),
+        "pistachio_quantity": sum(
+            day["pistachio_quantity"]
+            for day in bake_plan_days
+        ),
+        "total_quantity": sum(
+            day["total_quantity"]
+            for day in bake_plan_days
+        )
+    }
+
+    return render_template(
+        "admin_bake_plan.html",
+        title="Bake Plan",
+        bake_plan_days=bake_plan_days,
+        today_plan=today_plan,
+        today_orders=today_orders,
+        period_totals=period_totals
+    )
 
 
 # Start the development server

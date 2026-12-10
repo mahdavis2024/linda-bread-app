@@ -1,0 +1,369 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="admin-page">
+
+    <h1>Bake Plan</h1>
+
+    <nav class="admin-navigation">
+        <a href="{{ url_for('admin_orders') }}">
+            Dashboard
+        </a>
+
+        <span aria-hidden="true">|</span>
+
+        <a href="{{ url_for('admin_bake_plan') }}">
+            Bake Plan
+        </a>
+
+        <span aria-hidden="true">|</span>
+
+        <a href="{{ url_for('admin_capacity') }}">
+            Daily Capacity
+        </a>
+
+        <span aria-hidden="true">|</span>
+
+        <a href="{{ url_for('admin_settings') }}">
+            Payment Settings
+        </a>
+
+        <span aria-hidden="true">|</span>
+
+        <a href="{{ url_for('admin_logout') }}">
+            Log Out
+        </a>
+    </nav>
+
+
+    <section class="bake-plan-today-summary">
+        <h2>
+            Today:
+            {{ today_plan.weekday }},
+            {{ today_plan.date_display }}
+        </h2>
+
+        <div class="bake-plan-summary-grid">
+            <p>
+                <strong>Approved orders</strong>
+                <span>
+                    {{ today_plan.order_count }}
+                </span>
+            </p>
+
+            <p>
+                <strong>Walnut</strong>
+                <span>
+                    {{ today_plan.walnut_quantity }}
+                </span>
+            </p>
+
+            <p>
+                <strong>Mixed</strong>
+                <span>
+                    {{ today_plan.mixed_quantity }}
+                </span>
+            </p>
+
+            <p>
+                <strong>Pistachio</strong>
+                <span>
+                    {{ today_plan.pistachio_quantity }}
+                </span>
+            </p>
+
+            <p>
+                <strong>Total dishes</strong>
+                <span>
+                    {{ today_plan.total_quantity }}
+                </span>
+            </p>
+        </div>
+    </section>
+
+    <section class="bake-plan-today-orders">
+        <h2>Today’s Approved Orders</h2>
+
+        {% if today_orders %}
+            <div class="admin-table-wrapper">
+                <table class="bake-plan-order-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">
+                                Customer
+                            </th>
+
+                            <th scope="col">
+                                phone
+                            </th>
+
+                            <th scope="col">
+                                Order Code
+                            </th>
+
+                            <th scope="col">
+                                Walnut
+                            </th>
+
+                            <th scope="col">
+                                Mixed
+                            </th>
+
+                            <th scope="col">
+                                Pistachio
+                            </th>
+
+                            <th scope="col">
+                                Total Dishes
+                            </th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for order in today_orders %}
+                            <tr>
+                                <td>
+                                    {{ order.customer_name }}
+                                </td>
+
+                                <td>
+                                    {{ order.customer_phone }}
+                                </td>
+
+                                <td>
+                                    {{ order.order_code }}
+                                </td>
+
+                                <td>
+                                    {{
+                                        order.walnut_quantity
+                                        or 0
+                                    }}
+                                </td>
+
+                                <td>
+                                    {{
+                                        order.mixed_quantity
+                                        or 0
+                                    }}
+                                </td>
+
+                                <td>
+                                    {{
+                                        order.pistachio_quantity
+                                        or 0
+                                    }}
+                                </td>
+
+                                <td>
+                                    <strong>
+                                        {{ order.quantity }}
+                                    </strong>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+
+                    <tfoot>
+                        <tr>
+                            <th
+                                scope="row"
+                                colspan="2"
+                            >
+                                Today’s Total
+                            </th>
+
+                            <td>
+                                {{
+                                    today_plan[
+                                        "walnut_quantity"
+                                    ]
+                                }}
+                            </td>
+
+                            <td>
+                                {{
+                                    today_plan[
+                                        "mixed_quantity"
+                                    ]
+                                }}
+                            </td>
+
+                            <td>
+                                {{
+                                    today_plan[
+                                        "pistachio_quantity"
+                                    ]
+                                }}
+                            </td>
+
+                            <td>
+                                <strong>
+                                    {{
+                                        today_plan[
+                                            "total_quantity"
+                                        ]
+                                    }}
+                                </strong>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        {% else %}
+            <p class="bake-plan-empty">
+                No approved orders are scheduled for today.
+            </p>
+        {% endif %}
+    </section>
+
+
+    <section class="bake-plan-table-section">
+        <h2>Production by Date</h2>
+
+        <p>
+            This plan includes approved orders only.
+        </p>
+
+        <div class="admin-table-wrapper">
+            <table class="bake-plan-table">
+                <thead>
+                    <tr>
+                        <th scope="col">
+                            Day
+                        </th>
+
+                        <th scope="col">
+                            Production Date
+                        </th>
+
+                        <th scope="col">
+                            Approved Orders
+                        </th>
+
+                        <th scope="col">
+                            Walnut
+                        </th>
+
+                        <th scope="col">
+                            Mixed
+                        </th>
+
+                        <th scope="col">
+                            Pistachio
+                        </th>
+
+                        <th scope="col">
+                            Total Dishes
+                        </th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for day in bake_plan_days %}
+                        <tr
+                            {% if day.is_today %}
+                                class="bake-plan-today-row"
+                            {% endif %}
+                        >
+                            <td>
+                                {{ day.weekday }}
+
+                                {% if day.is_today %}
+                                    <strong
+                                        class="bake-plan-today-label"
+                                    >
+                                        Today
+                                    </strong>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {{ day.date_display }}
+                            </td>
+
+                            <td>
+                                {{ day.order_count }}
+                            </td>
+
+                            <td>
+                                {{ day.walnut_quantity }}
+                            </td>
+
+                            <td>
+                                {{ day.mixed_quantity }}
+                            </td>
+
+                            <td>
+                                {{ day.pistachio_quantity }}
+                            </td>
+
+                            <td>
+                                <strong>
+                                    {{ day.total_quantity }}
+                                </strong>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+
+                <tfoot>
+                    <tr>
+                        <th
+                            scope="row"
+                            colspan="2"
+                        >
+                            Period Total
+                        </th>
+
+                        <td>
+                            {{
+                                period_totals[
+                                    "order_count"
+                                ]
+                            }}
+                        </td>
+
+                        <td>
+                            {{
+                                period_totals[
+                                    "walnut_quantity"
+                                ]
+                            }}
+                        </td>
+
+                        <td>
+                            {{
+                                period_totals[
+                                    "mixed_quantity"
+                                ]
+                            }}
+                        </td>
+
+                        <td>
+                            {{
+                                period_totals[
+                                    "pistachio_quantity"
+                                ]
+                            }}
+                        </td>
+
+                        <td>
+                            <strong>
+                                {{
+                                    period_totals[
+                                        "total_quantity"
+                                    ]
+                                }}
+                            </strong>
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}
