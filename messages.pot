@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-09 12:08+0000\n"
+"POT-Creation-Date: 2026-12-10 21:30+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -69,13 +69,13 @@ msgstr ""
 msgid "Check the address or return to the home page."
 msgstr ""
 
-#: app.py:658 app.py:685 app.py:718 app.py:760 app.py:1274
+#: app.py:658 app.py:685 app.py:718 app.py:760 app.py:1387
 msgid ""
 "Fresh handmade Turkish baklava in Braga, with walnut, mixed, and "
 "pistachio varieties."
 msgstr ""
 
-#: app.py:663 app.py:690 app.py:723 app.py:765 app.py:1279
+#: app.py:663 app.py:690 app.py:723 app.py:765 app.py:1392
 msgid "Linda Baklava | Handmade Turkish Baklava in Braga"
 msgstr ""
 
@@ -103,94 +103,94 @@ msgstr ""
 msgid "Please wait a moment and try again."
 msgstr ""
 
-#: app.py:857 app.py:922 templates/about.html:259 templates/faq.html:591
+#: app.py:918 app.py:1023 templates/about.html:259 templates/faq.html:591
 #: templates/reserve.html:5
 msgid "Reserve Baklava"
 msgstr ""
 
-#: app.py:869 app.py:931
+#: app.py:937 app.py:1032
 msgid ""
 "Reserve handmade walnut, mixed, or pistachio baklava for an available "
 "production date in Braga."
 msgstr ""
 
-#: app.py:874 app.py:936
+#: app.py:943 app.py:1037
 msgid "Reserve Handmade Baklava | Linda Baklava"
 msgstr ""
 
-#: app.py:954 app.py:1085 app.py:1212 app.py:1776 app.py:1800
+#: app.py:1067 app.py:1198 app.py:1325 app.py:1889 app.py:1913
 msgid "Order not found."
 msgstr ""
 
-#: app.py:960
+#: app.py:1073
 msgid "Payment settings are not configured."
 msgstr ""
 
-#: app.py:983 app.py:1014 app.py:1068
+#: app.py:1096 app.py:1127 app.py:1181
 msgid "Complete Payment"
 msgstr ""
 
-#: app.py:989
+#: app.py:1102
 msgid "Please select a payment screenshot."
 msgstr ""
 
-#: app.py:1020
+#: app.py:1133
 msgid "The selected file is not a valid image."
 msgstr ""
 
-#: app.py:1089
+#: app.py:1202
 msgid "This order can no longer be edited."
 msgstr ""
 
-#: app.py:1143 app.py:1190 templates/edit_order.html:5
+#: app.py:1256 app.py:1303 templates/edit_order.html:5
 msgid "Edit Order"
 msgstr ""
 
-#: app.py:1220
+#: app.py:1333
 msgid "Reservation Received"
 msgstr ""
 
-#: app.py:1243
+#: app.py:1356
 msgid "Please enter your order code."
 msgstr ""
 
-#: app.py:1255
+#: app.py:1368
 msgid "No order was found with that code. Please check the code and try again."
 msgstr ""
 
-#: app.py:1268
+#: app.py:1381
 msgid "Order Status"
 msgstr ""
 
-#: app.py:1289 templates/about.html:10
+#: app.py:1402 templates/about.html:10
 msgid "About Linda Baklava"
 msgstr ""
 
-#: app.py:1291
+#: app.py:1404
 msgid ""
 "Discover Linda Baklava, part of Linda Bread's project to share "
 "distinctive baking traditions and flavours from around the world."
 msgstr ""
 
-#: app.py:1298
+#: app.py:1411
 msgid "About Linda Baklava | Linda Bread"
 msgstr ""
 
-#: app.py:1309 templates/faq.html:10
+#: app.py:1422 templates/faq.html:10
 msgid "Frequently Asked Questions"
 msgstr ""
 
-#: app.py:1312
+#: app.py:1425
 msgid ""
 "Find information about Linda Baklava products, prices, ingredients, "
 "allergens, ordering, payment, and storage."
 msgstr ""
 
-#: app.py:1318
+#: app.py:1431
 msgid "Linda Baklava Questions, Products, and Ordering"
 msgstr ""
 
-#: app.py:1779
+#: app.py:1892
 msgid "Payment screenshot not found."
 msgstr ""
 

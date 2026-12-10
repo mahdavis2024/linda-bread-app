@@ -770,40 +770,42 @@ def home():
 
 @app.route("/reserve", methods=["GET", "POST"])
 def reserve():
+    minimum_date, maximum_date = (
+        get_booking_window()
+    )
 
-    minimum_date, maximum_date = get_booking_window()
-
-    ensure_booking_window_capacities( 
+    ensure_booking_window_capacities(
         minimum_date,
         maximum_date
     )
 
-    available_days = get_available_booking_days(
-        minimum_date,
-        maximum_date
+    available_days = (
+        get_available_booking_days(
+            minimum_date,
+            maximum_date
+        )
     )
 
     if request.method == "GET":
-        submission_token = request.args.get(
-            "token",
+        submission_token = session.get(
+            "reservation_submission_token",
             ""
-        ).strip()
+        )
 
         if not submission_token:
-            submission_token = secrets.token_urlsafe(32)
-
-            return redirect(
-                url_for(
-                    "reserve",
-                    token=submission_token
-                )
+            submission_token = (
+                secrets.token_urlsafe(32)
             )
+
+            session[
+                "reservation_submission_token"
+            ] = submission_token
+
     else:
         submission_token = request.form.get(
             "submission_token",
             ""
         ).strip()
-
 
     existing_order = None
 
@@ -814,92 +816,193 @@ def reserve():
             )
         ).scalar_one_or_none()
 
-
-    if request.method == "POST" and existing_order is not None:
-        if existing_order.status == "AWAITING_PAYMENT":
+    if (
+        request.method == "POST"
+        and existing_order is not None
+    ):
+        if (
+            existing_order.status
+            == "AWAITING_PAYMENT"
+        ):
             return redirect(
                 url_for(
                     "payment",
-                    order_code=existing_order.order_code
+                    order_code=(
+                        existing_order.order_code
+                    )
                 )
             )
 
         return redirect(
             url_for(
                 "confirmation",
-                order_code=existing_order.order_code
+                order_code=(
+                    existing_order.order_code
+                )
             )
         )
 
     if request.method == "POST":
-        customer_name = request.form.get("customer_name", "").strip()
-        phone = request.form.get("phone", "").strip()
-        delivery_date = request.form.get("delivery_date", "").strip()
-        walnut_quantity = request.form.get("walnut_quantity", "0").strip()
-        mixed_quantity = request.form.get("mixed_quantity", "0").strip()
-        pistachio_quantity = request.form.get("pistachio_quantity", "0").strip()
+        session_token = session.get(
+            "reservation_submission_token",
+            ""
+        )
 
-        validated_data, error = validate_order_fields(
-            customer_name=customer_name,
-            phone=phone,
-            delivery_date=delivery_date,
-            walnut_quantity=walnut_quantity,
-            mixed_quantity=mixed_quantity,
-            pistachio_quantity=pistachio_quantity,
-            minimum_date=minimum_date,
-            maximum_date=maximum_date,
-            available_days=available_days,
+        if (
+            not submission_token
+            or not session_token
+            or not secrets.compare_digest(
+                submission_token,
+                session_token
+            )
+        ):
+            session[
+                "reservation_submission_token"
+            ] = secrets.token_urlsafe(32)
+
+            return redirect(
+                url_for("reserve")
+            )
+
+        customer_name = request.form.get(
+            "customer_name",
+            ""
+        ).strip()
+
+        phone = request.form.get(
+            "phone",
+            ""
+        ).strip()
+
+        delivery_date = request.form.get(
+            "delivery_date",
+            ""
+        ).strip()
+
+        walnut_quantity = request.form.get(
+            "walnut_quantity",
+            "0"
+        ).strip()
+
+        mixed_quantity = request.form.get(
+            "mixed_quantity",
+            "0"
+        ).strip()
+
+        pistachio_quantity = request.form.get(
+            "pistachio_quantity",
+            "0"
+        ).strip()
+
+        validated_data, error = (
+            validate_order_fields(
+                customer_name=customer_name,
+                phone=phone,
+                delivery_date=delivery_date,
+                walnut_quantity=(
+                    walnut_quantity
+                ),
+                mixed_quantity=mixed_quantity,
+                pistachio_quantity=(
+                    pistachio_quantity
+                ),
+                minimum_date=minimum_date,
+                maximum_date=maximum_date,
+                available_days=available_days
+            )
         )
 
         if error:
             return render_template(
                 "reserve.html",
-                title=_l("Reserve Baklava"),
+                title=_("Reserve Baklava"),
                 error=error,
                 customer_name=customer_name,
                 phone=phone,
                 delivery_date=delivery_date,
-                walnut_quantity=walnut_quantity,
+                walnut_quantity=(
+                    walnut_quantity
+                ),
                 mixed_quantity=mixed_quantity,
-                pistachio_quantity=pistachio_quantity,
+                pistachio_quantity=(
+                    pistachio_quantity
+                ),
                 catalogue=BAKLAVA_CATALOGUE,
                 available_days=available_days,
-                submission_token=submission_token,
+                submission_token=(
+                    submission_token
+                ),
+                existing_order=None,
                 meta_description=_(
-                    "Reserve handmade walnut, mixed, "
-                    "or pistachio baklava for an "
-                    "available production date in Braga."
+                    "Reserve handmade walnut, "
+                    "mixed, or pistachio "
+                    "baklava for an available "
+                    "production date in Braga."
                 ),
                 social_title=_(
                     "Reserve Handmade Baklava "
                     "| Linda Baklava"
-                ),
+                )
             )
 
-        customer_name = validated_data["customer_name"]
-        phone = validated_data["phone"]
-        delivery_date_value = validated_data["delivery_date_value"]
-        walnut_quantity_number = validated_data["walnut_quantity_number"]
-        mixed_quantity_number = validated_data["mixed_quantity_number"]
-        pistachio_quantity_number = validated_data["pistachio_quantity_number"]
-        quantity_number = validated_data["quantity_number"]
+        customer_name = validated_data[
+            "customer_name"
+        ]
 
-        amount_cents = calculate_order_price_cents(
-            walnut_quantity_number,
-            mixed_quantity_number,
-            pistachio_quantity_number
+        phone = validated_data["phone"]
+
+        delivery_date_value = (
+            validated_data[
+                "delivery_date_value"
+            ]
         )
+
+        walnut_quantity_number = (
+            validated_data[
+                "walnut_quantity_number"
+            ]
+        )
+
+        mixed_quantity_number = (
+            validated_data[
+                "mixed_quantity_number"
+            ]
+        )
+
+        pistachio_quantity_number = (
+            validated_data[
+                "pistachio_quantity_number"
+            ]
+        )
+
+        quantity_number = validated_data[
+            "quantity_number"
+        ]
+
+        amount_cents = (
+            calculate_order_price_cents(
+                walnut_quantity_number,
+                mixed_quantity_number,
+                pistachio_quantity_number
+            )
+        )
+
         order_code = generate_order_code()
 
-        # Commit successful order to the database order table
         new_order = Order(
             order_code=order_code,
             submission_token=submission_token,
             customer_name=customer_name,
             phone=phone,
-            walnut_quantity=walnut_quantity_number,
-            mixed_quantity=mixed_quantity_number,
-            pistachio_quantity=pistachio_quantity_number,
+            walnut_quantity=(
+                walnut_quantity_number
+            ),
+            mixed_quantity=(
+                mixed_quantity_number
+            ),
+            pistachio_quantity=(
+                pistachio_quantity_number
+            ),
             quantity=quantity_number,
             amount_cents=amount_cents,
             delivery_date=delivery_date_value
@@ -908,7 +1011,6 @@ def reserve():
         db.session.add(new_order)
         db.session.commit()
 
-        # Success: If all validations pass, redirect to the payment page
         return redirect(
             url_for(
                 "payment",
@@ -916,10 +1018,9 @@ def reserve():
             )
         )
 
-    # Request method is GET: render the empty reservation form
     return render_template(
         "reserve.html",
-        title=_l("Reserve Baklava"),
+        title=_("Reserve Baklava"),
         available_days=available_days,
         submission_token=submission_token,
         existing_order=existing_order,
@@ -935,8 +1036,20 @@ def reserve():
         social_title=_(
             "Reserve Handmade Baklava "
             "| Linda Baklava"
-        ),
+        )
     )
+
+
+@app.route("/reserve/new")
+def new_reservation():
+    session[
+        "reservation_submission_token"
+    ] = secrets.token_urlsafe(32)
+
+    return redirect(
+        url_for("reserve")
+    )
+
 
 
 @app.route(
