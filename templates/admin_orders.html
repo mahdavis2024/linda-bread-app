@@ -140,216 +140,219 @@
         {% endif %}
     {% endwith %}
 
-    <form
-        class="orders-filter-bar"
-        method="GET"
-        action="{{ url_for('admin_orders') }}"
-    >
 
-        <label for="search">
-            Search:
-        </label>
-
-        <input
-            type="search"
-            id="search"
-            name="search"
-            value="{{ search_text }}"
-            placeholder="Code, customer, or phone"
+    <div class="orders-filter-scroll">       
+        <form
+            class="orders-filter-bar"
+            method="GET"
+            action="{{ url_for('admin_orders') }}"
         >
 
-        <label for="status">
-            Status:
-        </label>
+            <label for="search">
+                Search:
+            </label>
 
-        <select
-            id="status"
-            name="status"
-        >
-            <option
-                value=""
-                {% if not status_filter %}
-                    selected
-                {% endif %}
+            <input
+                type="search"
+                id="search"
+                name="search"
+                value="{{ search_text }}"
+                placeholder="Code, customer, or phone"
             >
-                All statuses
-            </option>
 
-            <option
-                value="AWAITING_PAYMENT"
-                {% if status_filter == "AWAITING_PAYMENT" %}
-                    selected
-                {% endif %}
+            <label for="status">
+                Status:
+            </label>
+
+            <select
+                id="status"
+                name="status"
             >
-                Awaiting Payment
-            </option>
+                <option
+                    value=""
+                    {% if not status_filter %}
+                        selected
+                    {% endif %}
+                >
+                    All statuses
+                </option>
 
-            <option
-                value="PENDING_VERIFICATION"
-                {% if status_filter == "PENDING_VERIFICATION" %}
-                    selected
-                {% endif %}
+                <option
+                    value="AWAITING_PAYMENT"
+                    {% if status_filter == "AWAITING_PAYMENT" %}
+                        selected
+                    {% endif %}
+                >
+                    Awaiting Payment
+                </option>
+
+                <option
+                    value="PENDING_VERIFICATION"
+                    {% if status_filter == "PENDING_VERIFICATION" %}
+                        selected
+                    {% endif %}
+                >
+                    Pending Verification
+                </option>
+
+                <option
+                    value="APPROVED"
+                    {% if status_filter == "APPROVED" %}
+                        selected
+                    {% endif %}
+                >
+                    Approved
+                </option>
+
+                <option
+                    value="REJECTED"
+                    {% if status_filter == "REJECTED" %}
+                        selected
+                    {% endif %}
+                >
+                    Rejected
+                </option>
+            </select>
+
+            <label for="delivery_date">
+                Delivery Date:
+            </label>
+
+            <input
+                type="date"
+                id="delivery_date"
+                name="delivery_date"
+                value="{{ delivery_date_filter }}"
             >
-                Pending Verification
-            </option>
 
-            <option
-                value="APPROVED"
-                {% if status_filter == "APPROVED" %}
-                    selected
-                {% endif %}
+            <label for="proof">
+                Payment Proof:
+            </label>
+
+            <select
+                id="proof"
+                name="proof"
             >
-                Approved
-            </option>
+                <option
+                    value=""
+                    {% if not proof_filter %}
+                        selected
+                    {% endif %}
+                >
+                    All proof types
+                </option>
 
-            <option
-                value="REJECTED"
-                {% if status_filter == "REJECTED" %}
-                    selected
-                {% endif %}
+                <option
+                    value="screenshot"
+                    {% if proof_filter == "screenshot" %}
+                        selected
+                    {% endif %}
+                >
+                    Screenshot uploaded
+                </option>
+
+                <option
+                    value="reported_elsewhere"
+                    {% if proof_filter == "reported_elsewhere" %}
+                        selected
+                    {% endif %}
+                >
+                    Reported elsewhere
+                </option>
+
+                <option
+                    value="not_reported"
+                    {% if proof_filter == "not_reported" %}
+                        selected
+                    {% endif %}
+                >
+                    No payment reported
+                </option>
+            </select>
+
+            <label for="rejection_reason">
+                Rejection Reason:
+            </label>
+
+            <select
+                id="rejection_reason"
+                name="rejection_reason"
             >
-                Rejected
-            </option>
-        </select>
+                <option
+                    value=""
+                    {% if not rejection_reason_filter %}
+                        selected
+                    {% endif %}
+                >
+                    All reasons
+                </option>
 
-        <label for="delivery_date">
-            Delivery Date:
-        </label>
+                <option
+                    value="Payment not received"
+                    {% if rejection_reason_filter == "Payment not received" %}
+                        selected
+                    {% endif %}
+                >
+                    Payment not received
+                </option>
 
-        <input
-            type="date"
-            id="delivery_date"
-            name="delivery_date"
-            value="{{ delivery_date_filter }}"
-        >
+                <option
+                    value="Invalid payment proof"
+                    {% if rejection_reason_filter == "Invalid payment proof" %}
+                        selected
+                    {% endif %}
+                >
+                    Invalid payment proof
+                </option>
 
-        <label for="proof">
-            Payment Proof:
-        </label>
+                <option
+                    value="Customer cancelled"
+                    {% if rejection_reason_filter == "Customer cancelled" %}
+                        selected
+                    {% endif %}
+                >
+                    Customer cancelled
+                </option>
 
-        <select
-            id="proof"
-            name="proof"
-        >
-            <option
-                value=""
-                {% if not proof_filter %}
-                    selected
-                {% endif %}
-            >
-                All proof types
-            </option>
+                <option
+                    value="Duplicate order"
+                    {% if rejection_reason_filter == "Duplicate order" %}
+                        selected
+                    {% endif %}
+                >
+                    Duplicate order
+                </option>
 
-            <option
-                value="screenshot"
-                {% if proof_filter == "screenshot" %}
-                    selected
-                {% endif %}
-            >
-                Screenshot uploaded
-            </option>
+                <option
+                    value="Production unavailable"
+                    {% if rejection_reason_filter == "Production unavailable" %}
+                        selected
+                    {% endif %}
+                >
+                    Production unavailable
+                </option>
 
-            <option
-                value="reported_elsewhere"
-                {% if proof_filter == "reported_elsewhere" %}
-                    selected
-                {% endif %}
-            >
-                Reported elsewhere
-            </option>
+                <option
+                    value="Other"
+                    {% if rejection_reason_filter == "Other" %}
+                        selected
+                    {% endif %}
+                >
+                    Other
+                </option>
+            </select>
 
-            <option
-                value="not_reported"
-                {% if proof_filter == "not_reported" %}
-                    selected
-                {% endif %}
-            >
-                No payment reported
-            </option>
-        </select>
+            <div class="filter-actions">
+                <button type="submit">
+                    Apply
+                </button>
 
-        <label for="rejection_reason">
-            Rejection Reason:
-        </label>
-
-        <select
-            id="rejection_reason"
-            name="rejection_reason"
-        >
-            <option
-                value=""
-                {% if not rejection_reason_filter %}
-                    selected
-                {% endif %}
-            >
-                All reasons
-            </option>
-
-            <option
-                value="Payment not received"
-                {% if rejection_reason_filter == "Payment not received" %}
-                    selected
-                {% endif %}
-            >
-                Payment not received
-            </option>
-
-            <option
-                value="Invalid payment proof"
-                {% if rejection_reason_filter == "Invalid payment proof" %}
-                    selected
-                {% endif %}
-            >
-                Invalid payment proof
-            </option>
-
-            <option
-                value="Customer cancelled"
-                {% if rejection_reason_filter == "Customer cancelled" %}
-                    selected
-                {% endif %}
-            >
-                Customer cancelled
-            </option>
-
-            <option
-                value="Duplicate order"
-                {% if rejection_reason_filter == "Duplicate order" %}
-                    selected
-                {% endif %}
-            >
-                Duplicate order
-            </option>
-
-            <option
-                value="Production unavailable"
-                {% if rejection_reason_filter == "Production unavailable" %}
-                    selected
-                {% endif %}
-            >
-                Production unavailable
-            </option>
-
-            <option
-                value="Other"
-                {% if rejection_reason_filter == "Other" %}
-                    selected
-                {% endif %}
-            >
-                Other
-            </option>
-        </select>
-
-        <div class="filter-actions">
-            <button type="submit">
-                Apply
-            </button>
-
-            <a href="{{ url_for('admin_orders') }}">
-                Reset
-            </a>
-        </div>
-    </form>
+                <a href="{{ url_for('admin_orders') }}">
+                    Reset
+                </a>
+            </div>
+        </form>
+    </div>
 
     {% if orders %}
 

@@ -334,15 +334,24 @@ select {
 
 /* Orders filter bar */
 
+.orders-filter-scroll {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-inline: contain;
+}
+
 .orders-filter-bar {
     display: flex;
     align-items: end;
     gap: 0.4rem;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    width: max-content;
+    min-width: 62rem;
     margin-bottom: 0.7rem;
     padding: 0.55rem 0.65rem;
-    border-radius: 0.7rem;
     border: 2px solid transparent;
+    border-radius: 0.7rem;
     background:
         linear-gradient(
             135deg,
@@ -357,9 +366,11 @@ select {
 }
 
 .orders-filter-bar label {
+    flex: 0 0 auto;
     color: var(--text-main);
     font-size: 0.78rem;
     font-weight: 650;
+    white-space: nowrap;
 }
 
 .orders-filter-bar input,
@@ -439,6 +450,11 @@ select {
     text-align: center;
 }
 
+.orders-filter-bar input,
+.orders-filter-bar select,
+.orders-filter-bar .filter-actions {
+    flex: 0 0 auto;
+}
 
 /* 7. Shared admin tables */
 .admin-table {
