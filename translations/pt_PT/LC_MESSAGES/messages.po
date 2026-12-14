@@ -712,24 +712,24 @@ msgid "Walnut Baklava:"
 msgstr "Baklava de noz:"
 
 #: templates/faq.html:159
-msgid "€6 each or €15 for 3 dishes"
-msgstr "€6 cada ou €15 por 3 embalagens"
+msgid "€7 each or €17 for 3 dishes"
+msgstr "€7 cada ou €17 por 3 embalagens"
 
 #: templates/faq.html:167
 msgid "Mixed Baklava:"
 msgstr "Baklava mista:"
 
 #: templates/faq.html:171
-msgid "€8 each or €21 for 3 dishes"
-msgstr "€8 cada ou €21 por 3 embalagens"
+msgid "€9 each or €25 for 3 dishes"
+msgstr "€9 cada ou €25 por 3 embalagens"
 
 #: templates/faq.html:179
 msgid "Pistachio Baklava:"
 msgstr "Baklava de pistácio:"
 
 #: templates/faq.html:183
-msgid "€11 each or €30 for 3 dishes"
-msgstr "€11 cada ou €30 por 3 embalagens"
+msgid "€12 each or €33 for 3 dishes"
+msgstr "€12 cada ou €33 por 3 embalagens"
 
 #: templates/faq.html:192
 msgid "The three-dish price is applied separately to each variety."

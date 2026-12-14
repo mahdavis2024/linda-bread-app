@@ -58,9 +58,9 @@ The price is calculated based on the ingredients and decided by pricing science.
 
 | Product | Approximate quantity | One dish | Three dishes |
 |---|---:|---:|---:|
-| Walnut Baklava | 190 ± 10 g | €6 | €15 |
-| Mixed Baklava | 190 ± 10 g | €8 | €21 |
-| Pistachio Baklava | 190 ± 10 g | €11 | €30 |
+| Walnut Baklava | 190 ± 10 g | €7 | €17 |
+| Mixed Baklava | 190 ± 10 g | €9 | €25 |
+| Pistachio Baklava | 190 ± 10 g | €12 | €33 |
 
 The three-dish price is applied separately to each baklava variety.
 
