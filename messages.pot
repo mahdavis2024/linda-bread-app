@@ -649,7 +649,7 @@ msgid "Walnut Baklava:"
 msgstr ""
 
 #: templates/faq.html:159
-msgid "€7 each or €17 for 3 dishes"
+msgid "€6 each or €15 for 3 dishes"
 msgstr ""
 
 #: templates/faq.html:167
@@ -657,7 +657,7 @@ msgid "Mixed Baklava:"
 msgstr ""
 
 #: templates/faq.html:171
-msgid "€9 each or €25 for 3 dishes"
+msgid "€8 each or €22 for 3 dishes"
 msgstr ""
 
 #: templates/faq.html:179
@@ -665,7 +665,7 @@ msgid "Pistachio Baklava:"
 msgstr ""
 
 #: templates/faq.html:183
-msgid "€12 each or €33 for 3 dishes"
+msgid "€11 each or €30 for 3 dishes"
 msgstr ""
 
 #: templates/faq.html:192
