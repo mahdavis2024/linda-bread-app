@@ -1308,8 +1308,8 @@ select:invalid:focus {
     font-weight: 750;
 }
 
-.bake-plan-summary-grid .bake-plan-total-card {
-    background: rgba(243, 223, 158, 0.3);
+.bake-plan-summary-grid > p:first-child {
+    background: rgba(250, 218, 218, 0.3);
 }
 
 /* Today's approved orders */
@@ -1350,6 +1350,7 @@ select:invalid:focus {
 .bake-plan-order-table th:first-child,
 .bake-plan-order-table td:first-child {
     text-align: left;
+
 }
 
 /* Totals */
