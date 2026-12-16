@@ -15,7 +15,7 @@ Customers can reserve handmade baklava by selecting:
 
 The application calculates each product subtotal, applies the three-dish pricing rules, checks shared daily production capacity, and calculates the complete order total.
 
-Customers can then review the order, continue to payment, upload a payment screenshot, and check the order status using the generated order code.
+Customers can then review the order, continue to payment, upload a payment screenshot or a PDF payment proof, and check the order status using the generated order code.
 
 ## Main Features
 
@@ -28,7 +28,7 @@ Customers can then review the order, continue to payment, upload a payment scree
 - Production-date availability
 - Order editing before payment is reported
 - MB WAY payment instructions
-- Payment-screenshot upload
+- Payment-proof upload
 - Order confirmation
 - Order-status lookup
 - About and FAQ pages
@@ -90,7 +90,7 @@ Shared capacity validation
         ↓
 Payment instructions
         ↓
-Payment screenshot upload
+Payment proof upload
         ↓
 Pending verification
         ↓

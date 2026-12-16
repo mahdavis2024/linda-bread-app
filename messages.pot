@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-10 21:30+0000\n"
+"POT-Creation-Date: 2026-12-16 16:34+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,181 +17,181 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: app.py:59
+#: app.py:60
 msgid "Mon"
 msgstr ""
 
-#: app.py:60
+#: app.py:61
 msgid "Tue"
 msgstr ""
 
-#: app.py:61
+#: app.py:62
 msgid "Wed"
 msgstr ""
 
-#: app.py:62
+#: app.py:63
 msgid "Thu"
 msgstr ""
 
-#: app.py:63
+#: app.py:64
 msgid "Fri"
 msgstr ""
 
-#: app.py:64
+#: app.py:65
 msgid "Sat"
 msgstr ""
 
-#: app.py:65
+#: app.py:66
 msgid "Sun"
 msgstr ""
 
-#: app.py:145 templates/faq.html:59 templates/faq.html:92
+#: app.py:146 templates/faq.html:59 templates/faq.html:92
 msgid "Walnut Baklava"
 msgstr ""
 
-#: app.py:151
+#: app.py:152
 msgid "Mixed Baklava"
 msgstr ""
 
-#: app.py:157 templates/faq.html:70 templates/faq.html:114
+#: app.py:158 templates/faq.html:70 templates/faq.html:114
 msgid "Pistachio Baklava"
 msgstr ""
 
-#: app.py:646 app.py:648
+#: app.py:647 app.py:649
 msgid "Page Not Found"
 msgstr ""
 
-#: app.py:650
+#: app.py:651
 msgid "The page you requested could not be found."
 msgstr ""
 
-#: app.py:654
+#: app.py:655
 msgid "Check the address or return to the home page."
 msgstr ""
 
-#: app.py:658 app.py:685 app.py:718 app.py:760 app.py:1387
+#: app.py:659 app.py:686 app.py:719 app.py:761 app.py:1454
 msgid ""
 "Fresh handmade Turkish baklava in Braga, with walnut, mixed, and "
 "pistachio varieties."
 msgstr ""
 
-#: app.py:663 app.py:690 app.py:723 app.py:765 app.py:1392
+#: app.py:664 app.py:691 app.py:724 app.py:766 app.py:1459
 msgid "Linda Baklava | Handmade Turkish Baklava in Braga"
 msgstr ""
 
-#: app.py:673 app.py:675
+#: app.py:674 app.py:676
 msgid "File Too Large"
 msgstr ""
 
-#: app.py:677
-msgid "The payment screenshot is larger than the allowed 8 MB limit."
+#: app.py:678
+msgid "The payment proof is larger than the allowed 8 MB limit."
 msgstr ""
 
-#: app.py:681
-msgid "Choose a smaller image and try uploading it again."
+#: app.py:682
+msgid "Choose a smaller file and try uploading it again."
 msgstr ""
 
-#: app.py:707 app.py:709
+#: app.py:708 app.py:710
 msgid "Something Went Wrong"
 msgstr ""
 
-#: app.py:711
+#: app.py:712
 msgid "We could not complete your request because of an unexpected error."
 msgstr ""
 
-#: app.py:715
+#: app.py:716
 msgid "Please wait a moment and try again."
 msgstr ""
 
-#: app.py:918 app.py:1023 templates/about.html:259 templates/faq.html:591
+#: app.py:919 app.py:1024 templates/about.html:259 templates/faq.html:590
 #: templates/reserve.html:5
 msgid "Reserve Baklava"
 msgstr ""
 
-#: app.py:937 app.py:1032
+#: app.py:938 app.py:1033
 msgid ""
 "Reserve handmade walnut, mixed, or pistachio baklava for an available "
 "production date in Braga."
 msgstr ""
 
-#: app.py:943 app.py:1037
+#: app.py:944 app.py:1038
 msgid "Reserve Handmade Baklava | Linda Baklava"
 msgstr ""
 
-#: app.py:1067 app.py:1198 app.py:1325 app.py:1889 app.py:1913
+#: app.py:1072 app.py:1265 app.py:1392 app.py:1993
 msgid "Order not found."
 msgstr ""
 
-#: app.py:1073
+#: app.py:1078
 msgid "Payment settings are not configured."
 msgstr ""
 
-#: app.py:1096 app.py:1127 app.py:1181
+#: app.py:1101 app.py:1136 app.py:1182 app.py:1249
 msgid "Complete Payment"
 msgstr ""
 
-#: app.py:1102
-msgid "Please select a payment screenshot."
+#: app.py:1107
+msgid "Please select a payment screenshot or PDF proof."
 msgstr ""
 
-#: app.py:1133
-msgid "The selected file is not a valid image."
+#: app.py:1142
+msgid "The selected file is not a valid PDF payment proof."
 msgstr ""
 
-#: app.py:1202
+#: app.py:1188
+msgid "The selected file is not a valid image or PDF."
+msgstr ""
+
+#: app.py:1269
 msgid "This order can no longer be edited."
 msgstr ""
 
-#: app.py:1256 app.py:1303 templates/edit_order.html:5
+#: app.py:1323 app.py:1370 templates/edit_order.html:5
 msgid "Edit Order"
 msgstr ""
 
-#: app.py:1333
+#: app.py:1400
 msgid "Reservation Received"
 msgstr ""
 
-#: app.py:1356
+#: app.py:1423
 msgid "Please enter your order code."
 msgstr ""
 
-#: app.py:1368
+#: app.py:1435
 msgid "No order was found with that code. Please check the code and try again."
 msgstr ""
 
-#: app.py:1381
+#: app.py:1448
 msgid "Order Status"
 msgstr ""
 
-#: app.py:1402 templates/about.html:10
+#: app.py:1469 templates/about.html:10
 msgid "About Linda Baklava"
 msgstr ""
 
-#: app.py:1404
+#: app.py:1471
 msgid ""
 "Discover Linda Baklava, part of Linda Bread's project to share "
 "distinctive baking traditions and flavours from around the world."
 msgstr ""
 
-#: app.py:1411
+#: app.py:1478
 msgid "About Linda Baklava | Linda Bread"
 msgstr ""
 
-#: app.py:1422 templates/faq.html:10
+#: app.py:1489 templates/faq.html:10
 msgid "Frequently Asked Questions"
 msgstr ""
 
-#: app.py:1425
+#: app.py:1492
 msgid ""
 "Find information about Linda Baklava products, prices, ingredients, "
 "allergens, ordering, payment, and storage."
 msgstr ""
 
-#: app.py:1431
+#: app.py:1498
 msgid "Linda Baklava Questions, Products, and Ordering"
-msgstr ""
-
-#: app.py:1892
-msgid "Payment screenshot not found."
 msgstr ""
 
 #: validation.py:32
@@ -421,7 +421,7 @@ msgstr ""
 
 #: templates/confirmation.html:22
 msgid ""
-"Your payment screenshot has been received. Your order is now pending "
+"Your payment proof has been received. Your order is now pending "
 "verification."
 msgstr ""
 
@@ -778,83 +778,83 @@ msgid ""
 msgstr ""
 
 #: templates/faq.html:420
-msgid "Why do I upload a payment screenshot?"
+msgid "Why do I upload payment proof?"
 msgstr ""
 
-#: templates/faq.html:429
+#: templates/faq.html:428
 msgid ""
-"The screenshot helps match the payment to the correct reservation and "
-"allows the payment to be verified."
+"An uploaded screenshot or PDF proof helps match the payment to the "
+"correct reservation and allows the payment to be verified."
 msgstr ""
 
-#: templates/faq.html:442
+#: templates/faq.html:441
 msgid "Can I edit my order?"
 msgstr ""
 
-#: templates/faq.html:447
+#: templates/faq.html:446
 msgid ""
 "An order can be edited while it is awaiting payment. After payment is "
 "reported, the order can no longer be edited through the customer page."
 msgstr ""
 
-#: templates/faq.html:460
+#: templates/faq.html:459
 msgid "How can I check my order?"
 msgstr ""
 
-#: templates/faq.html:465
+#: templates/faq.html:464
 msgid ""
 "Open Check Order Status and enter the seven-character order code received"
 " when the reservation was created."
 msgstr ""
 
-#: templates/faq.html:479
+#: templates/faq.html:478
 msgid "What does payment awaiting verification mean?"
 msgstr ""
 
-#: templates/faq.html:488
+#: templates/faq.html:487
 msgid ""
 "The payment has been reported and is waiting to be checked. The order "
 "status will change after verification."
 msgstr ""
 
-#: templates/faq.html:501
+#: templates/faq.html:500
 msgid "Do you accept custom orders?"
 msgstr ""
 
-#: templates/faq.html:506
+#: templates/faq.html:505
 msgid ""
 "Custom orders may be possible depending on production capacity and "
 "ingredient availability. Contact Linda Baklava through WhatsApp to ask "
 "before ordering."
 msgstr ""
 
-#: templates/faq.html:521
+#: templates/faq.html:520
 msgid "Storage and Preparation"
 msgstr ""
 
-#: templates/faq.html:526
+#: templates/faq.html:525
 msgid "Where is the baklava made?"
 msgstr ""
 
-#: templates/faq.html:531
+#: templates/faq.html:530
 msgid "All current products are prepared in Braga, Portugal."
 msgstr ""
 
-#: templates/faq.html:543
+#: templates/faq.html:542
 msgid "Is the baklava made in large industrial batches?"
 msgstr ""
 
-#: templates/faq.html:552
+#: templates/faq.html:551
 msgid ""
 "No. The baklava is handmade in small batches according to current "
 "reservations and production capacity."
 msgstr ""
 
-#: templates/faq.html:566
+#: templates/faq.html:565
 msgid "How should I store the baklava?"
 msgstr ""
 
-#: templates/faq.html:574
+#: templates/faq.html:573
 msgid ""
 "Keep the dish closed in a cool, dry place. For the best texture and "
 "flavour, enjoy the baklava within a few days."
@@ -925,52 +925,52 @@ msgid "Edit This Order"
 msgstr ""
 
 #: templates/order_status.html:179
-msgid "Your payment screenshot was received and is awaiting verification."
+msgid "Your payment proof was received and is awaiting verification."
 msgstr ""
 
-#: templates/order_status.html:190
+#: templates/order_status.html:189
 msgid ""
-"Your payment was reported without a screenshot and is awaiting "
+"Your payment was reported without an uploaded proof and is awaiting "
 "verification."
 msgstr ""
 
-#: templates/order_status.html:202
+#: templates/order_status.html:201
 msgid "Your order has been approved."
 msgstr ""
 
-#: templates/order_status.html:211
+#: templates/order_status.html:210
 msgid "Your order was not approved."
 msgstr ""
 
-#: templates/order_status.html:220
+#: templates/order_status.html:219
 msgid "Payment not received"
 msgstr ""
 
-#: templates/order_status.html:222
+#: templates/order_status.html:221
 msgid "Invalid payment proof"
 msgstr ""
 
-#: templates/order_status.html:224
+#: templates/order_status.html:223
 msgid "Customer cancelled"
 msgstr ""
 
-#: templates/order_status.html:226
+#: templates/order_status.html:225
 msgid "Duplicate order"
 msgstr ""
 
-#: templates/order_status.html:228
+#: templates/order_status.html:227
 msgid "Production unavailable"
 msgstr ""
 
-#: templates/order_status.html:230
+#: templates/order_status.html:229
 msgid "Other"
 msgstr ""
 
-#: templates/order_status.html:235
+#: templates/order_status.html:234
 msgid "Reason:"
 msgstr ""
 
-#: templates/order_status.html:249
+#: templates/order_status.html:248
 msgid "Please contact us if you need more information."
 msgstr ""
 
@@ -1067,36 +1067,46 @@ msgid "Include %(code)s in the payment description."
 msgstr ""
 
 #: templates/payment.html:255
-msgid "Take a screenshot of the completed payment."
+msgid "Take a screenshot or download a PDF proof of the completed payment."
 msgstr ""
 
 #: templates/payment.html:264
-msgid "Return here to upload the screenshot."
+msgid "Return here to upload the payment proof."
 msgstr ""
 
 #: templates/payment.html:303
-msgid "Upload Payment Screenshot"
+msgid "Upload Payment Proof"
 msgstr ""
 
-#: templates/payment.html:331
-msgid "Payment screenshot:"
+#: templates/payment.html:308
+msgid ""
+"You may upload either a screenshot of the completed payment or a PDF "
+"payment proof downloaded from your banking application."
 msgstr ""
 
-#: templates/payment.html:344
+#: templates/payment.html:342
+msgid "Payment proof:"
+msgstr ""
+
+#: templates/payment.html:362
+msgid "Accepted formats: JPG, PNG, WebP, or PDF."
+msgstr ""
+
+#: templates/payment.html:370
 msgid "Maximum file size: 8 MB."
 msgstr ""
 
-#: templates/payment.html:349
+#: templates/payment.html:375
 msgid ""
-"If you have a problem uploading the screenshot, contact us through "
+"If you have a problem uploading the payment proof, contact us through "
 "WhatsApp."
 msgstr ""
 
-#: templates/payment.html:358
+#: templates/payment.html:384
 msgid "Submit Payment Proof"
 msgstr ""
 
-#: templates/payment.html:375
+#: templates/payment.html:401
 msgid "Copy failed. Please select and copy the value manually."
 msgstr ""
 

@@ -253,8 +253,8 @@
         <li>
             {{
                 _(
-                    "Take a screenshot of the "
-                    "completed payment."
+                    "Take a screenshot or download "
+                    "a PDF proof of the completed payment."
                 )
             }}
         </li>
@@ -263,7 +263,7 @@
             {{
                 _(
                     "Return here to upload "
-                    "the screenshot."
+                    "the payment proof."
                 )
             }}
         </li>
@@ -300,8 +300,19 @@
 
 
     <h2>
-        {{ _("Upload Payment Screenshot") }}
+        {{ _("Upload Payment Proof") }}
     </h2>
+
+    <p>
+        {{
+            _(
+                "You may upload either a screenshot "
+                "of the completed payment or a PDF "
+                "payment proof downloaded from your "
+                "banking application."
+            )
+        }}
+    </p>
 
     {% if error %}
         <p
@@ -327,17 +338,32 @@
         >
 
         <p>
-            <label for="payment_screenshot">
-                {{ _("Payment screenshot:") }}
+            <label for="payment_proof">
+                {{ _("Payment proof:") }}
             </label>
 
             <input
                 type="file"
-                id="payment_screenshot"
-                name="payment_screenshot"
-                accept="image/jpeg,image/png,image/webp"
+                id="payment_proof"
+                name="payment_proof"
+                accept="
+                    image/jpeg,
+                    image/png,
+                    image/webp,
+                    application/pdf,
+                    .pdf
+                "
                 required
             >
+        </p>
+
+        <p>
+            {{
+                _(
+                    "Accepted formats: JPG, PNG, "
+                    "WebP, or PDF."
+                )
+            }}
         </p>
 
         <p>
@@ -348,7 +374,7 @@
             {{
                 _(
                     "If you have a problem uploading "
-                    "the screenshot, contact us "
+                    "the payment proof, contact us "
                     "through WhatsApp."
                 )
             }}

@@ -243,12 +243,12 @@
                 </option>
 
                 <option
-                    value="screenshot"
-                    {% if proof_filter == "screenshot" %}
+                    value="uploaded"
+                    {% if proof_filter == "uploaded" %}
                         selected
                     {% endif %}
                 >
-                    Screenshot uploaded
+                    Proof uploaded
                 </option>
 
                 <option
@@ -642,13 +642,29 @@
                                     order_code=order.order_code
                                 ) }}"
                                 target="_blank"
+                                rel="noopener noreferrer"
                             >
-                                View Screenshot
+                                View Payment Proof
                             </a>
-                        {% elif order.status == "PENDING_VERIFICATION" %}
-                            Reported elsewhere
+
+                            {% if
+                                order.screenshot_path
+                                .lower()
+                                .endswith(".pdf")
+                            %}
+                                <small>PDF uploaded</small>
+                            {% else %}
+                                <small>Image uploaded</small>
+                            {% endif %}
+
+                        {% elif order.status in [
+                            "PENDING_VERIFICATION",
+                            "APPROVED"
+                        ] %}
+                            Payment reported elsewhere
+
                         {% else %}
-                            Not uploaded
+                            No payment proof
                         {% endif %}
                     </td>
                     <td class="order-action-cell">

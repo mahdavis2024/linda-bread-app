@@ -16,9 +16,10 @@ from flask import (
     redirect, 
     render_template, 
     request, 
-    send_from_directory,
+    send_file,
     url_for,
-    session
+    session,
+    abort
 )
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import or_
@@ -674,11 +675,11 @@ def handle_file_too_large(error):
         error_code="413",
         error_heading=_("File Too Large"),
         error_message=_(
-            "The payment screenshot is larger "
+            "The payment proof is larger "
             "than the allowed 8 MB limit."
         ),
         error_guidance=_(
-            "Choose a smaller image and try "
+            "Choose a smaller file and try "
             "uploading it again."
         ),
         meta_description=_(
@@ -1056,6 +1057,10 @@ def new_reservation():
     "/payment/<order_code>",
     methods=["GET", "POST"]
 )
+@app.route(
+    "/payment/<order_code>",
+    methods=["GET", "POST"]
+)
 def payment(order_code):
     order = db.session.execute(
         db.select(Order).filter_by(
@@ -1083,13 +1088,13 @@ def payment(order_code):
     )
 
     if request.method == "POST":
-        screenshot = request.files.get(
-            "payment_screenshot"
+        payment_proof = request.files.get(
+            "payment_proof"
         )
 
         if (
-            screenshot is None
-            or not screenshot.filename
+            payment_proof is None
+            or not payment_proof.filename
         ):
             return render_template(
                 "payment.html",
@@ -1099,68 +1104,131 @@ def payment(order_code):
                 amount=amount_text,
                 order_lines=order_lines,
                 error=_(
-                    "Please select a payment screenshot."
+                    "Please select a payment "
+                    "screenshot or PDF proof."
                 )
             )
 
-        try:
-            image = Image.open(
-                screenshot.stream
+        original_filename = (
+            payment_proof.filename.strip()
+        )
+
+        filename_lower = (
+            original_filename.lower()
+        )
+
+        old_proof_filename = (
+            order.screenshot_path
+        )
+
+        if filename_lower.endswith(".pdf"):
+            payment_proof.stream.seek(0)
+
+            pdf_signature = (
+                payment_proof.stream.read(5)
             )
 
-            image.verify()
+            payment_proof.stream.seek(0)
 
-            screenshot.stream.seek(0)
+            if pdf_signature != b"%PDF-":
+                return render_template(
+                    "payment.html",
+                    title=_("Complete Payment"),
+                    order=order,
+                    settings=settings,
+                    amount=amount_text,
+                    order_lines=order_lines,
+                    error=_(
+                        "The selected file is not "
+                        "a valid PDF payment proof."
+                    )
+                )
 
-            image = Image.open(
-                screenshot.stream
+            proof_filename = (
+                f"{order.order_code}.pdf"
             )
 
-            image.load()
+            proof_path = (
+                UPLOAD_FOLDER
+                / proof_filename
+            )
 
-        except (
-            UnidentifiedImageError,
-            OSError
+            payment_proof.save(
+                proof_path
+            )
+
+        else:
+            try:
+                image = Image.open(
+                    payment_proof.stream
+                )
+
+                image.verify()
+
+                payment_proof.stream.seek(0)
+
+                image = Image.open(
+                    payment_proof.stream
+                )
+
+                image.load()
+
+            except (
+                UnidentifiedImageError,
+                OSError
+            ):
+                return render_template(
+                    "payment.html",
+                    title=_("Complete Payment"),
+                    order=order,
+                    settings=settings,
+                    amount=amount_text,
+                    order_lines=order_lines,
+                    error=_(
+                        "The selected file is not "
+                        "a valid image or PDF."
+                    )
+                )
+
+            image.thumbnail(
+                (1600, 1600)
+            )
+
+            if image.mode != "RGB":
+                image = image.convert(
+                    "RGB"
+                )
+
+            proof_filename = (
+                f"{order.order_code}.webp"
+            )
+
+            proof_path = (
+                UPLOAD_FOLDER
+                / proof_filename
+            )
+
+            image.save(
+                proof_path,
+                "WEBP",
+                quality=85
+            )
+
+        if (
+            old_proof_filename
+            and old_proof_filename
+            != proof_filename
         ):
-            return render_template(
-                "payment.html",
-                title=_("Complete Payment"),
-                order=order,
-                settings=settings,
-                amount=amount_text,
-                order_lines=order_lines,
-                error=_(
-                    "The selected file is not "
-                    "a valid image."
-                )
+            old_proof_path = (
+                UPLOAD_FOLDER
+                / old_proof_filename
             )
 
-        image.thumbnail(
-            (1600, 1600)
-        )
-
-        if image.mode != "RGB":
-            image = image.convert(
-                "RGB"
-            )
-
-        screenshot_filename = (
-            f"{order.order_code}.webp"
-        )
-
-        screenshot_path = (
-            UPLOAD_FOLDER
-            / screenshot_filename
-        )
-
-        image.save(
-            screenshot_path,
-            "WEBP",
-            quality=85
-        )
+            if old_proof_path.exists():
+                old_proof_path.unlink()
 
         order.screenshot_path = (
-            screenshot_filename
+            proof_filename
         )
 
         order.status = (
@@ -1184,7 +1252,6 @@ def payment(order_code):
         amount=amount_text,
         order_lines=order_lines
     )
-
 
 @app.route("/order/<order_code>/edit", methods=["GET", "POST"])
 def edit_order(order_code):
@@ -1519,7 +1586,7 @@ def admin_orders():
         status_filter = ""
 
     allowed_proof_filters = {
-        "screenshot",
+        "uploaded",
         "reported_elsewhere",
         "not_reported"
     }
@@ -1581,7 +1648,7 @@ def admin_orders():
             Order.delivery_date == delivery_date_value
         )
 
-    if proof_filter == "screenshot":
+    if proof_filter == "uploaded":
         orders_query = orders_query.where(
             Order.screenshot_path.is_not(None)
         )
@@ -1876,7 +1943,9 @@ def admin_settings():
     )
 
 
-@app.route("/admin/orders/<order_code>/payment-proof")
+@app.route(
+    "/admin/orders/<order_code>/payment-proof"
+)
 @login_required
 def admin_payment_proof(order_code):
     order = db.session.execute(
@@ -1885,15 +1954,26 @@ def admin_payment_proof(order_code):
         )
     ).scalar_one_or_none()
 
-    if order is None:
-        return _("Order not found."), 404
+    if (
+        order is None
+        or not order.screenshot_path
+    ):
+        abort(404)
 
-    if not order.screenshot_path:
-        return _("Payment screenshot not found."), 404
+    proof_path = (
+        UPLOAD_FOLDER
+        / order.screenshot_path
+    )
 
-    return send_from_directory(
-        UPLOAD_FOLDER,
-        order.screenshot_path
+    if not proof_path.is_file():
+        abort(404)
+
+    return send_file(
+        proof_path,
+        as_attachment=False,
+        download_name=(
+            order.screenshot_path
+        )
     )
 
 
@@ -1998,7 +2078,7 @@ def admin_order_action(order_code):
         if order.screenshot_path:
             flash(
                 "This action is unavailable because "
-                "a payment screenshot was uploaded."
+                "a payment proof was uploaded."
             )
 
             return redirect(
