@@ -46,9 +46,9 @@
 
         <div class="bake-plan-summary-grid">
             <p>
-                <strong>Approved orders</strong>
+                <strong>Total dishes</strong>
                 <span>
-                    {{ today_plan.order_count }}
+                    {{ today_plan.total_quantity }}
                 </span>
             </p>
 
@@ -74,9 +74,9 @@
             </p>
 
             <p>
-                <strong>Total dishes</strong>
+                <strong>Approved orders</strong>
                 <span>
-                    {{ today_plan.total_quantity }}
+                    {{ today_plan.order_count }}
                 </span>
             </p>
         </div>
@@ -167,44 +167,25 @@
 
                     <tfoot>
                         <tr>
-                            <th
-                                scope="row"
-                                colspan="2"
-                            >
-                                Today’s Total
+                            <th scope="row" colspan="3">
+                                Today's Total
                             </th>
 
                             <td>
-                                {{
-                                    today_plan[
-                                        "walnut_quantity"
-                                    ]
-                                }}
+                                {{ today_plan.walnut_quantity }}
                             </td>
 
                             <td>
-                                {{
-                                    today_plan[
-                                        "mixed_quantity"
-                                    ]
-                                }}
+                                {{ today_plan.mixed_quantity }}
                             </td>
 
                             <td>
-                                {{
-                                    today_plan[
-                                        "pistachio_quantity"
-                                    ]
-                                }}
+                                {{ today_plan.pistachio_quantity }}
                             </td>
 
                             <td>
                                 <strong>
-                                    {{
-                                        today_plan[
-                                            "total_quantity"
-                                        ]
-                                    }}
+                                    {{ today_plan.total_quantity }}
                                 </strong>
                             </td>
                         </tr>
@@ -230,33 +211,13 @@
             <table class="bake-plan-table">
                 <thead>
                     <tr>
-                        <th scope="col">
-                            Day
-                        </th>
-
-                        <th scope="col">
-                            Production Date
-                        </th>
-
-                        <th scope="col">
-                            Approved Orders
-                        </th>
-
-                        <th scope="col">
-                            Walnut
-                        </th>
-
-                        <th scope="col">
-                            Mixed
-                        </th>
-
-                        <th scope="col">
-                            Pistachio
-                        </th>
-
-                        <th scope="col">
-                            Total Dishes
-                        </th>
+                        <th scope="col">Day</th>
+                        <th scope="col">Production Date</th>
+                        <th scope="col">Total Dishes</th>
+                        <th scope="col">Walnut</th>
+                        <th scope="col">Mixed</th>
+                        <th scope="col">Pistachio</th>
+                        <th scope="col">Approved Orders</th>
                     </tr>
                 </thead>
 
@@ -271,9 +232,7 @@
                                 {{ day.weekday }}
 
                                 {% if day.is_today %}
-                                    <strong
-                                        class="bake-plan-today-label"
-                                    >
+                                    <strong class="bake-plan-today-label">
                                         Today
                                     </strong>
                                 {% endif %}
@@ -283,81 +242,36 @@
                                 {{ day.date_display }}
                             </td>
 
-                            <td>
-                                {{ day.order_count }}
-                            </td>
-
-                            <td>
-                                {{ day.walnut_quantity }}
-                            </td>
-
-                            <td>
-                                {{ day.mixed_quantity }}
-                            </td>
-
-                            <td>
-                                {{ day.pistachio_quantity }}
-                            </td>
-
-                            <td>
+                            <td class="bake-plan-total-cell">
                                 <strong>
                                     {{ day.total_quantity }}
                                 </strong>
                             </td>
+
+                            <td>{{ day.walnut_quantity }}</td>
+                            <td>{{ day.mixed_quantity }}</td>
+                            <td>{{ day.pistachio_quantity }}</td>
+                            <td>{{ day.order_count }}</td>
                         </tr>
                     {% endfor %}
                 </tbody>
 
                 <tfoot>
                     <tr>
-                        <th
-                            scope="row"
-                            colspan="2"
-                        >
+                        <th scope="row" colspan="2">
                             Period Total
                         </th>
 
-                        <td>
-                            {{
-                                period_totals[
-                                    "order_count"
-                                ]
-                            }}
-                        </td>
-
-                        <td>
-                            {{
-                                period_totals[
-                                    "walnut_quantity"
-                                ]
-                            }}
-                        </td>
-
-                        <td>
-                            {{
-                                period_totals[
-                                    "mixed_quantity"
-                                ]
-                            }}
-                        </td>
-
-                        <td>
-                            {{
-                                period_totals[
-                                    "pistachio_quantity"
-                                ]
-                            }}
-                        </td>
-
-                        <td>
+                        <td class="bake-plan-total-cell">
                             <strong>
-                                {{
-                                    period_totals[
-                                        "total_quantity"
-                                    ]
-                                }}
+                                {{ period_totals.total_quantity }}
                             </strong>
                         </td>
+
+                        <td>{{ period_totals.walnut_quantity }}</td>
+                        <td>{{ period_totals.mixed_quantity }}</td>
+                        <td>{{ period_totals.pistachio_quantity }}</td>
+                        <td>{{ period_totals.order_count }}</td>
                     </tr>
                 </tfoot>
             </table>
