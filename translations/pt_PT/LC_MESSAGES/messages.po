@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-16 16:34+0000\n"
+"POT-Creation-Date: 2026-12-17 12:43+0000\n"
 "PO-Revision-Date: 2026-12-06 17:35+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pt_PT\n"
@@ -576,10 +576,10 @@ msgstr "Dimensões aproximadas de uma embalagem de baklava"
 
 #: templates/edit_order.html:124 templates/reserve.html:161
 msgid ""
-"Each dish is approximately 11 cm in diameter and contains 190 ± 10 g of "
+"Each dish is approximately 11 cm in diameter and contains 170 ± 10 g of "
 "baklava."
 msgstr ""
-"Cada embalagem tem aproximadamente 11 cm de diâmetro e contém 190 ± 10 g "
+"Cada embalagem tem aproximadamente 11 cm de diâmetro e contém 170 ± 10 g "
 "de baklava."
 
 #: templates/edit_order.html:136 templates/reserve.html:173
@@ -692,8 +692,8 @@ msgid "What size is each dish?"
 msgstr "Qual é o tamanho de cada embalagem?"
 
 #: templates/faq.html:128
-msgid "Each dish contains approximately 190 ± 10 g of baklava."
-msgstr "Cada embalagem contém aproximadamente 190 ± 10 g de baklava."
+msgid "Each dish contains approximately 170 ± 10 g of baklava."
+msgstr "Cada embalagem contém aproximadamente 170 ± 10 g de baklava."
 
 #: templates/faq.html:137
 msgid ""
@@ -867,8 +867,8 @@ msgid ""
 "An uploaded screenshot or PDF proof helps match the payment to the "
 "correct reservation and allows the payment to be verified."
 msgstr ""
-"Uma captura de ecrã ou um comprovativo em PDF ajuda a associar o pagamento "
-"à reserva correta e permite verificar o pagamento."
+"Uma captura de ecrã ou um comprovativo em PDF ajuda a associar o "
+"pagamento à reserva correta e permite verificar o pagamento."
 
 #: templates/faq.html:441
 msgid "Can I edit my order?"
@@ -1025,15 +1025,17 @@ msgstr "Editar esta encomenda"
 
 #: templates/order_status.html:179
 msgid "Your payment proof was received and is awaiting verification."
-msgstr "O seu comprovativo de pagamento foi recebido e está a aguardar verificação."
+msgstr ""
+"O seu comprovativo de pagamento foi recebido e está a aguardar "
+"verificação."
 
 #: templates/order_status.html:189
 msgid ""
 "Your payment was reported without an uploaded proof and is awaiting "
 "verification."
 msgstr ""
-"O seu pagamento foi comunicado sem o carregamento de um comprovativo e está "
-"a aguardar verificação."
+"O seu pagamento foi comunicado sem o carregamento de um comprovativo e "
+"está a aguardar verificação."
 
 #: templates/order_status.html:201
 msgid "Your order has been approved."
@@ -1169,7 +1171,9 @@ msgstr "Inclua %(code)s na descrição do pagamento."
 
 #: templates/payment.html:255
 msgid "Take a screenshot or download a PDF proof of the completed payment."
-msgstr "Faça uma captura de ecrã ou descarregue um comprovativo em PDF do pagamento concluído."
+msgstr ""
+"Faça uma captura de ecrã ou descarregue um comprovativo em PDF do "
+"pagamento concluído."
 
 #: templates/payment.html:264
 msgid "Return here to upload the payment proof."
@@ -1184,8 +1188,8 @@ msgid ""
 "You may upload either a screenshot of the completed payment or a PDF "
 "payment proof downloaded from your banking application."
 msgstr ""
-"Pode carregar uma captura de ecrã do pagamento concluído ou um comprovativo "
-"de pagamento em PDF descarregado da sua aplicação bancária."
+"Pode carregar uma captura de ecrã do pagamento concluído ou um "
+"comprovativo de pagamento em PDF descarregado da sua aplicação bancária."
 
 #: templates/payment.html:342
 msgid "Payment proof:"
@@ -1204,8 +1208,8 @@ msgid ""
 "If you have a problem uploading the payment proof, contact us through "
 "WhatsApp."
 msgstr ""
-"Se tiver algum problema ao carregar o comprovativo de pagamento, contacte-nos "
-"através do WhatsApp."
+"Se tiver algum problema ao carregar o comprovativo de pagamento, "
+"contacte-nos através do WhatsApp."
 
 #: templates/payment.html:384
 msgid "Submit Payment Proof"

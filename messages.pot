@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-16 16:34+0000\n"
+"POT-Creation-Date: 2026-12-17 12:43+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -521,7 +521,7 @@ msgstr ""
 
 #: templates/edit_order.html:124 templates/reserve.html:161
 msgid ""
-"Each dish is approximately 11 cm in diameter and contains 190 ± 10 g of "
+"Each dish is approximately 11 cm in diameter and contains 170 ± 10 g of "
 "baklava."
 msgstr ""
 
@@ -631,7 +631,7 @@ msgid "What size is each dish?"
 msgstr ""
 
 #: templates/faq.html:128
-msgid "Each dish contains approximately 190 ± 10 g of baklava."
+msgid "Each dish contains approximately 170 ± 10 g of baklava."
 msgstr ""
 
 #: templates/faq.html:137
