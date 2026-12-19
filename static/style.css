@@ -954,27 +954,6 @@ select:invalid:focus {
     font-weight: 650;
 }
 
-@media (max-width: 25rem) {
-    .baklava-basket {
-        padding: 0.65rem 0.75rem;
-    }
-
-    .baklava-product {
-        gap: 0.5rem;
-    }
-
-    .baklava-product-order {
-        grid-template-columns:
-            auto
-            4rem;
-        gap: 0.3rem;
-    }
-
-    .baklava-product-order input[type="number"] {
-        width: 4rem;
-    }
-}
-
 
 
 /* Home page photography */
@@ -1209,6 +1188,148 @@ select:invalid:focus {
 
 
 
+/* Bake plan */
+
+/* Today's summary */
+
+.bake-plan-today-summary {
+    margin: 1rem 0;
+    padding: 0.7rem 0.85rem;
+    border: 2px solid var(--gold);
+    border-radius: 0.75rem;
+    background: rgba(255, 248, 220, 0.72);
+}
+
+.bake-plan-today-summary h2 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+}
+
+.bake-plan-summary-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(8.5rem, 1fr));
+    gap: 0.5rem;
+}
+
+.bake-plan-summary-grid p {
+    display: grid;
+    gap: 0.2rem;
+    margin: 0;
+    padding: 0.4rem 0.55rem;
+    border: 1px solid var(--gold);
+    border-radius: 0.55rem;
+    background: rgba(255, 255, 255, 0.68);
+    text-align: center;
+}
+
+.bake-plan-summary-grid span {
+    font-size: 1.35rem;
+    font-weight: 750;
+}
+
+.bake-plan-summary-grid > p:first-child {
+    background: rgba(250, 218, 218, 0.3);
+}
+
+/* Today's approved orders */
+
+.bake-plan-today-orders {
+    width: 100%;
+    min-width: 0;
+    margin: 0 0 1rem;
+    padding: 0;
+}
+
+.bake-plan-today-orders h2 {
+    margin-top: 0;
+}
+
+.bake-plan-today-orders .admin-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.bake-plan-order-table {
+    min-width: 44rem;
+}
+
+/* Shared table layout */
+
+.bake-plan-table,
+.bake-plan-order-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.bake-plan-table th,
+.bake-plan-table td,
+.bake-plan-order-table th,
+.bake-plan-order-table td {
+    padding: 0.28rem 0.45rem;
+    border: 1px solid var(--marble-shadow);
+    line-height: 1.2;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.bake-plan-table th:first-child,
+.bake-plan-table td:first-child,
+.bake-plan-order-table th:first-child,
+.bake-plan-order-table td:first-child {
+    text-align: left;
+
+}
+
+.bake-plan-order-table td:nth-child(2) {
+    white-space: nowrap;
+}
+
+/* Totals */
+
+.bake-plan-total-cell {
+    font-weight: 750;
+    background: rgba(243, 223, 158, 0.18);
+}
+
+.bake-plan-table tfoot {
+    background: rgba(255, 255, 255, 0.75);
+}
+
+.bake-plan-order-table tfoot {
+    background: rgba(243, 223, 158, 0.35);
+}
+
+/* Today highlighting */
+
+.bake-plan-today-row {
+    background: rgba(243, 223, 158, 0.52);
+    box-shadow: inset 0.3rem 0 0 var(--gold);
+}
+
+.bake-plan-today-label {
+    display: inline-block;
+    margin-left: 0.4rem;
+    padding: 0.15rem 0.4rem;
+    border-radius: 999px;
+    background-color: var(--gold);
+    color: white;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+}
+
+/* Empty state */
+
+.bake-plan-empty {
+    margin-bottom: 0;
+    padding: 0.5rem 0.7rem;
+    border-left: 4px solid var(--gold);
+    background: rgba(255, 255, 255, 0.6);
+}
+
 
 /* Responsive customer layout */
 
@@ -1268,129 +1389,24 @@ select:invalid:focus {
 
 }
 
-/* Bake plan */
 
-/* Today's summary */
+@media (max-width: 25rem) {
+    .baklava-basket {
+        padding: 0.65rem 0.75rem;
+    }
 
-.bake-plan-today-summary {
-    margin: 1rem 0;
-    padding: 0.7rem 0.85rem;
-    border: 2px solid var(--gold);
-    border-radius: 0.75rem;
-    background: rgba(255, 248, 220, 0.72);
-}
+    .baklava-product {
+        gap: 0.5rem;
+    }
 
-.bake-plan-today-summary h2 {
-    margin-top: 0;
-    margin-bottom: 0.5rem;
-}
+    .baklava-product-order {
+        grid-template-columns:
+            auto
+            4rem;
+        gap: 0.3rem;
+    }
 
-.bake-plan-summary-grid {
-    display: grid;
-    grid-template-columns:
-        repeat(auto-fit, minmax(8.5rem, 1fr));
-    gap: 0.5rem;
-}
-
-.bake-plan-summary-grid p {
-    display: grid;
-    gap: 0.2rem;
-    margin: 0;
-    padding: 0.4rem 0.55rem;
-    border: 1px solid var(--gold);
-    border-radius: 0.55rem;
-    background: rgba(255, 255, 255, 0.68);
-    text-align: center;
-}
-
-.bake-plan-summary-grid span {
-    font-size: 1.35rem;
-    font-weight: 750;
-}
-
-.bake-plan-summary-grid > p:first-child {
-    background: rgba(250, 218, 218, 0.3);
-}
-
-/* Today's approved orders */
-
-.bake-plan-today-orders {
-    margin: 0 0 1rem;
-    padding: 0.7rem 0.85rem;
-    border: 1px solid var(--gold);
-    border-radius: 0.7rem;
-    background: rgba(255, 255, 255, 0.48);
-}
-
-.bake-plan-today-orders h2 {
-    margin-top: 0;
-}
-
-/* Shared table layout */
-
-.bake-plan-table,
-.bake-plan-order-table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-.bake-plan-table th,
-.bake-plan-table td,
-.bake-plan-order-table th,
-.bake-plan-order-table td {
-    padding: 0.28rem 0.45rem;
-    border: 1px solid var(--marble-shadow);
-    line-height: 1.2;
-    text-align: center;
-    vertical-align: middle;
-}
-
-.bake-plan-table th:first-child,
-.bake-plan-table td:first-child,
-.bake-plan-order-table th:first-child,
-.bake-plan-order-table td:first-child {
-    text-align: left;
-
-}
-
-/* Totals */
-
-.bake-plan-total-cell {
-    font-weight: 750;
-    background: rgba(243, 223, 158, 0.18);
-}
-
-.bake-plan-table tfoot {
-    background: rgba(255, 255, 255, 0.75);
-}
-
-.bake-plan-order-table tfoot {
-    background: rgba(243, 223, 158, 0.35);
-}
-
-/* Today highlighting */
-
-.bake-plan-today-row {
-    background: rgba(243, 223, 158, 0.52);
-    box-shadow: inset 0.3rem 0 0 var(--gold);
-}
-
-.bake-plan-today-label {
-    display: inline-block;
-    margin-left: 0.4rem;
-    padding: 0.15rem 0.4rem;
-    border-radius: 999px;
-    background-color: var(--gold);
-    color: white;
-    font-size: 0.75rem;
-    text-transform: uppercase;
-}
-
-/* Empty state */
-
-.bake-plan-empty {
-    margin-bottom: 0;
-    padding: 0.5rem 0.7rem;
-    border-left: 4px solid var(--gold);
-    background: rgba(255, 255, 255, 0.6);
+    .baklava-product-order input[type="number"] {
+        width: 4rem;
+    }
 }
