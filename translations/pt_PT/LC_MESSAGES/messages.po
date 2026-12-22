@@ -576,10 +576,10 @@ msgstr "Dimensões aproximadas de uma embalagem de baklava"
 
 #: templates/edit_order.html:124 templates/reserve.html:161
 msgid ""
-"Each dish is approximately 11 cm in diameter and contains 170 ± 10 g of "
+"Each dish is approximately 11 cm in diameter and contains 180 ± 10 g of "
 "baklava."
 msgstr ""
-"Cada embalagem tem aproximadamente 11 cm de diâmetro e contém 170 ± 10 g "
+"Cada embalagem tem aproximadamente 11 cm de diâmetro e contém 180 ± 10 g "
 "de baklava."
 
 #: templates/edit_order.html:136 templates/reserve.html:173
@@ -692,8 +692,8 @@ msgid "What size is each dish?"
 msgstr "Qual é o tamanho de cada embalagem?"
 
 #: templates/faq.html:128
-msgid "Each dish contains approximately 170 ± 10 g of baklava."
-msgstr "Cada embalagem contém aproximadamente 170 ± 10 g de baklava."
+msgid "Each dish contains approximately 180 ± 10 g of baklava."
+msgstr "Cada embalagem contém aproximadamente 180 ± 10 g de baklava."
 
 #: templates/faq.html:137
 msgid ""

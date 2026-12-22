@@ -144,19 +144,19 @@ login_manager.login_view = "admin_login"
 BAKLAVA_CATALOGUE = {
     "WALNUT": {
         "name": _l("Walnut Baklava"),
-        "weight": "190 g",
+        "weight": "180 g",
         "single_price_cents": 600,
         "three_price_cents": 1500
     },
     "MIXED": {
         "name": _l("Mixed Baklava"),
-        "weight": "190 g",
+        "weight": "180 g",
         "single_price_cents": 800,
         "three_price_cents": 2200
     },
     "PISTACHIO": {
         "name": _l("Pistachio Baklava"),
-        "weight": "190 g",
+        "weight": "180 g",
         "single_price_cents": 1100,
         "three_price_cents": 3000
     }
