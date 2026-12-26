@@ -3,15 +3,18 @@
 import os
 import secrets
 import string
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
+
 
 # Third-party imports
 import click
 from dotenv import load_dotenv
 from flask import (
     Flask, 
+    Response,
     flash,
     redirect, 
     render_template, 
@@ -1500,6 +1503,31 @@ def faq():
         )
     )
 
+
+
+# Site map route for Google Search Console
+@app.route("/sitemap.xml")
+def sitemap():
+    namespace = "http://www.sitemaps.org/schemas/sitemap/0.9"
+    ET.register_namespace("", namespace)
+
+    root = ET.Element(f"{{{namespace}}}urlset")
+    site_url = app.config["PUBLIC_SITE_URL"].rstrip("/")
+
+    for path in ("/", "/about", "/faq", "/reserve"):
+        entry = ET.SubElement(root, f"{{{namespace}}}url")
+        ET.SubElement(
+            entry,
+            f"{{{namespace}}}loc"
+        ).text = f"{site_url}{path}"
+
+    xml_content = ET.tostring(
+        root,
+        encoding="utf-8",
+        xml_declaration=True
+    )
+
+    return Response(xml_content, mimetype="application/xml")
 
 
 # Protected admin routes
