@@ -77,11 +77,10 @@ select {
 /* 3. Shared customer navigation */
 
 .customer-navigation {
-    display: flex;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
-    justify-content: center;
-    gap: clamp(0.55rem, 1vw, 1rem);
-    flex-wrap: nowrap;
+    gap: clamp(0.75rem, 2vw, 1.75rem);
 
     width: calc(100% - 2rem);
     max-width: 76rem;
@@ -105,7 +104,16 @@ select {
         inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
-.customer-navigation a {
+.customer-nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: clamp(0.6rem, 1.5vw, 1.4rem);
+    min-width: 0;
+}
+
+.customer-nav-links a {
     color: #e9c477;
     font-family: "Montserrat", sans-serif;
     font-size: 0.96rem;
@@ -116,9 +124,26 @@ select {
     white-space: nowrap;
 }
 
-.customer-navigation a:hover {
+.customer-nav-links a:hover {
     color: #fff0bd;
     text-decoration: none;
+}
+
+.customer-nav-links a[aria-current="page"] {
+    position: relative;
+    color: var(--color-gold-light);
+}
+
+.customer-nav-links a[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -0.4rem;
+    left: 0;
+    height: 2px;
+    border-radius: 999px;
+    background: var(--gradient-gold-border);
+    box-shadow: 0 0 10px rgba(214, 166, 66, 0.7);
 }
 
 
@@ -126,6 +151,7 @@ select {
 /* Language selector */
 .language-switcher {
     margin: 0;
+    justify-self: end;
 }
 
 .language-switcher button {
@@ -1009,10 +1035,79 @@ select:invalid:focus {
 }
 
 .home-hero-text h1 {
-    margin: 0 0 0.8rem;
-    font-size: clamp(2rem, 4vw, 3.8rem);
-    line-height: 1.05;
-    max-width: 64rem;
+    max-width: 14ch;
+    margin: 0;
+    background:
+        linear-gradient(
+            180deg,
+            #fff2bd 0%,
+            #e2b64d 38%,
+            #fff0a8 52%,
+            #b7781f 100%
+        );
+    background-clip: text;
+    color: transparent;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 7px rgba(214, 166, 66, 0.45));
+    font-family: "Cinzel", Georgia, serif;
+    font-size: clamp(2.4rem, 5.2vw, 4.5rem);
+    font-weight: 600;
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+}
+
+.home-hero-band {
+    display: block;
+    width: clamp(15rem, 42vw, 30rem);
+    max-width: 100%;
+    height: auto;
+    margin: 0.3rem 0 0.8rem;
+    object-fit: contain;
+}
+
+/* Home page benefits separator */
+
+.home-benefits {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: center;
+    padding: 0 clamp(1rem, 4vw, 3rem) 0.65rem;
+    border-top: 2px solid var(--color-gold);
+    border-bottom: 2px solid var(--color-gold);
+    background:
+        linear-gradient(
+            180deg,
+            rgba(24, 17, 10, 0.98),
+            rgba(8, 6, 4, 0.98)
+        );
+}
+
+.home-benefit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.25rem, 0.8vw, 0.65rem);
+    min-width: 0;
+    min-height: 2.5rem;
+    padding: 0.25rem clamp(0.25rem, 0.75vw, 0.75rem);
+    color: var(--color-gold-light);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+    font-weight: 600;
+    line-height: 1.15;
+    text-align: center;
+}
+
+.home-benefit:not(:last-of-type) {
+    border-right: 1px solid var(--color-gold);
+}
+
+.home-benefit-icon {
+    flex: 0 0 auto;
+    width: clamp(2rem, 3vw, 3rem);
+    height: clamp(2rem, 3vw, 3rem);
+    object-fit: contain;
 }
 
 /* LUXURY PAGING PHOTO ALBUM */
@@ -1403,23 +1498,49 @@ select:invalid:focus {
 /* Responsive customer layout */
 
 @media (max-width: 40rem) {
-    .customer-navigation {
-        flex-wrap: wrap;
-        width: calc(100% - 1rem);
-        margin-top: 0.5rem;
-        padding: 0.8rem 0.5rem;
-        gap: 0.7rem;
-    }
-
     .customer-page {
         width: calc(100% - 1rem);
         margin: 0.75rem auto 1.5rem;
         padding: 1.1rem;
     }
 
+    .home-benefits {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 0 0.5rem 0.5rem;
+    }
+
+    .home-benefit {
+        justify-content: flex-start;
+        min-height: 3rem;
+        padding: 0.3rem 0.2rem;
+        font-size: 0.95rem;
+        text-align: left;
+    }
+
+    .home-benefit:nth-of-type(odd) {
+        border-right: 1px solid var(--color-gold);
+    }
+
+    .home-benefit:nth-of-type(-n + 2) {
+        border-bottom: 1px solid var(--color-gold);
+    }
+
+    .home-benefit:nth-of-type(even) {
+        border-right: 0;
+    }
+
     .customer-page h1 {
         font-size: 1.65rem;
         line-height: 1.3;
+    }
+
+    .customer-page.home-page .home-hero-text h1 {
+        font-size: clamp(2.2rem, 9vw, 3.1rem);
+        line-height: 1;
+    }
+
+    .home-hero-band {
+        width: clamp(13rem, 72vw, 22rem);
     }
 
     .faq-introduction {
@@ -1608,28 +1729,12 @@ select:invalid:focus {
 }
 
 .customer-navigation,
+.customer-nav-links,
 .customer-page button,
 .customer-page input,
 .customer-page select,
 .customer-page textarea {
     font-family: "Montserrat", sans-serif;
-}
-
-.customer-navigation > a:not(.brand-logo)[aria-current="page"] {
-    position: relative;
-    color: var(--color-gold-light);
-}
-
-.customer-navigation > a:not(.brand-logo)[aria-current="page"]::after {
-    content: "";
-    position: absolute;
-    right: 0;
-    bottom: -0.4rem;
-    left: 0;
-    height: 2px;
-    border-radius: 999px;
-    background: var(--gradient-gold-border);
-    box-shadow: 0 0 10px rgba(214, 166, 66, 0.7);
 }
 
 /* LINDA BREAD BRAND LOGO */
@@ -1650,4 +1755,33 @@ select:invalid:focus {
     object-fit: contain;
     filter:
         drop-shadow(0 3px 12px rgba(214, 166, 66, 0.18));
+}
+
+@media (max-width: 56rem) {
+    .customer-navigation {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.8rem 1rem;
+        width: calc(100% - 2rem);
+        padding: 0.65rem clamp(0.65rem, 3vw, 1.25rem);
+    }
+
+    .brand-logo {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: start;
+    }
+
+    .customer-nav-links {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        width: 100%;
+        justify-content: center;
+        gap: 0.65rem clamp(0.8rem, 3vw, 1.5rem);
+    }
+
+    .language-switcher {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+    }
 }

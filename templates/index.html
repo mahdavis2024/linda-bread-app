@@ -6,6 +6,12 @@
     <section class="home-hero">
         <div class="home-hero-text">
             <h1>{{ _("Welcome to Linda Baklava") }}</h1>
+            <img
+                class="home-hero-band"
+                src="{{ url_for('static', filename='images/band.png') }}"
+                alt=""
+                aria-hidden="true"
+            >
             <p>{{ _("Fresh homemade Turkish baklava in Braga.") }}</p>
 
 
@@ -53,6 +59,51 @@
             ) }}"
             alt="{{ _('Turkish baklava with pistachio and syrup') }}"
         >
+    </section>
+
+    <section
+        class="home-benefits"
+        aria-label="{{ _('Our commitments') }}"
+    >
+        <div class="home-benefit">
+            <img
+                class="home-benefit-icon"
+                src="{{ url_for('static', filename='images/dimond.png') }}"
+                alt=""
+                aria-hidden="true"
+            >
+            <span>{{ _("Handmade with Care") }}</span>
+        </div>
+
+        <div class="home-benefit">
+            <img
+                class="home-benefit-icon"
+                src="{{ url_for('static', filename='images/leaf.png') }}"
+                alt=""
+                aria-hidden="true"
+            >
+            <span>{{ _("Premium Ingredients") }}</span>
+        </div>
+
+        <div class="home-benefit">
+            <img
+                class="home-benefit-icon"
+                src="{{ url_for('static', filename='images/star.png') }}"
+                alt=""
+                aria-hidden="true"
+            >
+            <span>{{ _("Small Batches") }}</span>
+        </div>
+
+        <div class="home-benefit">
+            <img
+                class="home-benefit-icon"
+                src="{{ url_for('static', filename='images/crown.png') }}"
+                alt=""
+                aria-hidden="true"
+            >
+            <span>{{ _("Authentic Turkish Recipe") }}</span>
+        </div>
     </section>
 
     <section class="home-gallery">

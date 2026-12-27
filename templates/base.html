@@ -234,39 +234,42 @@
         >
     </a>
 
-    <a href="{{ url_for('home') }}"
-    {% if request.endpoint == 'home' %}aria-current="page"{% endif %}
-    >
-        {{ _("Home") }}
-    </a>
+    <div class="customer-nav-links">
+        <a
+            href="{{ url_for('home') }}"
+            {% if request.endpoint == 'home' %}aria-current="page"{% endif %}
+        >
+            {{ _("Home") }}
+        </a>
 
+        <a
+            href="{{ url_for('reserve') }}"
+            {% if request.endpoint == 'reserve' %}aria-current="page"{% endif %}
+        >
+            {{ _("Reserve") }}
+        </a>
 
-    <a href="{{ url_for('reserve') }}"
-    {% if request.endpoint == 'reserve' %}aria-current="page"{% endif %}
-    >
-        {{ _("Reserve") }}
-    </a>
+        <a
+            href="{{ url_for('order_status') }}"
+            {% if request.endpoint == 'order_status' %}aria-current="page"{% endif %}
+        >
+            {{ _("Check Order Status") }}
+        </a>
 
+        <a
+            href="{{ url_for('about') }}"
+            {% if request.endpoint == 'about' %}aria-current="page"{% endif %}
+        >
+            {{ _("About") }}
+        </a>
 
-    <a href="{{ url_for('order_status') }}"
-    {% if request.endpoint == 'order_status' %}aria-current="page"{% endif %}
-    >
-        {{ _("Check Order Status") }}
-    </a>
-
-
-    <a href="{{ url_for('about') }}"
-    {% if request.endpoint == 'about' %}aria-current="page"{% endif %}
-    >
-        {{ _("About") }}
-    </a>
-
-
-    <a href="{{ url_for('faq') }}"
-    {% if request.endpoint == 'faq' %}aria-current="page"{% endif %}
-    >
-        {{ _("FAQ") }}
-    </a>
+        <a
+            href="{{ url_for('faq') }}"
+            {% if request.endpoint == 'faq' %}aria-current="page"{% endif %}
+        >
+            {{ _("FAQ") }}
+        </a>
+    </div>
 
     {% if not request.path.startswith("/admin") %}
 
