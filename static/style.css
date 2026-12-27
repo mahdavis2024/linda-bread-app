@@ -77,6 +77,8 @@ select {
 /* 3. Shared customer navigation */
 
 .customer-navigation {
+    position: relative;
+    isolation: isolate;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
@@ -87,21 +89,24 @@ select {
 
     margin: 1rem auto 0;
     padding: 0.85rem 1.25rem;
+}
 
-    border: 1px solid transparent;
-    border-radius: 0.65rem;
-
+.customer-navigation::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -1.5rem -3rem;
     background:
-        linear-gradient(
-            135deg,
-            #211d18,
-            #151311
-        ) padding-box,
-        var(--gradient-gold-border) border-box;
-
-    box-shadow:
-        0 5px 25px rgba(0, 0, 0, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        radial-gradient(
+            ellipse at center,
+            rgba(0, 0, 0, 0.96) 0%,
+            rgba(0, 0, 0, 0.86) 38%,
+            rgba(0, 0, 0, 0.56) 66%,
+            rgba(0, 0, 0, 0.2) 84%,
+            rgba(0, 0, 0, 0) 100%
+        );
+    filter: blur(0.35rem);
+    pointer-events: none;
 }
 
 .customer-nav-links {
@@ -114,6 +119,7 @@ select {
 }
 
 .customer-nav-links a {
+    padding: 0.45rem 0.7rem;
     color: #e9c477;
     font-family: "Montserrat", sans-serif;
     font-size: 0.96rem;
@@ -1040,16 +1046,26 @@ select:invalid:focus {
     background:
         linear-gradient(
             180deg,
-            #fff2bd 0%,
-            #e2b64d 38%,
-            #fff0a8 52%,
-            #b7781f 100%
+            #fff5c8 0%,
+            #d9a83e 18%,
+            #fff0a2 36%,
+            #a96d19 57%,
+            #f8d978 74%,
+            #87500f 100%
         );
     background-clip: text;
-    color: transparent;
     -webkit-background-clip: text;
+    color: transparent;
     -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 2px 7px rgba(214, 166, 66, 0.45));
+    -webkit-text-stroke: 0.35px rgba(255, 232, 158, 0.7);
+    text-shadow:
+        0 1px 0 rgba(255, 245, 196, 0.8),
+        0 2px 0 #d2a13b,
+        0 3px 0 #956019,
+        0 4px 0 #63400f,
+        0 5px 0 #3f290c,
+        0 8px 10px rgba(0, 0, 0, 0.72),
+        0 0 18px rgba(214, 166, 66, 0.28);
     font-family: "Cinzel", Georgia, serif;
     font-size: clamp(2.4rem, 5.2vw, 4.5rem);
     font-weight: 600;
@@ -1749,7 +1765,7 @@ select:invalid:focus {
 
 .brand-logo img {
     display: block;
-    width: clamp(4rem, 11vw, 8rem);
+    width: clamp(3rem, 10vw, 6rem);
     max-width: 100%;
     height: auto;
     object-fit: contain;
