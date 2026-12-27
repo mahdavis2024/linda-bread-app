@@ -234,36 +234,41 @@
         >
     </a>
 
-    <a href="{{ url_for('home') }}">
+    <a href="{{ url_for('home') }}"
+    {% if request.endpoint == 'home' %}aria-current="page"{% endif %}
+    >
         {{ _("Home") }}
     </a>
 
-    <span aria-hidden="true">|</span>
 
-    <a href="{{ url_for('reserve') }}">
+    <a href="{{ url_for('reserve') }}"
+    {% if request.endpoint == 'reserve' %}aria-current="page"{% endif %}
+    >
         {{ _("Reserve") }}
     </a>
 
-    <span aria-hidden="true">|</span>
 
-    <a href="{{ url_for('order_status') }}">
+    <a href="{{ url_for('order_status') }}"
+    {% if request.endpoint == 'order_status' %}aria-current="page"{% endif %}
+    >
         {{ _("Check Order Status") }}
     </a>
 
-    <span aria-hidden="true">|</span>
 
-    <a href="{{ url_for('about') }}">
+    <a href="{{ url_for('about') }}"
+    {% if request.endpoint == 'about' %}aria-current="page"{% endif %}
+    >
         {{ _("About") }}
     </a>
 
-    <span aria-hidden="true">|</span>
 
-    <a href="{{ url_for('faq') }}">
+    <a href="{{ url_for('faq') }}"
+    {% if request.endpoint == 'faq' %}aria-current="page"{% endif %}
+    >
         {{ _("FAQ") }}
     </a>
 
     {% if not request.path.startswith("/admin") %}
-        <span aria-hidden="true">|</span>
 
         <form
             class="language-switcher"
