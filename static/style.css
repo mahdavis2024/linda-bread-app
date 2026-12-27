@@ -1021,7 +1021,7 @@ select:invalid:focus {
     flex-direction: column;
     justify-content: space-between;
     min-width: 0;
-    max-width: 32rem;
+    max-width: 64rem;
 }
 
 .home-hero::before {
@@ -1690,7 +1690,7 @@ select:invalid:focus {
 
 .brand-logo img {
     display: block;
-    width: 125px;
+    width: 80px;
     max-width: 100%;
     height: auto;
     object-fit: contain;
