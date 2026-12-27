@@ -148,20 +148,20 @@ BAKLAVA_CATALOGUE = {
     "WALNUT": {
         "name": _l("Walnut Baklava"),
         "weight": "180 g",
-        "single_price_cents": 600,
-        "three_price_cents": 1500
+        "single_price_cents": 900,
+        "three_price_cents": 2500
     },
     "MIXED": {
         "name": _l("Mixed Baklava"),
         "weight": "180 g",
-        "single_price_cents": 800,
-        "three_price_cents": 2200
+        "single_price_cents": 1100,
+        "three_price_cents": 3100
     },
     "PISTACHIO": {
         "name": _l("Pistachio Baklava"),
         "weight": "180 g",
-        "single_price_cents": 1100,
-        "three_price_cents": 3000
+        "single_price_cents": 1300,
+        "three_price_cents": 3700
     }
 }
 
