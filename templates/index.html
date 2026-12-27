@@ -1,25 +1,14 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="customer-page">
-    <h1>
-    {{ _("Welcome to Linda Baklava") }}
-    </h1>
-
-    <p>
-        {{ _("Fresh homemade Turkish baklava in Braga.") }}
-    </p>
+<div class="customer-page home-page">
 
     <section class="home-hero">
-        <img
-            src="{{ url_for(
-                'static',
-                filename='images/baklava-hero.webp'
-            ) }}"
-            alt="{{ _('Turkish baklava with pistachio and syrup') }}"
-        >
-
         <div class="home-hero-text">
+            <h1>{{ _("Welcome to Linda Baklava") }}</h1>
+            <p>{{ _("Fresh homemade Turkish baklava in Braga.") }}</p>
+
+
             <h3>
                 {{ _("Handmade in small batches") }}
             </h3>
@@ -28,7 +17,7 @@
                 {{
                     _(
                         "Choose walnut, mixed, or pistachio baklava "
-                        "and reserve an available production date online."
+                        "<br>and reserve an available production date online."
                     )
                 }}
             </p>
@@ -56,40 +45,66 @@
             </a>
 
         </div>
+
+        <img
+            src="{{ url_for(
+                'static',
+                filename='images/baklava-hero.webp'
+            ) }}"
+            alt="{{ _('Turkish baklava with pistachio and syrup') }}"
+        >
     </section>
 
     <section class="home-gallery">
-        <img
-            src="{{ url_for(
-                'static',
-                filename='images/baklava-round.webp'
-            ) }}"
-            alt="{{ _('Round dish of Turkish baklava') }}"
-        >
+        <div class="home-gallery-track">
+            <img
+                src="{{ url_for(
+                    'static',
+                    filename='images/baklava-round.webp'
+                ) }}"
+                alt="{{ _('Round dish of Turkish baklava') }}"
+            >
 
-        <img
-            src="{{ url_for(
-                'static',
-                filename='images/baklava-mixed.webp'
-            ) }}"
-            alt="{{ _('Dish with mixed Turkish baklava') }}"
-        >
+            <img
+                src="{{ url_for(
+                    'static',
+                    filename='images/baklava-mixed.webp'
+                ) }}"
+                alt="{{ _('Dish with mixed Turkish baklava') }}"
+            >
 
-        <img
-            src="{{ url_for(
-                'static',
-                filename='images/baklava-table.webp'
-            ) }}"
-            alt="{{ _('Baklava dishes arranged for serving') }}"
-        >
+            <img
+                src="{{ url_for(
+                    'static',
+                    filename='images/baklava-table.webp'
+                ) }}"
+                alt="{{ _('Baklava dishes arranged for serving') }}"
+            >
 
-        <img
-            src="{{ url_for(
-                'static',
-                filename='images/baklava-tea.webp'
-            ) }}"
-            alt="{{ _('Baklava served with tea') }}"
-        >
+            <img
+                src="{{ url_for(
+                    'static',
+                    filename='images/baklava-tea.webp'
+                ) }}"
+                alt="{{ _('Baklava served with tea') }}"
+            >
+
+            <img
+                src="{{ url_for(
+                    'static',
+                    filename='images/baklava-syrup.webp'
+                ) }}"
+                alt="{{ _('Baklava close-up with syrup and pistachios') }}"
+            >
+
+            <img
+                src="{{ url_for(
+                    'static',
+                    filename='images/baklava-round.webp'
+                ) }}"
+                alt="{{ _('Round dish of Turkish baklava') }}"
+            >
+        </div>
     </section>
 
 </div>

@@ -216,10 +216,24 @@
             filename='style.css'
         ) }}"
     >
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 </head>
 <body>
 
 <nav class="customer-navigation">
+
+    <a href="{{ url_for('home') }}" class="brand-logo">
+        <img
+            src="{{ url_for('static', filename='images/logo.png') }}"
+            alt="Linda Bread"
+        >
+    </a>
+
     <a href="{{ url_for('home') }}">
         {{ _("Home") }}
     </a>
@@ -314,8 +328,6 @@
         </form>
     {% endif %}
 </nav>
-
-<hr>
 
 {% block content %}
 {% endblock %}
