@@ -1256,9 +1256,13 @@ msgstr ""
 msgid "Baklava varieties"
 msgstr "Variedades de baklava"
 
-#: templates/product.html:42
-msgid "Baklava served with walnuts and tea"
-msgstr "Baklava servida com nozes e chá"
+#: templates/product.html
+msgid "Walnut baklava topped with chopped walnuts in a tray"
+msgstr "Baklava de noz coberta com nozes picadas num tabuleiro"
+
+#: templates/product.html
+msgid "Two round containers of walnut baklava topped with chopped walnuts"
+msgstr "Duas embalagens redondas de baklava de noz coberta com nozes picadas"
 
 #: templates/product.html:70
 msgid ""
@@ -1309,13 +1313,13 @@ msgstr "Uma embalagem"
 msgid "Three dishes"
 msgstr "Três embalagens"
 
-#: templates/product.html:136
-msgid "A selection of handmade baklava"
-msgstr "Um sortido de baklava artesanal"
+#: templates/product.html
+msgid "Mixed walnut and pistachio baklava in a serving tray"
+msgstr "Baklava mista de noz e pistácio num tabuleiro"
 
-#: templates/product.html:149
-msgid "Different baklava pastries arranged for serving"
-msgstr "Diferentes variedades de baklava dispostas para servir"
+#: templates/product.html
+msgid "Overhead view of mixed walnut and pistachio baklava"
+msgstr "Vista de cima de baklava mista de noz e pistácio"
 
 #: templates/product.html:164
 msgid ""
@@ -1341,13 +1345,13 @@ msgstr ""
 msgid "Contains walnuts, pistachios, dairy (butter), and wheat (gluten)."
 msgstr "Contém nozes, pistácios, laticínios (manteiga) e trigo (glúten)."
 
-#: templates/product.html:232
-msgid "Pistachio baklava in a serving dish"
-msgstr "Baklava de pistácio num prato"
+#: templates/product.html
+msgid "Pistachio baklava topped with chopped pistachios in a tray"
+msgstr "Baklava de pistácio coberta com pistácio picado num tabuleiro"
 
-#: templates/product.html:245
-msgid "Baklava served in a gold dish"
-msgstr "Baklava servida num prato dourado"
+#: templates/product.html
+msgid "Round container of pistachio baklava topped with chopped pistachios"
+msgstr "Embalagem redonda de baklava de pistácio coberta com pistácio picado"
 
 #: templates/product.html:259
 msgid ""

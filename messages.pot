@@ -1140,8 +1140,12 @@ msgstr ""
 msgid "Baklava varieties"
 msgstr ""
 
-#: templates/product.html:42
-msgid "Baklava served with walnuts and tea"
+#: templates/product.html
+msgid "Walnut baklava topped with chopped walnuts in a tray"
+msgstr ""
+
+#: templates/product.html
+msgid "Two round containers of walnut baklava topped with chopped walnuts"
 msgstr ""
 
 #: templates/product.html:70
@@ -1189,12 +1193,12 @@ msgstr ""
 msgid "Three dishes"
 msgstr ""
 
-#: templates/product.html:136
-msgid "A selection of handmade baklava"
+#: templates/product.html
+msgid "Mixed walnut and pistachio baklava in a serving tray"
 msgstr ""
 
-#: templates/product.html:149
-msgid "Different baklava pastries arranged for serving"
+#: templates/product.html
+msgid "Overhead view of mixed walnut and pistachio baklava"
 msgstr ""
 
 #: templates/product.html:164
@@ -1217,12 +1221,12 @@ msgstr ""
 msgid "Contains walnuts, pistachios, dairy (butter), and wheat (gluten)."
 msgstr ""
 
-#: templates/product.html:232
-msgid "Pistachio baklava in a serving dish"
+#: templates/product.html
+msgid "Pistachio baklava topped with chopped pistachios in a tray"
 msgstr ""
 
-#: templates/product.html:245
-msgid "Baklava served in a gold dish"
+#: templates/product.html
+msgid "Round container of pistachio baklava topped with chopped pistachios"
 msgstr ""
 
 #: templates/product.html:259
