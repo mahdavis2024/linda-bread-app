@@ -90,7 +90,7 @@ select {
     content: "";
     position: absolute;
     z-index: -1;
-    inset: -1.5rem -3rem;
+    inset: -1.5rem 0;
     background:
         radial-gradient(
             ellipse at center,
@@ -1062,7 +1062,7 @@ select:invalid:focus {
         0 5px 0 #3f290c,
         0 8px 10px rgba(0, 0, 0, 0.72),
         0 0 20px rgba(214, 166, 66, 0.42);
-    font-family: "Bauhaus 93", "Cormorant Garamond", Georgia, serif;
+    font-family: "Bauhaus 93", "Cinzel", Georgia, serif;
     font-size: clamp(2.4rem, 5.2vw, 4.5rem);
     font-weight: 400;
     line-height: 0.98;
@@ -1662,6 +1662,10 @@ select:invalid:focus {
         padding: 1.1rem;
     }
 
+    .customer-page.home-page {
+        margin-top: 0.5rem;
+    }
+
     .home-benefits {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         padding: 0 0.5rem 0.5rem;
@@ -1942,10 +1946,15 @@ select:invalid:focus {
 
 @media (max-width: 56rem) {
     .customer-navigation {
-        grid-template-columns: minmax(0, 1fr) auto;
-        gap: 0.8rem 1rem;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: start;
+        gap: 0.15rem 0.5rem;
         width: calc(100% - 2rem);
-        padding: 0.65rem clamp(0.65rem, 3vw, 1.25rem);
+        padding: 0.35rem clamp(0.5rem, 2.5vw, 1rem);
+    }
+
+    .customer-navigation::before {
+        inset: -0.75rem 0;
     }
 
     .brand-logo {
@@ -1955,16 +1964,45 @@ select:invalid:focus {
     }
 
     .customer-nav-links {
-        grid-column: 1 / -1;
-        grid-row: 2;
+        grid-column: 2;
+        grid-row: 1;
         width: 100%;
+        min-width: 0;
         justify-content: center;
-        gap: 0.65rem clamp(0.8rem, 3vw, 1.5rem);
+        gap: 0.1rem clamp(0.2rem, 1vw, 0.45rem);
+    }
+
+    .customer-nav-links a {
+        padding: 0.25rem 0.3rem;
+        font-size: 0.84rem;
+    }
+
+    .customer-nav-links a[aria-current="page"]::after {
+        bottom: 0.1rem;
     }
 
     .language-switcher {
-        grid-column: 2;
+        grid-column: 3;
         grid-row: 1;
         justify-self: end;
+    }
+
+    .brand-logo img {
+        width: clamp(3.75rem, 14vw, 4.5rem);
+    }
+}
+
+@media (max-width: 25rem) {
+    .customer-nav-links a {
+        padding: 0.2rem 0.2rem;
+        font-size: 0.76rem;
+    }
+
+    .brand-logo img {
+        width: 3.25rem;
+    }
+
+    .language-switcher button {
+        padding: 0.1rem 0.25rem;
     }
 }
