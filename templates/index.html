@@ -5,14 +5,17 @@
 
     <section class="home-hero">
         <div class="home-hero-text">
-            <h1>{{ _("Welcome to Linda Baklava") }}</h1>
+            <h1>
+                <span class="home-title-line">{{ _("Welcome to") }}</span>
+                <span class="home-title-line">{{ _("Linda Baklava") }}</span>
+            </h1>
             <img
                 class="home-hero-band"
                 src="{{ url_for('static', filename='images/band.png') }}"
                 alt=""
                 aria-hidden="true"
             >
-            <p>{{ _("Fresh homemade Turkish baklava in Braga.") }}</p>
+            <p><strong>{{ _("Fresh homemade Turkish baklava in Braga.") }}</strong></p>
 
 
             <h3>

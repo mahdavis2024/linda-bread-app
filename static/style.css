@@ -50,12 +50,7 @@ body {
     background-attachment: fixed;
 
     color: var(--color-text);
-    font-family:
-        system-ui,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        sans-serif;
+    font-family: "Montserrat", Arial, sans-serif;
     line-height: 1.5;
 }
 
@@ -121,7 +116,7 @@ select {
 .customer-nav-links a {
     padding: 0.45rem 0.7rem;
     color: #e9c477;
-    font-family: "Montserrat", sans-serif;
+    font-family: "Montserrat", Arial, sans-serif;
     font-size: 0.96rem;
     font-weight: 600;
     letter-spacing: 0.035em;
@@ -1041,36 +1036,48 @@ select:invalid:focus {
 }
 
 .home-hero-text h1 {
-    max-width: 14ch;
+    max-width: 20ch;
     margin: 0;
     background:
         linear-gradient(
             180deg,
-            #fff5c8 0%,
-            #d9a83e 18%,
-            #fff0a2 36%,
-            #a96d19 57%,
-            #f8d978 74%,
-            #87500f 100%
+            #f4d36f 0%,
+            #b87918 18%,
+            #ffe487 34%,
+            #d99a2b 48%,
+            #8f5810 63%,
+            #f2ca55 78%,
+            #a96d19 100%
         );
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
     -webkit-text-fill-color: transparent;
-    -webkit-text-stroke: 0.35px rgba(255, 232, 158, 0.7);
+    -webkit-text-stroke: 0.45px rgba(184, 121, 24, 0.9);
     text-shadow:
-        0 1px 0 rgba(255, 245, 196, 0.8),
-        0 2px 0 #d2a13b,
+        0 1px 0 rgba(255, 226, 128, 0.95),
+        0 2px 0 #c88d25,
         0 3px 0 #956019,
         0 4px 0 #63400f,
         0 5px 0 #3f290c,
         0 8px 10px rgba(0, 0, 0, 0.72),
-        0 0 18px rgba(214, 166, 66, 0.28);
-    font-family: "Cinzel", Georgia, serif;
+        0 0 20px rgba(214, 166, 66, 0.42);
+    font-family: "Bauhaus 93", "Cormorant Garamond", Georgia, serif;
     font-size: clamp(2.4rem, 5.2vw, 4.5rem);
-    font-weight: 600;
+    font-weight: 400;
     line-height: 0.98;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.015em;
+}
+
+.home-title-line {
+    display: inline;
+}
+
+@media (min-width: 64rem) {
+    .home-hero-text h1 {
+        max-width: none;
+        white-space: nowrap;
+    }
 }
 
 .home-hero-band {
@@ -1108,7 +1115,7 @@ select:invalid:focus {
     min-height: 2.5rem;
     padding: 0.25rem clamp(0.25rem, 0.75vw, 0.75rem);
     color: var(--color-gold-light);
-    font-family: "Cormorant Garamond", Georgia, serif;
+    font-family: "Montserrat", Arial, sans-serif;
     font-size: clamp(0.9rem, 1.5vw, 1.2rem);
     font-weight: 600;
     line-height: 1.15;
@@ -1483,7 +1490,7 @@ select:invalid:focus {
 
 .product-prices strong {
     color: var(--color-gold-light);
-    font-family: "Montserrat", sans-serif;
+    font-family: "Montserrat", Arial, sans-serif;
     font-size: 1.2rem;
 }
 
@@ -1690,6 +1697,10 @@ select:invalid:focus {
         line-height: 1;
     }
 
+    .home-title-line {
+        display: block;
+    }
+
     .home-hero-band {
         width: clamp(13rem, 72vw, 22rem);
     }
@@ -1866,10 +1877,10 @@ select:invalid:focus {
 
 /* Elegant luxury typography */
 
-.customer-page h1,
+.customer-page:not(.home-page) h1,
 .customer-page h2,
 .customer-page h3 {
-    font-family: "Cinzel", Georgia, serif;
+    font-family: "Montserrat", Arial, sans-serif;
     color: #ffe6a0;
     background-image:
         linear-gradient(
@@ -1889,18 +1900,24 @@ select:invalid:focus {
 
 .customer-page p,
 .customer-page li {
-    font-family: "Cormorant Garamond", Georgia, serif;
+    font-family: "Montserrat", Arial, sans-serif;
     font-size: 1.2rem;
     color: #e2d7c5;
 }
 
+.customer-page.home-page h2,
+.customer-page.home-page h3,
+.customer-page.home-page p,
+.customer-page.home-page li,
+.customer-page.home-page .reserve-gold-button,
 .customer-navigation,
-.customer-nav-links,
+.customer-nav-links a,
 .customer-page button,
 .customer-page input,
 .customer-page select,
-.customer-page textarea {
-    font-family: "Montserrat", sans-serif;
+.customer-page textarea,
+.product-prices strong {
+    font-family: "Montserrat", Arial, sans-serif;
 }
 
 /* LINDA BREAD BRAND LOGO */

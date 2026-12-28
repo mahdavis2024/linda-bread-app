@@ -949,9 +949,13 @@ msgstr ""
 "Mantenha a embalagem fechada num local fresco e seco. Para desfrutar da "
 "melhor textura e sabor, consuma a baklava no prazo de alguns dias."
 
-#: templates/index.html:8
-msgid "Welcome to Linda Baklava"
-msgstr "Bem-vindo à Linda Baklava"
+#: templates/index.html:9
+msgid "Welcome to"
+msgstr "Bem-vindo à"
+
+#: templates/index.html:10
+msgid "Linda Baklava"
+msgstr "Linda Baklava"
 
 #: templates/index.html:15
 msgid "Fresh homemade Turkish baklava in Braga."

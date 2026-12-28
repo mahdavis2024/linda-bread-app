@@ -850,8 +850,12 @@ msgid ""
 "flavour, enjoy the baklava within a few days."
 msgstr ""
 
-#: templates/index.html:8
-msgid "Welcome to Linda Baklava"
+#: templates/index.html:9
+msgid "Welcome to"
+msgstr ""
+
+#: templates/index.html:10
+msgid "Linda Baklava"
 msgstr ""
 
 #: templates/index.html:15
@@ -1272,4 +1276,3 @@ msgstr ""
 #: templates/reserve.html:306
 msgid "Continue"
 msgstr ""
-
