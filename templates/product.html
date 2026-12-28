@@ -1,0 +1,364 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="customer-page products-page">
+
+    <header class="products-introduction">
+        <h1>{{ _("Our Products") }}</h1>
+
+        <p>
+            {{
+                _(
+                    "Discover our three Turkish baklava varieties, "
+                    "handmade in small batches in Braga."
+                )
+            }}
+        </p>
+
+        <p class="products-weight-note">
+            {{
+                _(
+                    "Each dish contains approximately "
+                    "180 ± 10 g. As every batch is handmade, "
+                    "weight and arrangement may vary slightly."
+                )
+            }}
+        </p>
+    </header>
+
+    <section
+        class="products-list"
+        aria-label="{{ _('Baklava varieties') }}"
+    >
+        <article class="product-card" id="walnut-baklava">
+            <div class="product-card-gallery">
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='images/baklava-walnut.webp'
+                    ) }}"
+                    alt="{{
+                        _(
+                            'Baklava served with walnuts and tea'
+                        )
+                    }}"
+                    loading="lazy"
+                    decoding="async"
+                >
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='images/baklava-process.webp'
+                    ) }}"
+                    alt="{{
+                        _(
+                            'Small dishes of baklava being '
+                            'prepared by hand'
+                        )
+                    }}"
+                    loading="lazy"
+                    decoding="async"
+                >
+            </div>
+
+            <div class="product-card-details">
+                <h2>{{ _("Walnut Baklava") }}</h2>
+
+                <p>
+                    {{
+                        _(
+                            "A Turkish baklava variety filled with "
+                            "walnuts, layered with filo pastry and "
+                            "finished with fragrant syrup."
+                        )
+                    }}
+                </p>
+
+                <dl class="product-facts">
+                    <div>
+                        <dt>{{ _("Filling") }}</dt>
+                        <dd>{{ _("Walnuts") }}</dd>
+                    </div>
+                    <div>
+                        <dt>{{ _("Ingredients") }}</dt>
+                        <dd>
+                            {{
+                                _(
+                                    "Filo pastry, butter, walnut "
+                                    "filling, sugar syrup, cardamom, "
+                                    "rose water, and Persian saffron."
+                                )
+                            }}
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>{{ _("Allergens") }}</dt>
+                        <dd>
+                            {{
+                                _(
+                                    "Contains walnuts, dairy "
+                                    "(butter), and wheat (gluten)."
+                                )
+                            }}
+                        </dd>
+                    </div>
+                </dl>
+
+                <div class="product-prices">
+                    <p>
+                        <span>{{ _("One dish") }}</span>
+                        <strong>€9</strong>
+                    </p>
+                    <p>
+                        <span>{{ _("Three dishes") }}</span>
+                        <strong>€25</strong>
+                    </p>
+                </div>
+
+                <a
+                    class="reserve-gold-button"
+                    href="{{ url_for('reserve') }}"
+                >
+                    <svg
+                        class="reserve-cart-icon"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        width="25"
+                        height="25"
+                        fill="currentColor"
+                        aria-hidden="true"
+                    >
+                        <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zM7.16 14.26l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 20 3.5H5.21l-.94-2H1v2h2l3.6 7.59-1.35 2.45C4.52 14.86 5.48 16.5 7 16.5h12v-2H7.42c-.14 0-.26-.1-.26-.24zM6.16 5.5h12.14l-2.76 5H8.53z"/>
+                    </svg>
+                    {{ _("Reserve") }}
+                    <span class="reserve-arrow" aria-hidden="true">➔</span>
+                </a>
+            </div>
+        </article>
+
+        <article class="product-card" id="mixed-baklava">
+            <div class="product-card-gallery">
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='images/baklava-mixed.webp'
+                    ) }}"
+                    alt="{{
+                        _(
+                            'A selection of handmade baklava'
+                        )
+                    }}"
+                    loading="lazy"
+                    decoding="async"
+                >
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='images/baklava-table.webp'
+                    ) }}"
+                    alt="{{
+                        _(
+                            'Different baklava pastries arranged '
+                            'for serving'
+                        )
+                    }}"
+                    loading="lazy"
+                    decoding="async"
+                >
+            </div>
+
+            <div class="product-card-details">
+                <h2>{{ _("Mixed Walnut and Pistachio Baklava") }}</h2>
+
+                <p>
+                    {{
+                        _(
+                            "A combination of walnut and pistachio "
+                            "filling, layered with filo pastry and "
+                            "finished with fragrant syrup."
+                        )
+                    }}
+                </p>
+
+                <dl class="product-facts">
+                    <div>
+                        <dt>{{ _("Filling") }}</dt>
+                        <dd>{{ _("Walnuts and pistachios") }}</dd>
+                    </div>
+                    <div>
+                        <dt>{{ _("Ingredients") }}</dt>
+                        <dd>
+                            {{
+                                _(
+                                    "Filo pastry, butter, walnut and "
+                                    "pistachio filling, sugar syrup, "
+                                    "cardamom, rose water, and "
+                                    "Persian saffron."
+                                )
+                            }}
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>{{ _("Allergens") }}</dt>
+                        <dd>
+                            {{
+                                _(
+                                    "Contains walnuts, pistachios, "
+                                    "dairy (butter), and wheat "
+                                    "(gluten)."
+                                )
+                            }}
+                        </dd>
+                    </div>
+                </dl>
+
+                <div class="product-prices">
+                    <p>
+                        <span>{{ _("One dish") }}</span>
+                        <strong>€11</strong>
+                    </p>
+                    <p>
+                        <span>{{ _("Three dishes") }}</span>
+                        <strong>€31</strong>
+                    </p>
+                </div>
+
+                <a
+                    class="reserve-gold-button"
+                    href="{{ url_for('reserve') }}"
+                >
+                    <svg
+                        class="reserve-cart-icon"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        width="25"
+                        height="25"
+                        fill="currentColor"
+                        aria-hidden="true"
+                    >
+                        <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zM7.16 14.26l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 20 3.5H5.21l-.94-2H1v2h2l3.6 7.59-1.35 2.45C4.52 14.86 5.48 16.5 7 16.5h12v-2H7.42c-.14 0-.26-.1-.26-.24zM6.16 5.5h12.14l-2.76 5H8.53z"/>
+                    </svg>
+                    {{ _("Reserve") }}
+                    <span class="reserve-arrow" aria-hidden="true">➔</span>
+                </a>
+            </div>
+        </article>
+
+        <article class="product-card" id="pistachio-baklava">
+            <div class="product-card-gallery">
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='images/baklava-pistachio.webp'
+                    ) }}"
+                    alt="{{
+                        _(
+                            'Pistachio baklava in a serving dish'
+                        )
+                    }}"
+                    loading="lazy"
+                    decoding="async"
+                >
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='images/baklava-tea.webp'
+                    ) }}"
+                    alt="{{
+                        _(
+                            'Baklava served in a gold dish'
+                        )
+                    }}"
+                    loading="lazy"
+                    decoding="async"
+                >
+            </div>
+
+            <div class="product-card-details">
+                <h2>{{ _("Pistachio Baklava") }}</h2>
+
+                <p>
+                    {{
+                        _(
+                            "A Turkish baklava variety filled with "
+                            "pistachios, layered with filo pastry and "
+                            "finished with fragrant syrup."
+                        )
+                    }}
+                </p>
+
+                <dl class="product-facts">
+                    <div>
+                        <dt>{{ _("Filling") }}</dt>
+                        <dd>{{ _("Pistachios") }}</dd>
+                    </div>
+                    <div>
+                        <dt>{{ _("Ingredients") }}</dt>
+                        <dd>
+                            {{
+                                _(
+                                    "Filo pastry, butter, pistachio "
+                                    "filling, sugar syrup, cardamom, "
+                                    "rose water, and Persian saffron."
+                                )
+                            }}
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>{{ _("Allergens") }}</dt>
+                        <dd>
+                            {{
+                                _(
+                                    "Contains pistachios, dairy "
+                                    "(butter), and wheat (gluten)."
+                                )
+                            }}
+                        </dd>
+                    </div>
+                </dl>
+
+                <div class="product-prices">
+                    <p>
+                        <span>{{ _("One dish") }}</span>
+                        <strong>€13</strong>
+                    </p>
+                    <p>
+                        <span>{{ _("Three dishes") }}</span>
+                        <strong>€37</strong>
+                    </p>
+                </div>
+
+                <a
+                    class="reserve-gold-button"
+                    href="{{ url_for('reserve') }}"
+                >
+                    <svg
+                        class="reserve-cart-icon"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        width="25"
+                        height="25"
+                        fill="currentColor"
+                        aria-hidden="true"
+                    >
+                        <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zM7.16 14.26l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 20 3.5H5.21l-.94-2H1v2h2l3.6 7.59-1.35 2.45C4.52 14.86 5.48 16.5 7 16.5h12v-2H7.42c-.14 0-.26-.1-.26-.24zM6.16 5.5h12.14l-2.76 5H8.53z"/>
+                    </svg>
+                    {{ _("Reserve") }}
+                    <span class="reserve-arrow" aria-hidden="true">➔</span>
+                </a>
+            </div>
+        </article>
+    </section>
+
+    <p class="products-bundle-note">
+        {{
+            _(
+                "The three-dish price applies to three dishes "
+                "of the same variety."
+            )
+        }}
+    </p>
+
+</div>
+{% endblock %}

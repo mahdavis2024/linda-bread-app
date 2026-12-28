@@ -243,6 +243,13 @@
         </a>
 
         <a
+            href="{{ url_for('products') }}"
+            {% if request.endpoint == 'products' %}aria-current="page"{% endif %}
+        >
+            {{ _("Products") }}
+        </a>
+
+        <a
             href="{{ url_for('reserve') }}"
             {% if request.endpoint == 'reserve' %}aria-current="page"{% endif %}
         >

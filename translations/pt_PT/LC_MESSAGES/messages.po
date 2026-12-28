@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 21:34+0000\n"
+"POT-Creation-Date: 2026-12-28 14:01+0000\n"
 "PO-Revision-Date: 2026-12-06 17:35+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pt_PT\n"
@@ -83,7 +83,7 @@ msgstr ""
 msgid "Reserve Handmade Baklava | Linda Baklava"
 msgstr "Reservar baklava artesanal | Linda Baklava"
 
-#: app.py:1075 app.py:1268 app.py:1395 app.py:2021
+#: app.py:1075 app.py:1268 app.py:1395 app.py:2043
 msgid "Order not found."
 msgstr "Encomenda não encontrada."
 
@@ -149,11 +149,27 @@ msgstr ""
 msgid "About Linda Baklava | Linda Bread"
 msgstr "Sobre a Linda Baklava | Linda Bread"
 
-#: app.py:1492 templates/faq.html:10
+#: app.py:1491 templates/product.html:8
+msgid "Our Products"
+msgstr "Os nossos produtos"
+
+#: app.py:1493
+msgid ""
+"Explore handmade walnut, mixed, and pistachio Turkish baklava from Linda "
+"Baklava in Braga."
+msgstr ""
+"Explore a baklava turca artesanal de noz, mista e de pistácio da Linda "
+"Baklava, em Braga."
+
+#: app.py:1498
+msgid "Our Baklava | Linda Baklava"
+msgstr "As nossas baklavas | Linda Baklava"
+
+#: app.py:1508 templates/faq.html:10
 msgid "Frequently Asked Questions"
 msgstr "Perguntas frequentes"
 
-#: app.py:1495
+#: app.py:1511
 msgid ""
 "Find information about Linda Baklava products, prices, ingredients, "
 "allergens, ordering, payment, and storage."
@@ -161,7 +177,7 @@ msgstr ""
 "Encontre informações sobre os produtos, preços, ingredientes, alergénios,"
 " encomendas, pagamentos e conservação da Linda Baklava."
 
-#: app.py:1501
+#: app.py:1517
 msgid "Linda Baklava Questions, Products, and Ordering"
 msgstr "Linda Baklava | Perguntas, produtos e encomendas"
 
@@ -278,7 +294,7 @@ msgstr ""
 "qualidade, especiarias aromáticas e calda perfumada criam uma combinação "
 "única de texturas e sabores que tem encantado gerações."
 
-#: templates/about.html:116
+#: templates/about.html:116 templates/product.html:55
 msgid "Small dishes of baklava being prepared by hand"
 msgstr "Pequenos pratos de baklava a serem preparados à mão"
 
@@ -369,7 +385,7 @@ msgstr ""
 msgid "Handmade with love in Braga, Portugal."
 msgstr "Feito à mão com carinho em Braga, Portugal."
 
-#: templates/about.html:272 templates/faq.html:602 templates/index.html:42
+#: templates/about.html:272 templates/faq.html:602 templates/index.html:48
 msgid "Reserve Delicious Baklava"
 msgstr "Reservar uma deliciosa baklava"
 
@@ -385,40 +401,45 @@ msgstr ""
 msgid "A selection of handmade Turkish baklava by Linda Baklava"
 msgstr "Uma seleção de baklava turca artesanal da Linda Baklava"
 
-#: templates/base.html:240
+#: templates/base.html:242
 msgid "Home"
 msgstr "Início"
 
-#: templates/base.html:247
+#: templates/base.html:249
+msgid "Products"
+msgstr "Produtos"
+
+#: templates/base.html:256 templates/product.html:123
+#: templates/product.html:219 templates/product.html:312
 msgid "Reserve"
 msgstr "Reservar"
 
-#: templates/base.html:254 templates/error.html:35
+#: templates/base.html:263 templates/error.html:35
 #: templates/order_status.html:8
 msgid "Check Order Status"
 msgstr "Consultar encomenda"
 
-#: templates/base.html:261
+#: templates/base.html:270
 msgid "About"
 msgstr "Sobre nós"
 
-#: templates/base.html:268
+#: templates/base.html:277
 msgid "FAQ"
 msgstr "Perguntas frequentes"
 
-#: templates/base.html:303
+#: templates/base.html:313
 msgid "Switch to Portuguese"
 msgstr "Mudar para português"
 
-#: templates/base.html:305
+#: templates/base.html:315
 msgid "Switch to English"
 msgstr "Mudar para inglês"
 
-#: templates/base.html:348
+#: templates/base.html:358
 msgid "Handmade in Braga, Portugal"
 msgstr "Feito à mão em Braga, Portugal"
 
-#: templates/base.html:353
+#: templates/base.html:363
 msgid "Questions and order support:"
 msgstr "Questões e apoio à encomenda:"
 
@@ -638,15 +659,15 @@ msgstr "Que produtos estão disponíveis?"
 msgid "Three varieties are currently available:"
 msgstr "Estão atualmente disponíveis três variedades:"
 
-#: templates/faq.html:59 templates/faq.html:92
+#: templates/faq.html:59 templates/faq.html:92 templates/product.html:66
 msgid "Walnut Baklava"
 msgstr "Baklava de noz"
 
-#: templates/faq.html:63
+#: templates/faq.html:63 templates/product.html:160
 msgid "Mixed Walnut and Pistachio Baklava"
 msgstr "Baklava mista de noz e pistácio"
 
-#: templates/faq.html:70 templates/faq.html:114
+#: templates/faq.html:70 templates/faq.html:114 templates/product.html:255
 msgid "Pistachio Baklava"
 msgstr "Baklava de pistácio"
 
@@ -932,15 +953,15 @@ msgstr ""
 msgid "Welcome to Linda Baklava"
 msgstr "Bem-vindo à Linda Baklava"
 
-#: templates/index.html:9
+#: templates/index.html:15
 msgid "Fresh homemade Turkish baklava in Braga."
 msgstr "Baklava turca caseira e fresca em Braga."
 
-#: templates/index.html:13
+#: templates/index.html:19
 msgid "Handmade in small batches"
 msgstr "Produção artesanal em pequenos lotes"
 
-#: templates/index.html:18
+#: templates/index.html:24
 #, fuzzy
 msgid ""
 "Choose walnut, mixed, or pistachio baklava <br>and reserve an available "
@@ -949,47 +970,47 @@ msgstr ""
 "Escolha baklava de noz, mista ou de pistácio e reserve online uma data de"
 " produção disponível."
 
-#: templates/index.html:54
+#: templates/index.html:60
 msgid "Turkish baklava with pistachio and syrup"
 msgstr "Baklava turca com pistácio e calda"
 
-#: templates/index.html:60
+#: templates/index.html:66
 msgid "Our commitments"
 msgstr "Os nossos compromissos"
 
-#: templates/index.html:72
+#: templates/index.html:75
 msgid "Handmade with Care"
 msgstr "Feito à mão com cuidado"
 
-#: templates/index.html:86
+#: templates/index.html:85
 msgid "Premium Ingredients"
 msgstr "Ingredientes de qualidade"
 
-#: templates/index.html:98
+#: templates/index.html:95
 msgid "Small Batches"
 msgstr "Pequenos lotes"
 
-#: templates/index.html:111
+#: templates/index.html:105
 msgid "Authentic Turkish Recipe"
 msgstr "Receita turca autêntica"
 
-#: templates/index.html:122 templates/index.html:162
+#: templates/index.html:116 templates/index.html:156
 msgid "Round dish of Turkish baklava"
 msgstr "Prato redondo de baklava turca"
 
-#: templates/index.html:130
+#: templates/index.html:124
 msgid "Dish with mixed Turkish baklava"
 msgstr "Prato com baklava turca mista"
 
-#: templates/index.html:138
+#: templates/index.html:132
 msgid "Baklava dishes arranged for serving"
 msgstr "Pratos de baklava preparados para servir"
 
-#: templates/index.html:146
+#: templates/index.html:140
 msgid "Baklava served with tea"
 msgstr "Baklava servida com chá"
 
-#: templates/index.html:154
+#: templates/index.html:148
 msgid "Baklava close-up with syrup and pistachios"
 msgstr ""
 
@@ -1210,6 +1231,147 @@ msgstr "Enviar comprovativo de pagamento"
 #: templates/payment.html:401
 msgid "Copy failed. Please select and copy the value manually."
 msgstr "Não foi possível copiar. Selecione e copie o valor manualmente."
+
+#: templates/product.html:12
+msgid ""
+"Discover our three Turkish baklava varieties, handmade in small batches "
+"in Braga."
+msgstr ""
+"Descubra as nossas três variedades de baklava turca, feitas à mão em "
+"pequenos lotes em Braga."
+
+#: templates/product.html:21
+msgid ""
+"Each dish contains approximately 180 ± 10 g. As every batch is handmade, "
+"weight and arrangement may vary slightly."
+msgstr ""
+"Cada embalagem contém aproximadamente 180 ± 10 g. Como cada lote é "
+"preparado à mão, o peso e a disposição podem variar ligeiramente."
+
+#: templates/product.html:32
+msgid "Baklava varieties"
+msgstr "Variedades de baklava"
+
+#: templates/product.html:42
+msgid "Baklava served with walnuts and tea"
+msgstr "Baklava servida com nozes e chá"
+
+#: templates/product.html:70
+msgid ""
+"A Turkish baklava variety filled with walnuts, layered with filo pastry "
+"and finished with fragrant syrup."
+msgstr ""
+"Uma variedade de baklava turca com recheio de nozes, em camadas de massa "
+"filo e finalizada com uma calda aromática."
+
+#: templates/product.html:80 templates/product.html:174
+#: templates/product.html:269
+msgid "Filling"
+msgstr "Recheio"
+
+#: templates/product.html:81
+msgid "Walnuts"
+msgstr "Nozes"
+
+#: templates/product.html:84 templates/product.html:178
+#: templates/product.html:273
+msgid "Ingredients"
+msgstr "Ingredientes"
+
+#: templates/product.html:87
+msgid ""
+"Filo pastry, butter, walnut filling, sugar syrup, cardamom, rose water, "
+"and Persian saffron."
+msgstr ""
+"Massa filo, manteiga, recheio de noz, calda de açúcar, cardamomo, água de"
+" rosas e açafrão persa."
+
+#: templates/product.html:96 templates/product.html:191
+#: templates/product.html:285
+msgid "Allergens"
+msgstr "Alergénios"
+
+#: templates/product.html:99
+msgid "Contains walnuts, dairy (butter), and wheat (gluten)."
+msgstr "Contém nozes, laticínios (manteiga) e trigo (glúten)."
+
+#: templates/product.html:110 templates/product.html:206
+#: templates/product.html:299
+msgid "One dish"
+msgstr "Uma embalagem"
+
+#: templates/product.html:114 templates/product.html:210
+#: templates/product.html:303
+msgid "Three dishes"
+msgstr "Três embalagens"
+
+#: templates/product.html:136
+msgid "A selection of handmade baklava"
+msgstr "Um sortido de baklava artesanal"
+
+#: templates/product.html:149
+msgid "Different baklava pastries arranged for serving"
+msgstr "Diferentes variedades de baklava dispostas para servir"
+
+#: templates/product.html:164
+msgid ""
+"A combination of walnut and pistachio filling, layered with filo pastry "
+"and finished with fragrant syrup."
+msgstr ""
+"Uma combinação de recheios de noz e pistácio, em camadas de massa filo e "
+"finalizada com uma calda aromática."
+
+#: templates/product.html:175
+msgid "Walnuts and pistachios"
+msgstr "Nozes e pistácios"
+
+#: templates/product.html:181
+msgid ""
+"Filo pastry, butter, walnut and pistachio filling, sugar syrup, cardamom,"
+" rose water, and Persian saffron."
+msgstr ""
+"Massa filo, manteiga, recheio de noz e pistácio, calda de açúcar, "
+"cardamomo, água de rosas e açafrão persa."
+
+#: templates/product.html:194
+msgid "Contains walnuts, pistachios, dairy (butter), and wheat (gluten)."
+msgstr "Contém nozes, pistácios, laticínios (manteiga) e trigo (glúten)."
+
+#: templates/product.html:232
+msgid "Pistachio baklava in a serving dish"
+msgstr "Baklava de pistácio num prato"
+
+#: templates/product.html:245
+msgid "Baklava served in a gold dish"
+msgstr "Baklava servida num prato dourado"
+
+#: templates/product.html:259
+msgid ""
+"A Turkish baklava variety filled with pistachios, layered with filo "
+"pastry and finished with fragrant syrup."
+msgstr ""
+"Uma variedade de baklava turca com recheio de pistácio, em camadas de "
+"massa filo e finalizada com uma calda aromática."
+
+#: templates/product.html:270
+msgid "Pistachios"
+msgstr "Pistácios"
+
+#: templates/product.html:276
+msgid ""
+"Filo pastry, butter, pistachio filling, sugar syrup, cardamom, rose "
+"water, and Persian saffron."
+msgstr ""
+"Massa filo, manteiga, recheio de pistácio, calda de açúcar, cardamomo, "
+"água de rosas e açafrão persa."
+
+#: templates/product.html:288
+msgid "Contains pistachios, dairy (butter), and wheat (gluten)."
+msgstr "Contém pistácios, laticínios (manteiga) e trigo (glúten)."
+
+#: templates/product.html:320
+msgid "The three-dish price applies to three dishes of the same variety."
+msgstr "O preço para três embalagens é aplicado separadamente a cada variedade."
 
 #: templates/reserve.html:9
 msgid "Reservation Already Created"

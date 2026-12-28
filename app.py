@@ -1484,6 +1484,22 @@ def about():
     )
 
 
+@app.route("/products")
+def products():
+    return render_template(
+        "product.html",
+        title=_("Our Products"),
+        meta_description=_(
+            "Explore handmade walnut, mixed, "
+            "and pistachio Turkish baklava "
+            "from Linda Baklava in Braga."
+        ),
+        social_title=_(
+            "Our Baklava | Linda Baklava"
+        )
+    )
+
+
 @app.route("/faq")
 def faq():
     return render_template(
@@ -1514,7 +1530,13 @@ def sitemap():
     root = ET.Element(f"{{{namespace}}}urlset")
     site_url = app.config["PUBLIC_SITE_URL"].rstrip("/")
 
-    for path in ("/", "/about", "/faq", "/reserve"):
+    for path in (
+        "/",
+        "/products",
+        "/about",
+        "/faq",
+        "/reserve"
+    ):
         entry = ET.SubElement(root, f"{{{namespace}}}url")
         ET.SubElement(
             entry,
@@ -2472,4 +2494,3 @@ def admin_bake_plan():
 # Start the development server
 if __name__ == "__main__":
     app.run()
-
