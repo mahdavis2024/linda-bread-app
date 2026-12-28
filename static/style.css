@@ -1062,7 +1062,7 @@ select:invalid:focus {
         0 5px 0 #3f290c,
         0 8px 10px rgba(0, 0, 0, 0.72),
         0 0 20px rgba(214, 166, 66, 0.42);
-    font-family: "Bauhaus 93", "Cinzel", Georgia, serif;
+    font-family: "Bauhaus 93", "Montserrat", Arial, sans-serif;
     font-size: clamp(2.4rem, 5.2vw, 4.5rem);
     font-weight: 400;
     line-height: 0.98;
